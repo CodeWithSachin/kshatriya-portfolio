@@ -1,59 +1,46 @@
-# KshatriyaPortfolio
+# Kshatriya Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.5.
+A cinematic, chapter-based scroll portfolio with a **Rajput warrior / Sanskrit** identity —
+structure inspired by [mina-massoud.com](https://mina-massoud.com/).
+Full analysis, theme transposition, and build phases: **[docs/REBUILD-PLAN.md](docs/REBUILD-PLAN.md)**.
 
-## Development server
+## Stack
 
-To start a local development server, run:
+| Layer | Tech |
+|---|---|
+| Framework | Angular v22 (zoneless, OnPush default, SSR + prerender) |
+| Styling | Tailwind CSS v4 (`@theme` design tokens in `src/styles.css`) |
+| Scroll cinematics | GSAP 3 + ScrollTrigger + SplitText, Lenis — wrapped in **`projects/ngx-gsap`** |
+| Micro-interactions | motion.dev — wrapped in **`projects/ngx-motion`** |
+| WebGL (hero portrait, mask morphs) | OGL (to be added per plan Phase 2/6) |
 
-```bash
-ng serve
+## Workspace
+
+```
+projects/ngx-gsap      → provideGsap(), ScrollService (Lenis), ngxScrub, ngxSplitReveal,
+                         ngxMarquee, ngxCountUp, <ngx-frame-sequence>
+projects/ngx-motion    → provideMotion(), MotionService, ngxInView, ngxHoverSpring, ngxPress
+src/                   → SSR app (Express server in src/server.ts)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Commands
 
 ```bash
-ng generate component component-name
+npm install
+
+# libraries first (app tsconfig paths point at dist/)
+ng build ngx-gsap && ng build ngx-motion
+
+ng serve                                  # dev
+ng build                                  # production build (browser + server + prerender)
+npm run serve:ssr:kshatriya-portfolio     # run SSR server → http://localhost:4000
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Notes
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **SSRF host allowlist (v22)**: the SSR server validates the `Host` header at runtime
+  against `security.allowedHosts` in `angular.json` (a build-time option — currently
+  `localhost`, `127.0.0.1`). Add your production domain before deploying.
+- **Devanagari**: keep Sanskrit as real text with `lang="sa"`; never split it per-character
+  (conjuncts break) — `ngxSplitReveal` defaults to word mode.
+- Design inspired by Mina Massoud; all content, imagery, and cultural layer are original.
