@@ -1,0 +1,41 @@
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+
+@Component({
+  selector: 'app-header',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'fixed inset-x-0 top-0 z-40 block' },
+  template: `
+    <div class="flex items-start justify-between p-6 md:px-10 md:py-8">
+      <a href="#hero" class="font-display text-lg leading-none tracking-wide">
+        <span class="block text-ivory">KSHATRIYA</span>
+        <span class="block text-sindoor-500">PORTFOLIO</span>
+        <span class="mt-1.5 block text-[9px] tracking-[0.3em] text-ivory/50">
+          <span class="font-devanagari" lang="sa">पोर्टफोलियो</span> · V.S. 2083
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="group flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-ivory/15 bg-ink/60 backdrop-blur transition-colors hover:border-sindoor-500"
+        [attr.aria-expanded]="menuOpen()"
+        aria-label="Open index"
+        (click)="menuToggle.emit()"
+      >
+        <span
+          class="h-px w-4 bg-ivory transition-transform duration-300"
+          [class.translate-y-[3.5px]]="menuOpen()"
+          [class.rotate-45]="menuOpen()"
+        ></span>
+        <span
+          class="h-px w-4 bg-ivory transition-transform duration-300"
+          [class.-translate-y-[3.5px]]="menuOpen()"
+          [class.-rotate-45]="menuOpen()"
+        ></span>
+      </button>
+    </div>
+  `,
+})
+export class Header {
+  readonly menuOpen = input(false);
+  readonly menuToggle = output<void>();
+}
