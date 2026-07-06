@@ -26,9 +26,10 @@ interface Petal {
 }
 
 /**
- * Marigold petal rain (पुष्पवृष्टि) — procedural canvas particles.
- * Used on the preloader (and later the hero). Skips animation entirely
- * under prefers-reduced-motion.
+ * Procedural canvas particles.
+ * - `variant="marigold"`: petal rain (पुष्पवृष्टि) for preloader/hero
+ * - `variant="ash"`: slow white ash/snow for the slash cinematic
+ * Skips animation entirely under prefers-reduced-motion.
  */
 @Component({
   selector: 'app-petals-canvas',
@@ -44,6 +45,7 @@ export class PetalsCanvas {
   private readonly motion = inject(MotionService);
 
   readonly density = input(28);
+  readonly variant = input<'marigold' | 'ash'>('marigold');
 
   constructor() {
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
@@ -70,14 +72,15 @@ export class PetalsCanvas {
       window.addEventListener('resize', resize, { passive: true });
 
       const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+      const ash = this.variant() === 'ash';
       const spawn = (top = false): Petal => ({
         x: rnd(0, w),
         y: top ? rnd(-60 * dpr, -10 * dpr) : rnd(0, h),
         vx: rnd(-0.15, 0.15) * dpr,
-        vy: rnd(0.35, 0.95) * dpr,
+        vy: (ash ? rnd(0.15, 0.5) : rnd(0.35, 0.95)) * dpr,
         rot: rnd(0, Math.PI * 2),
         vr: rnd(-0.02, 0.02),
-        size: rnd(5, 14) * dpr,
+        size: (ash ? rnd(1, 3.2) : rnd(5, 14)) * dpr,
         sway: rnd(0.4, 1.4) * dpr,
         phase: rnd(0, Math.PI * 2),
         tone: Math.random(),
@@ -96,20 +99,23 @@ export class PetalsCanvas {
           p.rot += p.vr;
           if (p.y - p.size > h) Object.assign(p, spawn(true));
 
-          const g = ctx.createLinearGradient(-p.size, 0, p.size, 0);
-          // kesariya #f4771f → sindoor #c21b2e
-          const r = Math.round(244 - 50 * p.tone);
-          const gr = Math.round(119 - 92 * p.tone);
-          const b = Math.round(31 + 15 * p.tone);
-          g.addColorStop(0, `rgba(${r},${gr},${b},0.9)`);
-          g.addColorStop(1, `rgba(90,7,17,0.85)`);
-
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
-          ctx.fillStyle = g;
+          if (ash) {
+            ctx.fillStyle = `rgba(225,225,232,${0.25 + 0.4 * p.tone})`;
+          } else {
+            const g = ctx.createLinearGradient(-p.size, 0, p.size, 0);
+            // kesariya #f4771f → sindoor #c21b2e
+            const r = Math.round(244 - 50 * p.tone);
+            const gr = Math.round(119 - 92 * p.tone);
+            const b = Math.round(31 + 15 * p.tone);
+            g.addColorStop(0, `rgba(${r},${gr},${b},0.9)`);
+            g.addColorStop(1, `rgba(90,7,17,0.85)`);
+            ctx.fillStyle = g;
+          }
           ctx.beginPath();
-          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.ellipse(0, 0, p.size, p.size * (ash ? 0.9 : 0.55), 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
