@@ -1,6 +1,22 @@
-import { Component, afterNextRender, inject, signal } from '@angular/core';
+import {
+  Component,
+  PLATFORM_ID,
+  afterNextRender,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { CountUpDirective, MarqueeDirective, ScrollService, SplitRevealDirective } from 'ngx-gsap';
 import { HoverSpringDirective, InViewDirective, PressDirective } from 'ngx-motion';
+
+import { PreloadService } from './core/preload.service';
+import { AudioService } from './core/audio.service';
+import { Preloader } from './layout/preloader';
+import { Header } from './layout/header';
+import { MenuOverlay, MenuLink } from './layout/menu-overlay';
+import { ChapterRail, Chapter } from './layout/chapter-rail';
+import { AudioToggle } from './layout/audio-toggle';
 
 @Component({
   selector: 'app-root',
@@ -11,12 +27,35 @@ import { HoverSpringDirective, InViewDirective, PressDirective } from 'ngx-motio
     InViewDirective,
     HoverSpringDirective,
     PressDirective,
+    Preloader,
+    Header,
+    MenuOverlay,
+    ChapterRail,
+    AudioToggle,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
   protected readonly title = signal('kshatriya-portfolio');
+  protected readonly entered = signal(false);
+  protected readonly menuOpen = signal(false);
+
+  protected readonly chapters: Chapter[] = [
+    { id: 'hero', dev: '०', label: 'HERO' },
+    { id: 'manifesto', dev: '१', label: 'MANIFESTO' },
+    { id: 'numbers', dev: '३', label: 'SANKHYA' },
+    { id: 'cta', dev: '७', label: 'INVITE' },
+    { id: 'contact', dev: '८', label: 'SAMPARK' },
+  ];
+
+  protected readonly menuLinks: MenuLink[] = [
+    { id: 'hero', label: 'HOME', dev: '०', index: '00' },
+    { id: 'manifesto', label: 'ABOUT', dev: '१', index: '01' },
+    { id: 'numbers', label: 'WORK', dev: '२', index: '02' },
+    { id: 'cta', label: 'INSPO', dev: '३', index: '03' },
+    { id: 'contact', label: 'CONTACT', dev: '४', index: '04' },
+  ];
 
   protected readonly slogans = [
     'NO SECOND TRY',
@@ -34,8 +73,23 @@ export class App {
   ];
 
   private readonly scroll = inject(ScrollService);
+  private readonly preload = inject(PreloadService);
+  private readonly audio = inject(AudioService);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   constructor() {
-    afterNextRender(() => this.scroll.init());
+    afterNextRender(() => void this.preload.load());
+
+    // Lock native scroll until the user enters; Lenis takes over after.
+    effect(() => {
+      if (!this.isBrowser) return;
+      document.documentElement.style.overflow = this.entered() ? '' : 'hidden';
+    });
+  }
+
+  protected onEntered(): void {
+    this.entered.set(true);
+    this.scroll.init();
+    void this.audio.start();
   }
 }

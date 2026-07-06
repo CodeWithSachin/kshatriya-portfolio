@@ -1,20 +1,23 @@
 <!-- ======================================================================
-  Kshatriya Portfolio — integration starter
-  Proves: Tailwind v4 @theme tokens · ngx-gsap (marquee, split-reveal,
-  count-up, Lenis smooth scroll) · ngx-motion (in-view, hover, press)
-  Replace section-by-section per the rebuild plan (§3 / §4.5).
+  Kshatriya Portfolio — Phase 1 shell + starter sections
+  Global: preloader gate · fixed header · menu overlay · chapter rail ·
+  audio toggle. Sections replaced per the rebuild plan (§3 / §4.5).
 ======================================================================= -->
 
+@if (!entered()) {
+  <app-preloader (entered)="onEntered()" />
+}
+
+<app-header [menuOpen]="menuOpen()" (menuToggle)="menuOpen.set(!menuOpen())" />
+<app-menu-overlay [open]="menuOpen()" [links]="menuLinks" (close)="menuOpen.set(false)" />
+<app-chapter-rail [chapters]="chapters" />
+<app-audio-toggle />
+
 <!-- CH 00 · HERO -->
-<section id="hero" class="grain relative flex min-h-screen flex-col justify-between overflow-hidden bg-ink px-6 py-10 md:px-16">
-  <header class="flex items-start justify-between">
-    <div class="font-display text-xl leading-none tracking-wide">
-      <span class="block text-ivory">KSHATRIYA</span>
-      <span class="block text-sindoor-500">PORTFOLIO</span>
-      <span class="mt-2 block text-[10px] tracking-[0.3em] text-ivory/50">पोर्टफोलियो · V.S. 2083</span>
-    </div>
+<section id="hero" class="grain relative flex min-h-screen flex-col justify-between overflow-hidden bg-ink px-6 pb-10 pt-32 md:px-16">
+  <div class="flex justify-end">
     <span class="font-devanagari text-2xl text-sindoor-500" lang="sa">॥ श्री ॥</span>
-  </header>
+  </div>
 
   <!-- crossing ribbon (one of two) -->
   <div class="pointer-events-none absolute left-[-10%] top-1/2 w-[120%] -rotate-6">
