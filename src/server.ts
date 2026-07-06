@@ -10,6 +10,14 @@ import { join } from 'node:path';
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
+
+/**
+ * Angular v22 validates the incoming `Host` header against an allowlist
+ * (SSRF protection). The allowlist is a BUILD-TIME option:
+ * angular.json → build.options.security.allowedHosts
+ * (currently: localhost, 127.0.0.1 — add your production domain there).
+ * https://angular.dev/best-practices/security#preventing-server-side-request-forgery-ssrf
+ */
 const angularApp = new AngularNodeAppEngine();
 
 /**
