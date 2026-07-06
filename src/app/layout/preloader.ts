@@ -63,7 +63,7 @@ import { PetalsCanvas } from './petals-canvas';
         </span>
         <span class="text-right">
           <span class="text-sindoor-300">●</span> BUILD · V.S. 2083<br />
-          KSHATRIYA PORTFOLIO · 2026
+          SACHIN SINGH · 2026
         </span>
       </div>
 

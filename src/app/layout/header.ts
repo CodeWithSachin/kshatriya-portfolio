@@ -7,10 +7,10 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
   template: `
     <div class="flex items-start justify-between p-6 md:px-10 md:py-8">
       <a href="#hero" class="font-display text-lg leading-none tracking-wide">
-        <span class="block text-ivory">KSHATRIYA</span>
-        <span class="block text-sindoor-500">PORTFOLIO</span>
+        <span class="block text-ivory">SACHIN</span>
+        <span class="block text-sindoor-500">SINGH</span>
         <span class="mt-1.5 block text-[9px] tracking-[0.3em] text-ivory/50">
-          <span class="font-devanagari" lang="sa">पोर्टफोलियो</span> · V.S. 2083
+          PORTFOLIO · <span class="font-devanagari" lang="sa">क्षत्रिय</span> · V.S. 2083
         </span>
       </a>
 

@@ -1,7 +1,6 @@
 <!-- ======================================================================
-  Kshatriya Portfolio — Phase 1 shell + starter sections
-  Global: preloader gate · fixed header · menu overlay · chapter rail ·
-  audio toggle. Sections replaced per the rebuild plan (§3 / §4.5).
+  Sachin Singh — Kshatriya Portfolio
+  Phase 1 shell + Phase 2 hero shader. Sections evolve per docs/REBUILD-PLAN.md.
 ======================================================================= -->
 
 @if (!entered()) {
@@ -13,33 +12,55 @@
 <app-chapter-rail [chapters]="chapters" />
 <app-audio-toggle />
 
-<!-- CH 00 · HERO -->
-<section id="hero" class="grain relative flex min-h-screen flex-col justify-between overflow-hidden bg-ink px-6 pb-10 pt-32 md:px-16">
-  <div class="flex justify-end">
-    <span class="font-devanagari text-2xl text-sindoor-500" lang="sa">॥ श्री ॥</span>
+<!-- CH 00 · HERO — portrait shader: hover reveals bandhgala under the warrior -->
+<section id="hero" class="grain relative flex min-h-screen flex-col justify-between overflow-hidden bg-ink px-6 pb-10 pt-28 md:px-16">
+  <!-- WebGL portrait (placeholders until real shoot — plan §6.1) -->
+  <div class="absolute inset-x-0 bottom-0 top-16 z-0 flex justify-center">
+    <div class="relative aspect-[4/5] h-full max-w-[92vw]">
+      <app-portrait-shader
+        class="absolute inset-0"
+        srcA="img/portrait-warrior.svg"
+        srcB="img/portrait-modern.svg"
+        srcDepth="img/portrait-depth.svg"
+      />
+    </div>
   </div>
 
-  <!-- crossing ribbon (one of two) -->
-  <div class="pointer-events-none absolute left-[-10%] top-1/2 w-[120%] -rotate-6">
+  <!-- crossing ribbon -->
+  <div class="pointer-events-none absolute left-[-10%] top-[46%] z-10 w-[120%] -rotate-6">
     <div ngxMarquee [speed]="80" class="bg-sindoor-700/90 py-3 font-display text-2xl tracking-widest text-ivory">
       @for (s of slogans; track s) {
-        <span class="mx-6 inline-flex items-center gap-6" [attr.lang]="null">
+        <span class="mx-6 inline-flex items-center gap-6">
           {{ s }} <span class="inline-block size-1.5 rounded-full bg-kesariya-500"></span>
         </span>
       }
     </div>
   </div>
 
-  <div class="relative z-10 mt-auto">
-    <h1 class="text-stroke font-display text-[18vw] leading-[0.85]">RAJPUT</h1>
-    <p class="mt-4 max-w-md font-body text-ivory/70" ngxInView preset="fade-up">
-      Frontend as <span class="text-kesariya-500">kṣātra-dharma</span> — slow, obsessive,
-      a little dramatic. <span class="font-devanagari" lang="sa">क्षात्रधर्म</span>
+  <!-- right vertical hint -->
+  <span
+    class="absolute right-5 top-1/2 z-20 hidden -translate-y-1/2 text-[10px] tracking-[0.4em] text-ivory/40 [writing-mode:vertical-rl] md:block"
+  >
+    HOVER TO REVEAL ◎ <span class="font-devanagari text-sindoor-300" lang="sa">दृष्टि</span>
+  </span>
+
+  <span class="relative z-20 flex justify-end">
+    <span class="font-devanagari text-2xl text-sindoor-500" lang="sa">॥ श्री ॥</span>
+  </span>
+
+  <div class="relative z-20 mt-auto">
+    <h1 class="text-stroke font-display text-[15vw] leading-[0.85] md:text-[13vw]">SACHIN&nbsp;SINGH</h1>
+    <p class="mt-4 max-w-xl font-body text-ivory/70" ngxInView preset="fade-up">
+      Senior Software Engineer — Bengaluru, <span class="font-devanagari" lang="sa">भारत</span>.
+      4+ years forging large-scale Angular platforms for
+      <span class="text-kesariya-500">70,000+ professionals</span>.
+      Frontend as <span class="text-sindoor-300">kṣātra-dharma</span>
+      <span class="font-devanagari" lang="sa">क्षात्रधर्म</span> — slow, obsessive, a little cinematic.
     </p>
   </div>
 
-  <footer class="flex items-center justify-between text-[10px] tracking-[0.35em] text-ivory/40">
-    <span>AVAILABLE FOR WORK · 2026</span>
+  <footer class="relative z-20 flex items-center justify-between pt-6 text-[10px] tracking-[0.35em] text-ivory/40">
+    <span><span class="text-sindoor-300">●</span> AVAILABLE FOR WORK · 2026</span>
     <span class="text-kesariya-500">SCROLL ॥</span>
   </footer>
 </section>
@@ -48,35 +69,39 @@
 <section id="manifesto" class="grain bg-ink px-6 py-40 md:px-16">
   <p class="mb-10 text-[10px] tracking-[0.35em] text-sindoor-300">— MANIFESTO · SO… WHY WILL YOU HIRE ME?</p>
   <h2 ngxSplitReveal mode="words" class="max-w-5xl font-display text-4xl italic leading-tight text-ivory md:text-6xl">
-    I was drawn to a world where design meets logic — a place to imagine and build anything.
-    That is what pulled me into frontend.
+    I was drawn to a world where design meets logic — where a page can feel like
+    cinema and still ship fast. That is what pulled me into frontend.
   </h2>
-  <p class="mt-10 font-devanagari text-xl text-kesariya-500" lang="sa" ngxInView preset="fade">संकल्प</p>
+  <p class="mt-10 font-body text-sm tracking-[0.25em] text-ivory/50" ngxInView preset="fade">
+    SACHIN · <span class="font-devanagari text-xl text-kesariya-500" lang="sa">संकल्प</span> · V.S. 2083
+  </p>
 </section>
 
-<!-- CH 03 · BY THE NUMBERS (ivory flip + count-up) -->
+<!-- CH 03 · सङ्ख्या · BY THE NUMBERS -->
 <section id="numbers" class="bg-ivory px-6 py-32 text-ink md:px-16">
-  <p class="mb-14 text-[10px] tracking-[0.35em] text-sindoor-700">३ · सङ्ख्या · BY THE NUMBERS</p>
+  <p class="mb-14 text-[10px] tracking-[0.35em] text-sindoor-700">
+    ३ · <span class="font-devanagari" lang="sa">सङ्ख्या</span> · BY THE NUMBERS — TALLIED SO FAR
+  </p>
   <div class="grid grid-cols-1 divide-y divide-ink/10 border border-ink/10 sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
     <div class="p-10" ngxInView preset="fade-up">
-      <span class="font-display text-7xl" [ngxCountUp]="2"></span>
-      <p class="mt-4 font-body font-semibold">International Awards</p>
-      <p class="text-sm text-ink/50">Still waiting for my Filmfare.</p>
+      <span class="font-display text-7xl" [ngxCountUp]="4" suffix="+"></span>
+      <p class="mt-4 font-body font-semibold">Years in the Craft</p>
+      <p class="text-sm text-ink/50">Angular 6 → 21. Still counting.</p>
     </div>
     <div class="p-10" ngxInView preset="fade-up" [delay]="0.1">
-      <span class="font-display text-7xl" [ngxCountUp]="36" suffix="+"></span>
-      <p class="mt-4 font-body font-semibold">Open-Source Contributions</p>
-      <p class="text-sm text-ink/50">Giving back to the community.</p>
+      <span class="font-display text-7xl" [ngxCountUp]="70" suffix="K+"></span>
+      <p class="mt-4 font-body font-semibold">Professionals Served</p>
+      <p class="text-sm text-ink/50">One cinematic CPE platform, built solo on the frontend.</p>
     </div>
     <div class="p-10" ngxInView preset="fade-up" [delay]="0.2">
-      <span class="font-display text-7xl" [ngxCountUp]="50" suffix="+"></span>
-      <p class="mt-4 font-body font-semibold">Projects Completed</p>
-      <p class="text-sm text-ink/50">Turning ideas into reality.</p>
+      <span class="font-display text-7xl" [ngxCountUp]="15" suffix="+"></span>
+      <p class="mt-4 font-body font-semibold">Angular Versions Survived</p>
+      <p class="text-sm text-ink/50">Signals, SSR, zoneless — earned, not skimmed.</p>
     </div>
     <div class="p-10" ngxInView preset="fade-up" [delay]="0.3">
       <span class="font-display text-7xl text-sindoor-500">∞</span>
       <p class="mt-4 font-body font-semibold">Cups of Chai</p>
-      <p class="text-sm text-ink/50">Fueled by kadak chai &amp; creativity.</p>
+      <p class="text-sm text-ink/50">Fueled by kadak chai &amp; deadlines.</p>
     </div>
   </div>
 </section>
@@ -99,30 +124,31 @@
   </div>
 </section>
 
-<!-- CH 08 · CONTACT rows -->
+<!-- CH 08 · संपर्क · CONTACT -->
 <section id="contact" class="bg-ink px-6 py-32 md:px-16">
   <p class="mb-10 text-[10px] tracking-[0.35em] text-ivory/40">
     <span class="font-devanagari text-sindoor-300" lang="sa">संपर्क</span> · OR REACH OUT THE OLD-FASHIONED WAY
   </p>
   <div class="divide-y divide-ivory/10 border-y border-ivory/10">
-    <a href="mailto:you@example.com" ngxHoverSpring class="flex items-baseline justify-between py-8">
+    <a href="mailto:sachinnnsingh0510@gmail.com" ngxHoverSpring class="flex flex-wrap items-baseline justify-between gap-2 py-8">
       <span class="text-[10px] tracking-[0.3em] text-ivory/40">EMAIL</span>
-      <span class="font-display text-3xl text-sindoor-300 md:text-5xl">you&#64;example.com</span>
+      <span class="font-display text-2xl text-sindoor-300 md:text-5xl">sachinnnsingh0510&#64;gmail.com</span>
       <span class="text-ivory/40">↗</span>
     </a>
-    <a href="#" ngxHoverSpring class="flex items-baseline justify-between py-8">
+    <!-- TODO: replace with your exact profile URLs -->
+    <a href="https://www.linkedin.com/in/sachinnnsingh" target="_blank" rel="noopener" ngxHoverSpring class="flex items-baseline justify-between py-8">
       <span class="font-display text-3xl md:text-4xl">LINKEDIN</span>
-      <span class="hidden font-body text-ivory/50 md:block">Professional DMs welcome.</span>
+      <span class="hidden font-body text-ivory/50 md:block">Professional DMs welcome. Keep it career-related… or not.</span>
       <span class="text-ivory/40">↗</span>
     </a>
-    <a href="#" ngxHoverSpring class="flex items-baseline justify-between py-8">
+    <a href="https://github.com/sachinnnsingh" target="_blank" rel="noopener" ngxHoverSpring class="flex items-baseline justify-between py-8">
       <span class="font-display text-3xl md:text-4xl">GITHUB</span>
-      <span class="hidden font-body text-ivory/50 md:block">Maybe find this site's code.</span>
+      <span class="hidden font-body text-ivory/50 md:block">Nx monorepos, FastAPI tools — maybe find this site's code.</span>
       <span class="text-ivory/40">↗</span>
     </a>
   </div>
   <footer class="mt-16 flex items-center justify-between text-[10px] tracking-[0.35em] text-ivory/40">
-    <span>◎ {{ title() }} <span class="font-devanagari text-sindoor-300" lang="sa">अनन्त</span> © 2026</span>
+    <span>◎ SACHIN SINGH <span class="font-devanagari text-sindoor-300" lang="sa">अनन्त</span> © 2026</span>
     <span>V.S. 2083 · PORTFOLIO</span>
   </footer>
 </section>
