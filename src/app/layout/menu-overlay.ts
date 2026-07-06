@@ -43,7 +43,7 @@ export interface MenuLink {
             <span class="font-devanagari text-base text-sindoor-300" lang="sa">अनुक्रम</span>
             INDEX · V.S. 2083
           </span>
-          <span>PORTFOLIO — KSHATRIYA</span>
+          <span>PORTFOLIO — SACHIN SINGH</span>
         </div>
 
         <nav class="my-auto" aria-label="Chapters">

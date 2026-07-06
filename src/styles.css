@@ -20,8 +20,8 @@
   --color-ivory: #f7f2e7;
   --color-ivory-soft: #efe7d6;
 
-  /* type */
-  --font-display: "Harmond", "Boska", serif;
+  /* type (Boska + Ranade via Fontshare CDN, Tiro Devanagari via Google Fonts) */
+  --font-display: "Boska", "Harmond", serif;
   --font-body: "Ranade", system-ui, sans-serif;
   --font-devanagari: "Tiro Devanagari Sanskrit", serif;
 

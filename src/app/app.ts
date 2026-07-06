@@ -17,6 +17,7 @@ import { Header } from './layout/header';
 import { MenuOverlay, MenuLink } from './layout/menu-overlay';
 import { ChapterRail, Chapter } from './layout/chapter-rail';
 import { AudioToggle } from './layout/audio-toggle';
+import { PortraitShader } from './shared/portrait-shader';
 
 @Component({
   selector: 'app-root',
@@ -32,6 +33,7 @@ import { AudioToggle } from './layout/audio-toggle';
     MenuOverlay,
     ChapterRail,
     AudioToggle,
+    PortraitShader,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
