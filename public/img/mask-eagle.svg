@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <!-- PLACEHOLDER: United States mask — bald eagle bust (plan §6.3). -->
+  <defs>
+    <radialGradient id="bgE" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#101623"/>
+      <stop offset="60%" stop-color="#0b0e15"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bgE)"/>
+  <g>
+    <!-- white head -->
+    <path d="M330 320 q120 -110 250 -30 q90 60 80 190 q-6 90 -60 150 l-190 60 q-120 -60 -110 -210 q6 -110 30 -160 Z"
+          fill="#efe7d6" stroke="#c8beab" stroke-width="5"/>
+    <!-- feather notches -->
+    <path d="M330 640 q40 30 90 26 M350 700 q50 30 110 20 M390 760 q60 24 120 8"
+          fill="none" stroke="#d8cdb8" stroke-width="10" stroke-linecap="round"/>
+    <!-- eye + brow -->
+    <path d="M560 430 q60 -30 100 -6" fill="none" stroke="#3a2a10" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="600" cy="470" r="26" fill="#c9a24b"/>
+    <circle cx="606" cy="470" r="12" fill="#0a0a0a"/>
+    <!-- beak -->
+    <path d="M640 520 q120 10 130 80 q6 50 -50 70 q-30 60 -80 40 q-40 -18 -34 -80 q4 -70 34 -110 Z"
+          fill="#f4a23f" stroke="#b8741d" stroke-width="6"/>
+    <path d="M690 700 q-10 30 -40 34" fill="none" stroke="#b8741d" stroke-width="8" stroke-linecap="round"/>
+    <!-- dark body -->
+    <path d="M140 1200 q40 -300 270 -420 l180 -50 q160 90 190 470 Z" fill="#1a1410" stroke="#241c14" stroke-width="6"/>
+    <!-- star field hint -->
+    <g fill="#efe7d6" opacity="0.35">
+      <circle cx="210" cy="1000" r="4"/><circle cx="300" cy="1080" r="4"/><circle cx="250" cy="1130" r="4"/>
+      <circle cx="640" cy="1040" r="4"/><circle cx="700" cy="1110" r="4"/><circle cx="580" cy="1120" r="4"/>
+    </g>
+  </g>
+  <text x="450" y="1150" text-anchor="middle" font-family="serif" font-size="40" letter-spacing="10" fill="#efe7d6" opacity="0.7">UNITED STATES · PLACEHOLDER</text>
+</svg>
