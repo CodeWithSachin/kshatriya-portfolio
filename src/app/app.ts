@@ -7,6 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { RouterOutlet } from '@angular/router';
 import { CountUpDirective, MarqueeDirective, ScrollService, SplitRevealDirective } from 'ngx-gsap';
 import { HoverSpringDirective, InViewDirective, PressDirective } from 'ngx-motion';
 
@@ -28,6 +29,7 @@ import { Drishti } from './sections/drishti';
 @Component({
   selector: 'app-root',
   imports: [
+    RouterOutlet,
     MarqueeDirective,
     CountUpDirective,
     SplitRevealDirective,

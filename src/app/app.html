@@ -7,6 +7,10 @@
   <app-preloader (entered)="onEntered()" />
 }
 
+<!-- 404 overlay on unknown paths -->
+<router-outlet />
+
+
 <app-header [menuOpen]="menuOpen()" (menuToggle)="menuOpen.set(!menuOpen())" />
 <app-menu-overlay [open]="menuOpen()" [links]="menuLinks" (close)="menuOpen.set(false)" />
 <app-chapter-rail [chapters]="chapters" />
