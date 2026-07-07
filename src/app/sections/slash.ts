@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular
 import gsap from 'gsap';
 import { MarqueeDirective, ScrubTimelineDirective } from 'ngx-gsap';
 import { PetalsCanvas } from '../layout/petals-canvas';
+import { ViewportService } from '../core/viewport.service';
 
 interface QuoteLine {
   sa: string;
@@ -26,7 +27,8 @@ interface QuoteLine {
   template: `
     <section
       id="slash"
-      class="relative h-[500vh] bg-ink"
+      class="relative bg-ink"
+      [style.height.vh]="vp.mobile() ? 360 : 500"
       ngxScrub
       start="top top"
       end="bottom bottom"
@@ -34,7 +36,7 @@ interface QuoteLine {
       (timelineReady)="build($event)"
     >
       <div class="sticky top-0 h-screen overflow-hidden">
-        <app-petals-canvas variant="ash" [density]="70" class="absolute inset-0 z-0" />
+        <app-petals-canvas variant="ash" [density]="vp.mobile() ? 36 : 70" class="absolute inset-0 z-0" />
 
         <!-- ghost word layers -->
         <div class="ghost-a pointer-events-none absolute left-0 top-[12%] z-0 w-max whitespace-nowrap font-display text-[11vw] leading-none text-ivory/5">
@@ -104,6 +106,7 @@ interface QuoteLine {
 })
 export class Slash {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly vp = inject(ViewportService);
 
   protected readonly lines: QuoteLine[] = [
     { sa: 'क्लैब्यं मा स्म गमः पार्थ', pre: 'Yield not to ', hot: 'weakness', post: ', O Pārtha —' },

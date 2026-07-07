@@ -2,9 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  inject,
   viewChild,
 } from '@angular/core';
 import { FrameSequenceComponent } from 'ngx-gsap';
+import { ViewportService } from '../core/viewport.service';
 
 interface Reflection {
   dev: string;
@@ -34,12 +36,18 @@ interface Reflection {
         <span class="text-ivory/40">INSPIRATIONS · FOUR REFLECTIONS</span>
       </header>
 
-      <ngx-frame-sequence #seq class="h-screen w-full" [frames]="frames" [pinLength]="320" fit="cover">
+      <ngx-frame-sequence
+        #seq
+        class="h-screen w-full"
+        [frames]="frames"
+        [pinLength]="vp.mobile() ? 220 : 320"
+        fit="cover"
+      >
         @for (r of reflections; track r.dev; let i = $index) {
           <div
-            class="absolute top-1/2 z-10 w-[44vw] max-w-md -translate-y-1/2 px-6 transition-all duration-500 md:px-0"
+            class="absolute top-1/2 z-10 w-[82vw] max-w-md -translate-y-1/2 rounded-lg bg-ink/55 p-4 backdrop-blur-sm transition-all duration-500 md:w-[44vw] md:bg-transparent md:p-0 md:backdrop-blur-none"
             [class]="
-              (r.side === 'l' ? 'left-6 md:left-16 text-left ' : 'right-6 md:right-16 text-right ') +
+              (r.side === 'l' ? 'left-4 md:left-16 text-left ' : 'right-4 md:right-16 text-right ') +
               (active() === i ? 'opacity-100 translate-y-[-50%]' : 'opacity-0 translate-y-[-44%] pointer-events-none')
             "
           >
@@ -69,6 +77,7 @@ interface Reflection {
 })
 export class Drishti {
   private readonly seq = viewChild(FrameSequenceComponent);
+  protected readonly vp = inject(ViewportService);
 
   protected readonly frames = Array.from(
     { length: 32 },

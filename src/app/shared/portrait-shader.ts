@@ -135,8 +135,11 @@ export class PortraitShader {
       texA.onLoad(resize);
 
       // --- pointer ------------------------------------------------------
+      // Touch devices get an "idle reveal": the reveal orbit drifts on its
+      // own (a slow lissajous) since hover doesn't exist (plan Phase 8).
+      const coarse = window.matchMedia('(pointer: coarse)').matches;
       const target = this.pointerTarget() ?? this.host.nativeElement;
-      const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, hover: 0, thover: 0 };
+      const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, hover: 0, thover: coarse ? 0.85 : 0 };
 
       const onMove = (e: PointerEvent) => {
         const r = container.getBoundingClientRect();
@@ -145,14 +148,21 @@ export class PortraitShader {
       };
       const onEnter = () => (mouse.thover = 1);
       const onLeave = () => (mouse.thover = 0);
-      target.addEventListener('pointermove', onMove, { passive: true });
-      target.addEventListener('pointerenter', onEnter);
-      target.addEventListener('pointerleave', onLeave);
+      if (!coarse) {
+        target.addEventListener('pointermove', onMove, { passive: true });
+        target.addEventListener('pointerenter', onEnter);
+        target.addEventListener('pointerleave', onLeave);
+      }
 
       // --- loop ---------------------------------------------------------
       let raf = 0;
       const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
       const frame = () => {
+        if (coarse) {
+          const t = performance.now() * 0.001;
+          mouse.tx = 0.5 + 0.27 * Math.sin(t * 0.45);
+          mouse.ty = 0.52 + 0.2 * Math.sin(t * 0.31 + 1.7);
+        }
         mouse.x = lerp(mouse.x, mouse.tx, 0.08);
         mouse.y = lerp(mouse.y, mouse.ty, 0.08);
         mouse.hover = lerp(mouse.hover, mouse.thover, 0.06);

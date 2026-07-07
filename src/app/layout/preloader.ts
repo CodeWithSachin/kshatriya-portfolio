@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import gsap from 'gsap';
 import { PreloadService } from '../core/preload.service';
+import { ViewportService } from '../core/viewport.service';
 import { PetalsCanvas } from './petals-canvas';
 
 /**
@@ -53,7 +54,7 @@ import { PetalsCanvas } from './petals-canvas';
       (click)="enter()"
       aria-label="Enter site"
     >
-      <app-petals-canvas class="absolute inset-0" />
+      <app-petals-canvas class="absolute inset-0" [density]="vp.mobile() ? 14 : 28" />
 
       <!-- top row -->
       <div class="relative flex items-start justify-between text-[10px] tracking-[0.35em] text-ivory/50">
@@ -114,6 +115,7 @@ import { PetalsCanvas } from './petals-canvas';
 })
 export class Preloader {
   protected readonly preload = inject(PreloadService);
+  protected readonly vp = inject(ViewportService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly exiting = signal(false);
 

@@ -8,6 +8,7 @@ import {
 import gsap from 'gsap';
 import { ScrubTimelineDirective } from 'ngx-gsap';
 import { MaskMorph } from '../shared/mask-morph';
+import { ViewportService } from '../core/viewport.service';
 
 interface Land {
   dev: string;
@@ -31,7 +32,8 @@ interface Land {
   template: `
     <section
       id="journey"
-      class="relative h-[400vh] bg-ink"
+      class="relative bg-ink"
+      [style.height.vh]="vp.mobile() ? 300 : 400"
       ngxScrub
       start="top top"
       end="bottom bottom"
@@ -67,8 +69,8 @@ interface Land {
         <!-- land texts -->
         @for (land of lands; track land.name; let i = $index) {
           <div
-            class="land absolute top-1/2 z-10 w-[46vw] max-w-md -translate-y-1/2 px-6 opacity-0 md:px-0"
-            [class]="land.side === 'l' ? 'left-6 md:left-16 text-left' : 'right-6 md:right-16 text-right'"
+            class="land absolute top-1/2 z-10 w-[82vw] max-w-md -translate-y-1/2 rounded-lg bg-ink/50 p-4 opacity-0 backdrop-blur-sm md:w-[42vw] md:bg-transparent md:p-0 md:backdrop-blur-none"
+            [class]="land.side === 'l' ? 'left-4 md:left-16 text-left' : 'right-4 md:right-16 text-right'"
           >
             <p
               class="mb-3 flex items-baseline gap-3 text-[10px] tracking-[0.3em] text-ivory/50"
@@ -89,6 +91,7 @@ interface Land {
 export class Journey {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly morph = viewChild.required(MaskMorph);
+  protected readonly vp = inject(ViewportService);
 
   protected readonly lands: Land[] = [
     {
