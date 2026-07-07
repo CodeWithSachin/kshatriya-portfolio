@@ -20,6 +20,8 @@ import { AudioToggle } from './layout/audio-toggle';
 import { PortraitShader } from './shared/portrait-shader';
 import { Slash } from './sections/slash';
 import { About } from './sections/about';
+import { Navarasa } from './sections/navarasa';
+import { Drishti } from './sections/drishti';
 
 @Component({
   selector: 'app-root',
@@ -38,6 +40,8 @@ import { About } from './sections/about';
     PortraitShader,
     Slash,
     About,
+    Navarasa,
+    Drishti,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -53,6 +57,8 @@ export class App {
     { id: 'slash', dev: '२', label: 'KSHATRA' },
     { id: 'about', dev: '३', label: 'ABOUT' },
     { id: 'numbers', dev: '४', label: 'SANKHYA' },
+    { id: 'navarasa', dev: '५', label: 'NAVARASA' },
+    { id: 'drishti', dev: '६', label: 'DRISHTI' },
     { id: 'cta', dev: '७', label: 'INVITE' },
     { id: 'contact', dev: '८', label: 'SAMPARK' },
   ];
