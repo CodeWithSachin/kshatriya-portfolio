@@ -19,6 +19,7 @@ import { ChapterRail, Chapter } from './layout/chapter-rail';
 import { AudioToggle } from './layout/audio-toggle';
 import { PortraitShader } from './shared/portrait-shader';
 import { Slash } from './sections/slash';
+import { About } from './sections/about';
 
 @Component({
   selector: 'app-root',
@@ -36,6 +37,7 @@ import { Slash } from './sections/slash';
     AudioToggle,
     PortraitShader,
     Slash,
+    About,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -49,7 +51,8 @@ export class App {
     { id: 'hero', dev: '०', label: 'HERO' },
     { id: 'manifesto', dev: '१', label: 'MANIFESTO' },
     { id: 'slash', dev: '२', label: 'KSHATRA' },
-    { id: 'numbers', dev: '३', label: 'SANKHYA' },
+    { id: 'about', dev: '३', label: 'ABOUT' },
+    { id: 'numbers', dev: '४', label: 'SANKHYA' },
     { id: 'cta', dev: '७', label: 'INVITE' },
     { id: 'contact', dev: '८', label: 'SAMPARK' },
   ];
