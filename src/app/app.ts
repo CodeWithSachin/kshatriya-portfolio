@@ -18,6 +18,7 @@ import { MenuOverlay, MenuLink } from './layout/menu-overlay';
 import { ChapterRail, Chapter } from './layout/chapter-rail';
 import { AudioToggle } from './layout/audio-toggle';
 import { PortraitShader } from './shared/portrait-shader';
+import { CalEmbed } from './shared/cal-embed';
 import { Slash } from './sections/slash';
 import { About } from './sections/about';
 import { Navarasa } from './sections/navarasa';
@@ -39,6 +40,7 @@ import { Drishti } from './sections/drishti';
     ChapterRail,
     AudioToggle,
     PortraitShader,
+    CalEmbed,
     Slash,
     About,
     Navarasa,
