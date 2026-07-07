@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+  <circle cx="450" cy="260.6" r="99.5" fill="#f4771f" opacity="0.92"/>
+  <g transform="rotate(-80 450 585)" opacity="1.00">
+      <path d="M450 585 Q 500.0322580645161 444.90967741935486, 450 384.8709677419355"
+            fill="none" stroke="#1c1917" stroke-width="24" stroke-linecap="round"/>
+      <ellipse cx="450" cy="376.8709677419355" rx="9" ry="14" fill="#f4771f" opacity="0.18"/>
+    </g><g transform="rotate(-60 450 585)" opacity="1.00">
+      <path d="M450 585 Q 496.8378136200717 453.85412186379926, 450 397.64874551971326"
+            fill="none" stroke="#1c1917" stroke-width="22.625" stroke-linecap="round"/>
+      <ellipse cx="450" cy="389.64874551971326" rx="9" ry="14" fill="#f4771f" opacity="0.18"/>
+    </g><g transform="rotate(-40 450 585)" opacity="1.00">
+      <path d="M450 585 Q 493.64336917562724 462.7985663082437, 450 410.42652329749103"
+            fill="none" stroke="#1c1917" stroke-width="21.25" stroke-linecap="round"/>
+      <ellipse cx="450" cy="402.42652329749103" rx="9" ry="14" fill="#f4771f" opacity="0.18"/>
+    </g><g transform="rotate(-20 450 585)" opacity="1.00">
+      <path d="M450 585 Q 490.4489247311828 471.7430107526882, 450 423.2043010752688"
+            fill="none" stroke="#1c1917" stroke-width="19.875" stroke-linecap="round"/>
+      <ellipse cx="450" cy="415.2043010752688" rx="9" ry="14" fill="#f4771f" opacity="0.18"/>
+    </g><g transform="rotate(0 450 585)" opacity="1.00">
+      <path d="M450 585 Q 487.2544802867383 480.68745519713264, 450 435.9820788530466"
+            fill="none" stroke="#1c1917" stroke-width="18.5" stroke-linecap="round"/>
+      <ellipse cx="450" cy="427.9820788530466" rx="9" ry="14" fill="#f4771f" opacity="0.18"/>
+    </g><g transform="rotate(20 450 585)" opacity="0.85">
+      <path d="M450 585 Q 484.0600358422939 489.6318996415771, 450 448.7598566308244"
+            fill="none" stroke="#1c1917" stroke-width="17.125" stroke-linecap="round"/>
+      <ellipse cx="450" cy="440.7598566308244" rx="9" ry="14" fill="#f4771f" opacity="0.18"/>
+    </g><g transform="rotate(40 450 585)" opacity="0.18">
+      <path d="M450 585 Q 480.86559139784947 498.5763440860215, 450 461.5376344086021"
+            fill="none" stroke="#1c1917" stroke-width="15.75" stroke-linecap="round"/>
+      <ellipse cx="450" cy="453.5376344086021" rx="9" ry="14" fill="#f4771f" opacity="0.18"/>
+    </g>
+  <g>
+    <circle cx="450" cy="470" r="72" fill="#f7f2e7" stroke="#1c1917" stroke-width="7"/>
+    <path d="M398 425 l-20 -34 l38 12 Z M502 425 l20 -34 l-38 12 Z" fill="#1c1917"/>
+    <path d="M420 460 q12 -10 24 0 M456 460 q12 -10 24 0" stroke="#1c1917" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M436 500 q14 10 28 0" stroke="#c21b2e" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M405 435 q-14 -6 -22 4 M495 435 q14 -6 22 4 M410 480 q-16 8 -18 20 M490 480 q16 8 18 20"
+          stroke="#1c1917" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  
+  
+</svg>
