@@ -13,11 +13,11 @@ export class PreloadService {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private started = false;
 
-  /** Hero-critical image URLs (portraits + depth map; placeholders for now). */
+  /** Hero-critical image URLs (real portraits + depth map). */
   readonly manifest: string[] = [
-    'img/portrait-warrior.svg',
-    'img/portrait-modern.svg',
-    'img/portrait-depth.svg',
+    'img/portrait-warrior.webp',
+    'img/portrait-modern.webp',
+    'img/portrait-depth.webp',
   ];
 
   /** 0–100 */

@@ -63,7 +63,7 @@ interface QuoteLine {
         <!-- talwar -->
         <img
           class="talwar absolute left-1/2 top-[-8%] z-20 h-[125vh] w-auto -translate-x-1/2 select-none"
-          src="img/talwar.svg"
+          src="img/talwar.webp"
           alt=""
           aria-hidden="true"
           draggable="false"
