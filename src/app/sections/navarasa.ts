@@ -2,9 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  inject,
   viewChild,
 } from '@angular/core';
 import { FrameSequenceComponent } from 'ngx-gsap';
+import { ViewportService } from '../core/viewport.service';
 
 interface Movement {
   dev: string;
@@ -35,12 +37,18 @@ interface Movement {
         <span class="text-ink/50">HOW I WORK · IN FOUR MOVEMENTS</span>
       </header>
 
-      <ngx-frame-sequence #seq class="h-screen w-full" [frames]="frames" [pinLength]="320" fit="contain">
+      <ngx-frame-sequence
+        #seq
+        class="h-screen w-full"
+        [frames]="frames"
+        [pinLength]="vp.mobile() ? 220 : 320"
+        fit="contain"
+      >
         @for (m of movements; track m.dev; let i = $index) {
           <div
-            class="absolute top-1/2 z-10 w-[42vw] max-w-md -translate-y-1/2 px-6 transition-all duration-500 md:px-0"
+            class="absolute top-1/2 z-10 w-[82vw] max-w-md -translate-y-1/2 rounded-lg bg-ivory/80 p-4 transition-all duration-500 md:w-[42vw] md:bg-transparent md:p-0"
             [class]="
-              (m.side === 'l' ? 'left-6 md:left-16 text-left ' : 'right-6 md:right-16 text-right ') +
+              (m.side === 'l' ? 'left-4 md:left-16 text-left ' : 'right-4 md:right-16 text-right ') +
               (active() === i ? 'opacity-100 translate-y-[-50%]' : 'opacity-0 translate-y-[-44%] pointer-events-none')
             "
           >
@@ -70,6 +78,7 @@ interface Movement {
 })
 export class Navarasa {
   private readonly seq = viewChild(FrameSequenceComponent);
+  protected readonly vp = inject(ViewportService);
 
   protected readonly frames = Array.from(
     { length: 32 },
