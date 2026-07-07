@@ -21,6 +21,7 @@ import { PortraitShader } from './shared/portrait-shader';
 import { Slash } from './sections/slash';
 import { About } from './sections/about';
 import { Navarasa } from './sections/navarasa';
+import { Journey } from './sections/journey';
 import { Drishti } from './sections/drishti';
 
 @Component({
@@ -41,6 +42,7 @@ import { Drishti } from './sections/drishti';
     Slash,
     About,
     Navarasa,
+    Journey,
     Drishti,
   ],
   templateUrl: './app.html',
@@ -58,9 +60,10 @@ export class App {
     { id: 'about', dev: '३', label: 'ABOUT' },
     { id: 'numbers', dev: '४', label: 'SANKHYA' },
     { id: 'navarasa', dev: '५', label: 'NAVARASA' },
-    { id: 'drishti', dev: '६', label: 'DRISHTI' },
-    { id: 'cta', dev: '७', label: 'INVITE' },
-    { id: 'contact', dev: '८', label: 'SAMPARK' },
+    { id: 'journey', dev: '६', label: 'BHUMI' },
+    { id: 'drishti', dev: '७', label: 'DRISHTI' },
+    { id: 'cta', dev: '८', label: 'INVITE' },
+    { id: 'contact', dev: '९', label: 'SAMPARK' },
   ];
 
   protected readonly menuLinks: MenuLink[] = [

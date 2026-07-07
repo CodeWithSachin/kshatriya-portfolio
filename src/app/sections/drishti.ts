@@ -29,7 +29,7 @@ interface Reflection {
         class="flex items-baseline justify-between border-b border-dotted border-ivory/15 px-6 py-5 text-[10px] tracking-[0.35em] text-sindoor-300 md:px-16"
       >
         <span>
-          ६ · DRISHTI · <span class="font-devanagari text-sm" lang="sa">दृष्टि</span>
+          ७ · DRISHTI · <span class="font-devanagari text-sm" lang="sa">दृष्टि</span>
         </span>
         <span class="text-ivory/40">INSPIRATIONS · FOUR REFLECTIONS</span>
       </header>
