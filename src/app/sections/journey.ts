@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  inject,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
 import gsap from 'gsap';
 import { ScrubTimelineDirective } from 'ngx-gsap';
 import { MaskMorph } from '../shared/mask-morph';
@@ -57,11 +51,11 @@ interface Land {
 
         <!-- morphing mask -->
         <div class="absolute inset-x-0 bottom-0 top-14 z-0 flex justify-center">
-          <div class="relative aspect-[3/4] h-full max-w-[94vw]">
+          <div class="relative aspect-3/4 h-full max-w-[94vw]">
             <app-mask-morph
               #morph
               class="absolute inset-0"
-              [srcs]="['img/mask-ganesha.svg', 'img/mask-nandi.svg', 'img/mask-eagle.svg']"
+              [srcs]="['img/mask-ganesha.webp', 'img/mask-nandi.webp', 'img/mask-eagle.webp']"
             />
           </div>
         </div>
@@ -70,7 +64,9 @@ interface Land {
         @for (land of lands; track land.name; let i = $index) {
           <div
             class="land absolute top-1/2 z-10 w-[82vw] max-w-md -translate-y-1/2 rounded-lg bg-ink/50 p-4 opacity-0 backdrop-blur-sm md:w-[42vw] md:bg-transparent md:p-0 md:backdrop-blur-none"
-            [class]="land.side === 'l' ? 'left-4 md:left-16 text-left' : 'right-4 md:right-16 text-right'"
+            [class]="
+              land.side === 'l' ? 'left-4 md:left-16 text-left' : 'right-4 md:right-16 text-right'
+            "
           >
             <p
               class="mb-3 flex items-baseline gap-3 text-[10px] tracking-[0.3em] text-ivory/50"
@@ -79,8 +75,12 @@ interface Land {
               <span class="font-devanagari text-xl text-sindoor-300" lang="sa">{{ land.dev }}</span>
               CHAPTER · {{ land.chapter }}
             </p>
-            <h3 class="font-display text-[9vw] leading-[0.9] text-ivory md:text-7xl">{{ land.name }}</h3>
-            <p class="mt-3 text-[11px] tracking-[0.3em] text-sindoor-300">{{ land.era }} · {{ land.tag }}</p>
+            <h3 class="font-display text-[9vw] leading-[0.9] text-ivory md:text-7xl">
+              {{ land.name }}
+            </h3>
+            <p class="mt-3 text-[11px] tracking-[0.3em] text-sindoor-300">
+              {{ land.era }} · {{ land.tag }}
+            </p>
             <p class="mt-4 font-body text-ivory/65">{{ land.body }}</p>
           </div>
         }

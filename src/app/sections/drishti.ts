@@ -81,7 +81,7 @@ export class Drishti {
 
   protected readonly frames = Array.from(
     { length: 32 },
-    (_, i) => `frames/drishti/f${String(i + 1).padStart(2, '0')}.svg`,
+    (_, i) => `frames/drishti/f${String(i + 1).padStart(2, '0')}.webp`,
   );
 
   protected readonly active = computed(() => {

@@ -10,29 +10,35 @@
 <!-- 404 overlay on unknown paths -->
 <router-outlet />
 
-
 <app-header [menuOpen]="menuOpen()" (menuToggle)="menuOpen.set(!menuOpen())" />
 <app-menu-overlay [open]="menuOpen()" [links]="menuLinks" (close)="menuOpen.set(false)" />
 <app-chapter-rail [chapters]="chapters" />
 <app-audio-toggle />
 
 <!-- CH 00 · HERO — portrait shader: hover reveals bandhgala under the warrior -->
-<section id="hero" class="grain relative flex min-h-screen flex-col justify-between overflow-hidden bg-ink px-6 pb-10 pt-28 md:px-16">
+<section
+  id="hero"
+  class="grain relative flex min-h-screen flex-col justify-between overflow-hidden bg-ink px-6 pb-10 pt-28 md:px-16"
+>
   <!-- WebGL portrait (placeholders until real shoot — plan §6.1) -->
   <div class="absolute inset-x-0 bottom-0 top-16 z-0 flex justify-center">
     <div class="relative aspect-[4/5] h-full max-w-[92vw]">
       <app-portrait-shader
         class="absolute inset-0"
-        srcA="img/portrait-warrior.svg"
-        srcB="img/portrait-modern.svg"
-        srcDepth="img/portrait-depth.svg"
+        srcA="img/portrait-warrior.webp"
+        srcB="img/portrait-modern.webp"
+        srcDepth="img/portrait-depth.webp"
       />
     </div>
   </div>
 
   <!-- crossing ribbon -->
   <div class="pointer-events-none absolute left-[-10%] top-[46%] z-10 w-[120%] -rotate-6">
-    <div ngxMarquee [speed]="80" class="bg-sindoor-700/90 py-3 font-display text-2xl tracking-widest text-ivory">
+    <div
+      ngxMarquee
+      [speed]="80"
+      class="bg-sindoor-700/90 py-3 font-display text-2xl tracking-widest text-ivory"
+    >
       @for (s of slogans; track s) {
         <span class="mx-6 inline-flex items-center gap-6">
           {{ s }} <span class="inline-block size-1.5 rounded-full bg-kesariya-500"></span>
@@ -53,17 +59,22 @@
   </span>
 
   <div class="relative z-20 mt-auto">
-    <h1 class="text-stroke font-display text-[15vw] leading-[0.85] md:text-[13vw]">SACHIN&nbsp;SINGH</h1>
+    <h1 class="text-stroke font-display text-[15vw] leading-[0.85] md:text-[13vw]">
+      SACHIN&nbsp;SINGH
+    </h1>
     <p class="mt-4 max-w-xl font-body text-ivory/70" ngxInView preset="fade-up">
-      Senior Software Engineer — Bengaluru, <span class="font-devanagari" lang="sa">भारत</span>.
-      4+ years forging large-scale Angular platforms for
-      <span class="text-kesariya-500">70,000+ professionals</span>.
-      Frontend as <span class="text-sindoor-300">kṣātra-dharma</span>
-      <span class="font-devanagari" lang="sa">क्षात्रधर्म</span> — slow, obsessive, a little cinematic.
+      Senior Software Engineer — Bengaluru, <span class="font-devanagari" lang="sa">भारत</span>. 4+
+      years forging large-scale Angular platforms for
+      <span class="text-kesariya-500">70,000+ professionals</span>. Frontend as
+      <span class="text-sindoor-300">kṣātra-dharma</span>
+      <span class="font-devanagari" lang="sa">क्षात्रधर्म</span> — slow, obsessive, a little
+      cinematic.
     </p>
   </div>
 
-  <footer class="relative z-20 flex items-center justify-between pt-6 text-[10px] tracking-[0.35em] text-ivory/40">
+  <footer
+    class="relative z-20 flex items-center justify-between pt-6 text-[10px] tracking-[0.35em] text-ivory/40"
+  >
     <span><span class="text-sindoor-300">●</span> AVAILABLE FOR WORK · 2026</span>
     <span class="text-kesariya-500">SCROLL ॥</span>
   </footer>
@@ -71,13 +82,20 @@
 
 <!-- CH 01 · MANIFESTO (split-reveal scrub) -->
 <section id="manifesto" class="grain bg-ink px-6 py-40 md:px-16">
-  <p class="mb-10 text-[10px] tracking-[0.35em] text-sindoor-300">— MANIFESTO · SO… WHY WILL YOU HIRE ME?</p>
-  <h2 ngxSplitReveal mode="words" class="max-w-5xl font-display text-4xl italic leading-tight text-ivory md:text-6xl">
-    I was drawn to a world where design meets logic — where a page can feel like
-    cinema and still ship fast. That is what pulled me into frontend.
+  <p class="mb-10 text-[10px] tracking-[0.35em] text-sindoor-300">
+    — MANIFESTO · SO… WHY WILL YOU HIRE ME?
+  </p>
+  <h2
+    ngxSplitReveal
+    mode="words"
+    class="max-w-5xl font-display text-4xl italic leading-tight text-ivory md:text-6xl"
+  >
+    I was drawn to a world where design meets logic — where a page can feel like cinema and still
+    ship fast. That is what pulled me into frontend.
   </h2>
   <p class="mt-10 font-body text-sm tracking-[0.25em] text-ivory/50" ngxInView preset="fade">
-    SACHIN · <span class="font-devanagari text-xl text-kesariya-500" lang="sa">संकल्प</span> · V.S. 2083
+    SACHIN · <span class="font-devanagari text-xl text-kesariya-500" lang="sa">संकल्प</span> · V.S.
+    2083
   </p>
 </section>
 
@@ -92,7 +110,9 @@
   <p class="mb-14 text-[10px] tracking-[0.35em] text-sindoor-700">
     ४ · <span class="font-devanagari" lang="sa">सङ्ख्या</span> · BY THE NUMBERS — TALLIED SO FAR
   </p>
-  <div class="grid grid-cols-1 divide-y divide-ink/10 border border-ink/10 sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
+  <div
+    class="grid grid-cols-1 divide-y divide-ink/10 border border-ink/10 sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0"
+  >
     <div class="p-10" ngxInView preset="fade-up">
       <span class="font-display text-7xl" [ngxCountUp]="4" suffix="+"></span>
       <p class="mt-4 font-body font-semibold">Years in the Craft</p>
@@ -136,8 +156,12 @@
     <span class="text-stroke mx-8 font-devanagari" lang="sa">उत्तिष्ठत जाग्रत</span>
   </div>
   <div class="mt-20 flex justify-center">
-    <a href="#contact" ngxHoverSpring ngxPress
-       class="rounded-full bg-sindoor-500 px-10 py-5 font-body font-semibold text-ivory">
+    <a
+      href="#contact"
+      ngxHoverSpring
+      ngxPress
+      class="rounded-full bg-sindoor-500 px-10 py-5 font-body font-semibold text-ivory"
+    >
       Are you ready to build something great together? ↗
     </a>
   </div>
@@ -152,7 +176,9 @@
   >
 
   <div class="relative mb-28">
-    <p class="mb-12 flex items-baseline justify-between text-[10px] tracking-[0.35em] text-sindoor-300">
+    <p
+      class="mb-12 flex items-baseline justify-between text-[10px] tracking-[0.35em] text-sindoor-300"
+    >
       <span>९ · <span class="font-devanagari text-sm" lang="sa">संवाद</span> · BOOK A CALL</span>
       <span class="text-ivory/40">PICK A TIME</span>
     </p>
@@ -160,35 +186,63 @@
       LET'S CREATE<br />SOMETHING<br />TOGETHER
     </h2>
     <p class="mx-auto mt-8 max-w-xl text-center font-body text-ivory/60">
-      Pick a slot below — no back-and-forth emails. If your project is bigger than a
-      15-minute chat, we'll extend on the call.
+      Pick a slot below — no back-and-forth emails. If your project is bigger than a 15-minute chat,
+      we'll extend on the call.
     </p>
     <app-cal-embed class="mt-14 block" calLink="devil-oper/15min" />
   </div>
 
   <p class="mb-10 text-[10px] tracking-[0.35em] text-ivory/40">
-    <span class="font-devanagari text-sindoor-300" lang="sa">संपर्क</span> · OR REACH OUT THE OLD-FASHIONED WAY
+    <span class="font-devanagari text-sindoor-300" lang="sa">संपर्क</span> · OR REACH OUT THE
+    OLD-FASHIONED WAY
   </p>
   <div class="divide-y divide-ivory/10 border-y border-ivory/10">
-    <a href="mailto:sachinnnsingh0510@gmail.com" ngxHoverSpring class="flex flex-wrap items-baseline justify-between gap-2 py-8">
+    <a
+      href="mailto:sachinnnsingh0510@gmail.com"
+      ngxHoverSpring
+      class="flex flex-wrap items-baseline justify-between gap-2 py-8"
+    >
       <span class="text-[10px] tracking-[0.3em] text-ivory/40">EMAIL</span>
-      <span class="font-display text-2xl text-sindoor-300 md:text-5xl">sachinnnsingh0510&#64;gmail.com</span>
+      <span class="font-display text-2xl text-sindoor-300 md:text-5xl"
+        >sachinnnsingh0510&#64;gmail.com</span
+      >
       <span class="text-ivory/40">↗</span>
     </a>
     <!-- TODO: replace with your exact profile URLs -->
-    <a href="https://www.linkedin.com/in/sachinnnsingh" target="_blank" rel="noopener" ngxHoverSpring class="flex items-baseline justify-between py-8">
+    <a
+      href="https://www.linkedin.com/in/sachinasingh"
+      target="_blank"
+      rel="noopener"
+      ngxHoverSpring
+      class="flex items-baseline justify-between py-8"
+    >
       <span class="font-display text-3xl md:text-4xl">LINKEDIN</span>
-      <span class="hidden font-body text-ivory/50 md:block">Professional DMs welcome. Keep it career-related… or not.</span>
+      <span class="hidden font-body text-ivory/50 md:block"
+        >Professional DMs welcome. Keep it career-related… or not.</span
+      >
       <span class="text-ivory/40">↗</span>
     </a>
-    <a href="https://github.com/devil-oper" target="_blank" rel="noopener" ngxHoverSpring class="flex items-baseline justify-between py-8">
+    <a
+      href="https://github.com/CodeWithSachin"
+      target="_blank"
+      rel="noopener"
+      ngxHoverSpring
+      class="flex items-baseline justify-between py-8"
+    >
       <span class="font-display text-3xl md:text-4xl">GITHUB</span>
-      <span class="hidden font-body text-ivory/50 md:block">Nx monorepos, FastAPI tools — maybe find this site's code.</span>
+      <span class="hidden font-body text-ivory/50 md:block"
+        >Nx monorepos, FastAPI tools — maybe find this site's code.</span
+      >
       <span class="text-ivory/40">↗</span>
     </a>
   </div>
-  <footer class="mt-16 flex items-center justify-between text-[10px] tracking-[0.35em] text-ivory/40">
-    <span>◎ SACHIN SINGH <span class="font-devanagari text-sindoor-300" lang="sa">अनन्त</span> © 2026</span>
+  <footer
+    class="mt-16 flex items-center justify-between text-[10px] tracking-[0.35em] text-ivory/40"
+  >
+    <span
+      >◎ SACHIN SINGH <span class="font-devanagari text-sindoor-300" lang="sa">अनन्त</span> ©
+      2026</span
+    >
     <span>V.S. 2083 · PORTFOLIO</span>
   </footer>
 </section>
