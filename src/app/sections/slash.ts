@@ -60,15 +60,17 @@ interface QuoteLine {
           </div>
         </div>
 
-        <!-- talwar — 48-frame video sequence driven by this chapter's timeline -->
-        <ngx-frame-sequence
-          #talwarSeq
-          class="pointer-events-none absolute inset-0 z-20"
-          [frames]="talwarFrames"
-          [external]="true"
-          fit="contain"
-          aria-hidden="true"
-        />
+        <!-- talwar — 48-frame video sequence driven by this chapter's timeline.
+             Wrapper div owns positioning (host styles can't fight consumer classes). -->
+        <div class="pointer-events-none absolute inset-0 z-20" aria-hidden="true">
+          <ngx-frame-sequence
+            #talwarSeq
+            class="block h-full w-full"
+            [frames]="talwarFrames"
+            [external]="true"
+            fit="contain"
+          />
+        </div>
 
         <!-- quote stage -->
         <figure class="absolute inset-0 z-30">
