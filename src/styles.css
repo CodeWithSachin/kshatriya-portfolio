@@ -31,8 +31,14 @@
 }
 
 /* bespoke utilities (grain overlay, stroke text) */
-@utility grain {
-  position: relative;
+/* IMPORTANT: grain's position default must live INSIDE @layer utilities —
+   un-layered author CSS outranks ALL layered CSS regardless of specificity,
+   so an un-layered rule here silently broke `fixed` overlays (menu, 404).
+   Inside the layer, :where() (zero specificity) lets fixed/absolute/sticky win. */
+@layer utilities {
+  :where(.grain) {
+    position: relative;
+  }
 }
 .grain::after {
   content: "";

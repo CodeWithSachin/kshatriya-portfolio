@@ -3,7 +3,9 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 @Component({
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'fixed inset-x-0 top-0 z-40 block' },
+  // z-[46]: must float ABOVE the menu overlay (z-45) so the hamburger→✕
+  // stays clickable to close it, while staying below the preloader (z-50).
+  host: { class: 'fixed inset-x-0 top-0 z-[46] block' },
   template: `
     <div class="flex items-start justify-between p-6 md:px-10 md:py-8">
       <a href="#hero" class="font-display text-lg leading-none tracking-wide">

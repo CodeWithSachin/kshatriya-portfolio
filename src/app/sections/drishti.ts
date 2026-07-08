@@ -38,7 +38,7 @@ interface Reflection {
 
       <ngx-frame-sequence
         #seq
-        class="h-screen w-full"
+        class="relative h-screen w-full"
         [frames]="frames"
         [pinLength]="vp.mobile() ? 220 : 320"
         fit="cover"
