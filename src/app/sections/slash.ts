@@ -36,23 +36,37 @@ interface QuoteLine {
       (timelineReady)="build($event)"
     >
       <div class="sticky top-0 h-screen overflow-hidden">
-        <app-petals-canvas variant="ash" [density]="vp.mobile() ? 36 : 70" class="absolute inset-0 z-0" />
+        <app-petals-canvas
+          variant="ash"
+          [density]="vp.mobile() ? 36 : 70"
+          class="absolute inset-0 z-0"
+        />
 
         <!-- ghost word layers -->
-        <div class="ghost-a pointer-events-none absolute left-0 top-[12%] z-0 w-max whitespace-nowrap font-display text-[11vw] leading-none text-ivory/5">
-          FLINCH <span class="text-ivory/10">×</span> FEAR <span class="text-ivory/10">×</span>
-          TREMBLE <span class="text-ivory/10">×</span> DREAD <span class="text-ivory/10">×</span>
+        <div
+          class="ghost-a pointer-events-none absolute left-0 top-[12%] z-0 w-max whitespace-nowrap font-display text-[11vw] leading-none text-ivory/5"
+        >
           FLINCH <span class="text-ivory/10">×</span> FEAR
+          <span class="text-ivory/10">×</span> TREMBLE <span class="text-ivory/10">×</span> DREAD
+          <span class="text-ivory/10">×</span> FLINCH <span class="text-ivory/10">×</span> FEAR
         </div>
-        <div class="ghost-b pointer-events-none absolute left-0 top-[64%] z-0 w-max whitespace-nowrap font-display text-[11vw] leading-none text-ivory/5">
-          DREAD <span class="text-ivory/10">×</span> FLINCH <span class="text-ivory/10">×</span>
-          FEAR <span class="text-ivory/10">×</span> TREMBLE <span class="text-ivory/10">×</span>
+        <div
+          class="ghost-b pointer-events-none absolute left-0 top-[64%] z-0 w-max whitespace-nowrap font-display text-[11vw] leading-none text-ivory/5"
+        >
           DREAD <span class="text-ivory/10">×</span> FLINCH
+          <span class="text-ivory/10">×</span> FEAR <span class="text-ivory/10">×</span> TREMBLE
+          <span class="text-ivory/10">×</span> DREAD <span class="text-ivory/10">×</span> FLINCH
         </div>
 
         <!-- GO ANYWAY band (continuous marquee) -->
-        <div class="pointer-events-none absolute left-[-10%] top-[42%] z-10 w-[120%] -rotate-3 opacity-60">
-          <div ngxMarquee [speed]="60" class="font-display text-[6vw] leading-none text-sindoor-700">
+        <div
+          class="pointer-events-none absolute left-[-10%] top-[42%] z-10 w-[120%] -rotate-3 opacity-60"
+        >
+          <div
+            ngxMarquee
+            [speed]="60"
+            class="font-display text-[6vw] leading-none text-sindoor-700"
+          >
             <span class="mx-8">GO ANYWAY</span>
             <span class="font-devanagari mx-8" lang="sa">क्षात्रधर्म</span>
             <span class="mx-8">GO ANYWAY</span>
@@ -61,8 +75,10 @@ interface QuoteLine {
         </div>
 
         <!-- talwar — 48-frame video sequence driven by this chapter's timeline.
-             Wrapper div owns positioning (host styles can't fight consumer classes). -->
-        <div class="pointer-events-none absolute inset-0 z-20" aria-hidden="true">
+             Wrapper div owns positioning (host styles can't fight consumer classes).
+             screen-blend: the frames' black background becomes transparent, so
+             ghost words / GO ANYWAY stay visible behind the blade. -->
+        <div class="pointer-events-none absolute inset-0 z-20 [&_canvas]:mix-blend-screen" aria-hidden="true">
           <ngx-frame-sequence
             #talwarSeq
             class="block h-full w-full"
@@ -81,7 +97,8 @@ interface QuoteLine {
                   {{ line.sa }}
                 </span>
                 <span class="mt-4 block font-display text-4xl leading-tight text-ivory md:text-7xl">
-                  {{ line.pre }}<span class="text-sindoor-300">{{ line.hot }}</span>{{ line.post }}
+                  {{ line.pre }}<span class="text-sindoor-300">{{ line.hot }}</span
+                  >{{ line.post }}
                 </span>
               </div>
             }
@@ -96,10 +113,17 @@ interface QuoteLine {
 
         <!-- bottom whisper strip -->
         <div class="pointer-events-none absolute inset-x-0 bottom-6 z-10 opacity-50">
-          <div ngxMarquee [speed]="40" [direction]="-1" class="font-display text-2xl italic text-ivory/20">
-            <span class="mx-6">the hand will shake</span><span class="mx-6 text-sindoor-700">·</span>
+          <div
+            ngxMarquee
+            [speed]="40"
+            [direction]="-1"
+            class="font-display text-2xl italic text-ivory/20"
+          >
+            <span class="mx-6">the hand will shake</span
+            ><span class="mx-6 text-sindoor-700">·</span>
             <span class="mx-6">the heart will not</span><span class="mx-6 text-sindoor-700">·</span>
-            <span class="mx-6">the hand will shake</span><span class="mx-6 text-sindoor-700">·</span>
+            <span class="mx-6">the hand will shake</span
+            ><span class="mx-6 text-sindoor-700">·</span>
             <span class="mx-6">the heart will not</span><span class="mx-6 text-sindoor-700">·</span>
           </div>
         </div>
@@ -118,9 +142,19 @@ export class Slash {
   );
 
   protected readonly lines: QuoteLine[] = [
-    { sa: 'क्लैब्यं मा स्म गमः पार्थ', pre: 'Yield not to ', hot: 'weakness', post: ', O Pārtha —' },
+    {
+      sa: 'क्लैब्यं मा स्म गमः पार्थ',
+      pre: 'Yield not to ',
+      hot: 'weakness',
+      post: ', O Pārtha —',
+    },
     { sa: 'नैतत्त्वय्युपपद्यते', pre: 'it does ', hot: 'not befit', post: ' you.' },
-    { sa: 'क्षुद्रं हृदयदौर्बल्यं त्यक्त्वा', pre: 'Cast off this petty ', hot: 'faint-heartedness', post: ' —' },
+    {
+      sa: 'क्षुद्रं हृदयदौर्बल्यं त्यक्त्वा',
+      pre: 'Cast off this petty ',
+      hot: 'faint-heartedness',
+      post: ' —',
+    },
     { sa: 'उत्तिष्ठ परन्तप', pre: '', hot: 'Arise', post: ', scorcher of foes.' },
   ];
 
@@ -136,8 +170,10 @@ export class Slash {
     // talwar video scrubs with the chapter (same pattern as the journey morph)
     const seq = this.talwarSeq();
     tl.eventCallback('onUpdate', () => seq.setProgress(tl.progress()));
-    if (ghostA) tl.fromTo(ghostA, { xPercent: 2 }, { xPercent: -34, ease: 'none', duration: TOTAL }, 0);
-    if (ghostB) tl.fromTo(ghostB, { xPercent: -30 }, { xPercent: 2, ease: 'none', duration: TOTAL }, 0);
+    if (ghostA)
+      tl.fromTo(ghostA, { xPercent: 2 }, { xPercent: -34, ease: 'none', duration: TOTAL }, 0);
+    if (ghostB)
+      tl.fromTo(ghostB, { xPercent: -30 }, { xPercent: 2, ease: 'none', duration: TOTAL }, 0);
 
     const step = TOTAL / this.lines.length; // 3 per line
     q.forEach((line, i) => {
