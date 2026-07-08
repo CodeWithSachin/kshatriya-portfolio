@@ -1,7 +1,7 @@
 # Kshatriya Portfolio
 
 A cinematic, chapter-based scroll portfolio with a **Rajput warrior / Sanskrit** identity —
-structure inspired by [mina-massoud.com](https://mina-massoud.com/).
+structure inspired by [mina-massoud.com](https://mina-massoud.com/) using Angular v22.
 Full analysis, theme transposition, and build phases: **[docs/REBUILD-PLAN.md](docs/REBUILD-PLAN.md)**.
 
 ## Stack
