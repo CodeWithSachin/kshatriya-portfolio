@@ -10,7 +10,7 @@ import {
   output,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import gsap from 'gsap';
+import { MotionService } from 'ngx-motion';
 import { ScrollService } from 'ngx-gsap';
 
 export interface MenuLink {
@@ -21,9 +21,10 @@ export interface MenuLink {
 }
 
 /**
- * अनुक्रम INDEX — full-screen overlay menu.
+ * अनुक्रम INDEX — full-screen overlay menu (viewport-fixed).
+ * Entrance: staggered rise via WAAPI (motion.dev) — deliberately NOT gsap:
+ * the shell's gates must never depend on a shared ticker (see preloader).
  * Semantics: modal dialog; Escape closes; links smooth-scroll via Lenis.
- * Entrance: staggered rise of the big links (GSAP, reduced-motion safe).
  */
 @Component({
   selector: 'app-menu-overlay',
@@ -32,10 +33,11 @@ export interface MenuLink {
   template: `
     @if (open()) {
       <div
-        class="grain fixed inset-0 z-[45] flex flex-col justify-between bg-ink/[0.98] p-6 md:p-10"
+        class="grain fixed inset-0 z-[45] flex flex-col justify-between overflow-y-auto bg-ink/[0.98] p-6 md:p-10"
         role="dialog"
         aria-modal="true"
         aria-label="Site index"
+        tabindex="-1"
         (keydown.escape)="close.emit()"
       >
         <div class="flex items-start justify-between text-[10px] tracking-[0.35em] text-ivory/50">
@@ -52,7 +54,7 @@ export interface MenuLink {
               <li class="menu-link flex items-baseline gap-6 opacity-0">
                 <span class="font-devanagari w-8 text-xl text-sindoor-500" lang="sa">{{ link.dev }}</span>
                 <a
-                  class="font-display text-6xl italic leading-none text-ivory transition-colors hover:text-sindoor-300 md:text-8xl"
+                  class="font-display text-5xl italic leading-none text-ivory transition-colors hover:text-sindoor-300 md:text-8xl"
                   [href]="'#' + link.id"
                   (click)="go($event, link.id)"
                 >
@@ -77,6 +79,7 @@ export interface MenuLink {
 export class MenuOverlay {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly scroll = inject(ScrollService);
+  private readonly motion = inject(MotionService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly open = input.required<boolean>();
@@ -85,26 +88,34 @@ export class MenuOverlay {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
-    let ctx: gsap.Context | undefined;
+    let cancels: Array<() => void> = [];
 
-    // Re-runs whenever `open()` flips; animates links in after they render.
+    // Runs after render whenever `open()` flips true: focus the dialog and
+    // stagger the links in. WAAPI commits final styles, so links stay visible.
     afterRenderEffect(() => {
       if (!this.isBrowser || !this.open()) return;
-      ctx?.revert();
-      ctx = gsap.context(() => {
-        gsap.to('.menu-link', {
-          opacity: 1,
-          y: 0,
-          startAt: { y: 36 },
-          duration: 0.7,
-          stagger: 0.07,
-          ease: 'power3.out',
-          delay: 0.05,
-        });
-      }, this.host.nativeElement);
+      const dialog = this.host.nativeElement.querySelector<HTMLElement>('[role="dialog"]');
+      dialog?.focus();
+
+      const links = this.host.nativeElement.querySelectorAll<HTMLElement>('.menu-link');
+      cancels.forEach((c) => c());
+      cancels = [];
+
+      if (this.motion.reduced) {
+        links.forEach((l) => (l.style.opacity = '1'));
+        return;
+      }
+      links.forEach((l, i) => {
+        const controls = this.motion.animate(
+          l,
+          { opacity: [0, 1], y: [36, 0] },
+          { duration: 0.55, delay: 0.05 + i * 0.07, ease: [0.22, 1, 0.36, 1] },
+        );
+        cancels.push(() => controls.stop());
+      });
     });
 
-    destroyRef.onDestroy(() => ctx?.revert());
+    destroyRef.onDestroy(() => cancels.forEach((c) => c()));
   }
 
   protected go(event: Event, id: string): void {

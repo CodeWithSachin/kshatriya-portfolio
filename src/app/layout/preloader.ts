@@ -7,7 +7,6 @@ import {
   output,
   signal,
 } from '@angular/core';
-import gsap from 'gsap';
 import { PreloadService } from '../core/preload.service';
 import { ViewportService } from '../core/viewport.service';
 import { PetalsCanvas } from './petals-canvas';
@@ -130,11 +129,25 @@ export class Preloader {
   protected enter(): void {
     if (!this.preload.done() || this.exiting()) return;
     this.exiting.set(true);
-    gsap.to(this.host.nativeElement, {
-      autoAlpha: 0,
-      duration: 0.7,
-      ease: 'power2.inOut',
-      onComplete: () => this.entered.emit(),
-    });
+    // Web Animations API, NOT gsap — and never GATE entry on the animation:
+    // Chrome suspends the animation timeline in hidden/background tabs, so a
+    // timeout fallback guarantees entry completes no matter what.
+    const host = this.host.nativeElement;
+    let emitted = false;
+    const done = () => {
+      if (emitted) return;
+      emitted = true;
+      this.entered.emit();
+    };
+    try {
+      const anim = host.animate(
+        [{ opacity: 1 }, { opacity: 0, visibility: 'hidden' }],
+        { duration: 650, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
+      );
+      anim.finished.then(done).catch(done);
+    } catch {
+      done();
+    }
+    setTimeout(done, 1100);
   }
 }

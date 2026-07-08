@@ -76,12 +76,12 @@ interface QuoteLine {
 
         <!-- talwar — 48-frame video sequence driven by this chapter's timeline.
              Wrapper div owns positioning (host styles can't fight consumer classes).
-             screen-blend: the frames' black background becomes transparent, so
-             ghost words / GO ANYWAY stay visible behind the blade. -->
-        <div class="pointer-events-none absolute inset-0 z-20 [&_canvas]:mix-blend-screen" aria-hidden="true">
+             Frames carry TRUE alpha (luma-keyed via scripts/key-frames.mjs), so
+             ghost words / GO ANYWAY show through — no blend mode needed. -->
+        <div class="pointer-events-none absolute inset-0 z-20" aria-hidden="true">
           <ngx-frame-sequence
             #talwarSeq
-            class="block h-full w-full"
+            class="relative block h-full w-full"
             [frames]="talwarFrames"
             [external]="true"
             fit="contain"
