@@ -64,19 +64,19 @@ function probe(file) {
   return { dur: 0, w: 0, h: 0 };
 }
 
-async function extract(video, outDir, scaleW) {
+async function extract(video, outDir, scaleW, count = 32) {
   const tmp = join(root, 'tmp-frames');
   rmSync(tmp, { recursive: true, force: true });
   mkdirSync(tmp, { recursive: true });
   const { dur, w, h } = probe(video);
-  const fps = 33 / Math.max(0.5, dur); // aim ≥33, trim to 32
+  const fps = (count + 1) / Math.max(0.5, dur); // aim ≥count, trim
   execFileSync(ffmpeg, [
     '-i', video,
     '-vf', `fps=${fps.toFixed(4)},scale=${Math.min(scaleW, w)}:-2`,
     '-y', join(tmp, 'f%04d.png'),
   ], { stdio: 'pipe' });
 
-  const pngs = readdirSync(tmp).filter((f) => f.endsWith('.png')).sort().slice(0, 32);
+  const pngs = readdirSync(tmp).filter((f) => f.endsWith('.png')).sort().slice(0, count);
   mkdirSync(join(pub, outDir), { recursive: true });
   // clear old placeholder frames
   for (const f of readdirSync(join(pub, outDir))) rmSync(join(pub, outDir, f));
@@ -96,6 +96,13 @@ const tiger = join(pub, 'tiger.mp4');
 if (existsSync(tiger)) {
   await extract(tiger, 'frames/navarasa', 960);
   renameSync(tiger, join(src, 'tiger.mp4'));
+}
+
+// talwar: 48 frames — the slash chapter has the longest scrub (≈500vh)
+const talwar = join(pub, 'talwar.mp4');
+if (existsSync(talwar)) {
+  await extract(talwar, 'frames/talwar', 900, 48);
+  renameSync(talwar, join(src, 'talwar.mp4'));
 }
 
 // two drishti takes → prefer the wider aspect; tie → the larger file

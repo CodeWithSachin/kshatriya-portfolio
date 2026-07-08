@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
 import gsap from 'gsap';
-import { MarqueeDirective, ScrubTimelineDirective } from 'ngx-gsap';
+import { FrameSequenceComponent, MarqueeDirective, ScrubTimelineDirective } from 'ngx-gsap';
 import { PetalsCanvas } from '../layout/petals-canvas';
 import { ViewportService } from '../core/viewport.service';
 
@@ -22,7 +22,7 @@ interface QuoteLine {
  */
 @Component({
   selector: 'app-slash',
-  imports: [ScrubTimelineDirective, MarqueeDirective, PetalsCanvas],
+  imports: [ScrubTimelineDirective, MarqueeDirective, PetalsCanvas, FrameSequenceComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section
@@ -60,13 +60,14 @@ interface QuoteLine {
           </div>
         </div>
 
-        <!-- talwar -->
-        <img
-          class="talwar absolute left-1/2 top-[-8%] z-20 h-[125vh] w-auto -translate-x-1/2 select-none"
-          src="img/talwar.webp"
-          alt=""
+        <!-- talwar — 48-frame video sequence driven by this chapter's timeline -->
+        <ngx-frame-sequence
+          #talwarSeq
+          class="pointer-events-none absolute inset-0 z-20"
+          [frames]="talwarFrames"
+          [external]="true"
+          fit="contain"
           aria-hidden="true"
-          draggable="false"
         />
 
         <!-- quote stage -->
@@ -106,7 +107,13 @@ interface QuoteLine {
 })
 export class Slash {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly talwarSeq = viewChild.required(FrameSequenceComponent);
   protected readonly vp = inject(ViewportService);
+
+  protected readonly talwarFrames = Array.from(
+    { length: 48 },
+    (_, i) => `frames/talwar/f${String(i + 1).padStart(2, '0')}.webp`,
+  );
 
   protected readonly lines: QuoteLine[] = [
     { sa: 'क्लैब्यं मा स्म गमः पार्थ', pre: 'Yield not to ', hot: 'weakness', post: ', O Pārtha —' },
@@ -120,20 +127,13 @@ export class Slash {
     const stage = this.host.nativeElement;
     const q = stage.querySelectorAll<HTMLElement>('.q-line');
     const attr = stage.querySelector<HTMLElement>('.q-attr');
-    const sword = stage.querySelector<HTMLElement>('.talwar');
     const ghostA = stage.querySelector<HTMLElement>('.ghost-a');
     const ghostB = stage.querySelector<HTMLElement>('.ghost-b');
     const TOTAL = 12;
 
-    if (sword) {
-      gsap.set(sword, { transformOrigin: '50% 18%' });
-      tl.fromTo(
-        sword,
-        { rotate: -14, yPercent: -22 },
-        { rotate: 42, yPercent: 14, ease: 'none', duration: TOTAL },
-        0,
-      );
-    }
+    // talwar video scrubs with the chapter (same pattern as the journey morph)
+    const seq = this.talwarSeq();
+    tl.eventCallback('onUpdate', () => seq.setProgress(tl.progress()));
     if (ghostA) tl.fromTo(ghostA, { xPercent: 2 }, { xPercent: -34, ease: 'none', duration: TOTAL }, 0);
     if (ghostB) tl.fromTo(ghostB, { xPercent: -30 }, { xPercent: 2, ease: 'none', duration: TOTAL }, 0);
 
