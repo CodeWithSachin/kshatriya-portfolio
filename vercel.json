@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "dist/kshatriya-portfolio/browser",
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+}

@@ -5,6 +5,8 @@
     "ng": "ng",
     "start": "ng serve --port 4101",
     "build": "ng build",
+    "build:libs": "ng build ngx-gsap && ng build ngx-motion",
+    "build:vercel": "npm run build:libs && ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:kshatriya-portfolio": "node dist/kshatriya-portfolio/server/server.mjs"
