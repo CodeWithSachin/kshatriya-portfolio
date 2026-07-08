@@ -36,6 +36,18 @@ ng build                                  # production build (browser + server +
 npm run serve:ssr:kshatriya-portfolio     # run SSR server → http://localhost:4000
 ```
 
+## Deploy (Vercel)
+
+```bash
+npm i -g vercel
+vercel        # first run: link the project, accept the Angular preset
+vercel --prod
+```
+
+`*.vercel.app` is already in the SSR host allowlist. When you attach a custom
+domain: add it to `security.allowedHosts` in `angular.json`, set the absolute
+`og:image` URL in `src/index.html`, rebuild, redeploy.
+
 ## Notes
 
 - **SSRF host allowlist (v22)**: the SSR server validates the `Host` header at runtime

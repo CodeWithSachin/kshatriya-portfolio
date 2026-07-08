@@ -3,19 +3,41 @@
  *   node scripts/gen-og.mjs
  */
 import { Resvg } from '@resvg/resvg-js';
-import { writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import sharp from 'sharp';
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0a0a0a"/>
-  <!-- sun crest, right side -->
+const root = new URL('..', import.meta.url).pathname;
+
+// Right panel: the real warrior portrait if present, else the sun crest.
+const portraitPath = join(root, 'public', 'img', 'portrait-warrior.webp');
+let rightPanel = `
   <g transform="translate(880 315)" opacity="0.9">
     <circle r="150" fill="#c21b2e"/>
     <circle r="150" fill="none" stroke="#c9a24b" stroke-width="7"/>
     ${Array.from({ length: 12 }, (_, i) => `<path d="M0 -235 L26 -140 0 -164 -26 -140 Z" fill="#f4771f" transform="rotate(${i * 30})"/>`).join('')}
-    <path d="M-58 -22 q28 -22 56 -4 M2 -26 q28 -18 56 4" stroke="#1a0505" stroke-width="10" fill="none" stroke-linecap="round"/>
-    <path d="M-46 52 q46 34 92 0" stroke="#1a0505" stroke-width="10" fill="none" stroke-linecap="round"/>
-  </g>
+  </g>`;
+
+if (existsSync(portraitPath)) {
+  const img = sharp(portraitPath).resize({ height: 630 });
+  const buf = await img.png().toBuffer();
+  const meta = await sharp(buf).metadata();
+  const w = meta.width ?? 472;
+  const x = 1200 - w;
+  rightPanel = `
+  <image href="data:image/png;base64,${buf.toString('base64')}" x="${x}" y="0" width="${w}" height="630"/>
+  <rect x="${x}" y="0" width="${Math.round(w * 0.45)}" height="630" fill="url(#fade)"/>`;
+}
+
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a0a0a"/>
+      <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  ${rightPanel}
   <!-- rule -->
   <rect x="80" y="150" width="56" height="6" fill="#c21b2e"/>
   <text x="80" y="130" font-family="Georgia, serif" font-size="26" letter-spacing="12" fill="#f4771f">क्षत्रिय · V.S. 2083</text>
@@ -28,6 +50,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
 </svg>`;
 
 const png = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
-const out = join(new URL('..', import.meta.url).pathname, 'public', 'og.png');
+const out = join(root, 'public', 'og.png');
 writeFileSync(out, png);
 console.log(`✓ og.png (${(png.length / 1024).toFixed(0)} KB)`);
