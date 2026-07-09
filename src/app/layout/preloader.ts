@@ -2,19 +2,23 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  PLATFORM_ID,
   computed,
+  effect,
   inject,
   output,
   signal,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { PreloadService } from '../core/preload.service';
 import { ViewportService } from '../core/viewport.service';
 import { PetalsCanvas } from './petals-canvas';
 
 /**
  * CH 00 · ENTERING — full-screen gate. Rolling three-digit counter tracks
- * PreloadService.progress; at 100% the overlay becomes tappable and exits
- * with a fade, emitting (entered) so the app can init Lenis + audio.
+ * PreloadService.progress; at 100% it AUTO-ENTERS after a short beat
+ * (a tap skips the wait). Audio can't autoplay without a gesture, so the
+ * theme starts from the bottom-left toggle instead.
  */
 @Component({
   selector: 'app-preloader',
@@ -102,7 +106,7 @@ import { PetalsCanvas } from './petals-canvas';
             [class]="preload.done() ? 'pulse-soft text-ivory' : 'text-ivory/30'"
           >
             @if (preload.done()) {
-              TAP TO ENTER · AUDIO ON FOR FULL EXPERIENCE
+              ENTERING · <span class="font-devanagari" lang="sa">प्रवेश</span>
             } @else {
               LOADING · प्रतीक्षा
             }
@@ -116,9 +120,19 @@ export class Preloader {
   protected readonly preload = inject(PreloadService);
   protected readonly vp = inject(ViewportService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly exiting = signal(false);
 
   readonly entered = output<void>();
+
+  constructor() {
+    // Auto-enter once loading completes — brief beat so "100" registers.
+    effect(() => {
+      if (this.isBrowser && this.preload.done()) {
+        setTimeout(() => this.enter(), 700);
+      }
+    });
+  }
 
   /** Three digit values (hundreds/tens/ones) for the rolling columns. */
   protected readonly digits = computed(() => {
