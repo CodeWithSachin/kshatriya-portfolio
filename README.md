@@ -6,21 +6,40 @@ Full analysis, theme transposition, and build phases: **[docs/REBUILD-PLAN.md](d
 
 ## Stack
 
-| Layer | Tech |
-|---|---|
-| Framework | Angular v22 (zoneless, OnPush default, SSR + prerender) |
-| Styling | Tailwind CSS v4 (`@theme` design tokens in `src/styles.css`) |
-| Scroll cinematics | GSAP 3 + ScrollTrigger + SplitText, Lenis — wrapped in **`projects/ngx-gsap`** |
-| Micro-interactions | motion.dev — wrapped in **`projects/ngx-motion`** |
-| WebGL (hero portrait, mask morphs) | OGL (to be added per plan Phase 2/6) |
+| Layer                              | Tech                                                                                  |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Framework                          | Angular v22 (zoneless, OnPush default, SSR + prerender)                               |
+| Styling                            | Tailwind CSS v4 (`@theme` design tokens in `src/styles.css`)                          |
+| Scroll cinematics                  | GSAP 3 + ScrollTrigger + SplitText, Lenis — wrapped in **`@codewithsachin/ngx-gsap`** |
+| Micro-interactions                 | motion.dev — wrapped in **`@codewithsachin/ngx-motion`**                              |
+| QR codes                           | own encoder + SVG renderer — **`@codewithsachin/ngx-style-qr`**                       |
+| WebGL (hero portrait, mask morphs) | OGL (to be added per plan Phase 2/6)                                                  |
 
 ## Workspace
 
+Three publishable Angular libraries live here alongside the site that uses them, plus a docs
+page for `uusid`, which ships from its own repo. Each has a live demo + integration docs page
+on the site itself.
+
+| Package                                                                           | Docs & demo                                                | Exports                                                                                                            |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [`@codewithsachin/ngx-style-qr`](projects/ngx-style-qr)                           | [/packages/qr](https://sachinsingh.me/packages/qr)         | `<ngx-style-qr>`, `encodeQr()`, `buildSvgModel()`                                                                  |
+| [`@code_with_sachin/uusid`](https://github.com/CodeWithSachin/uusid) _(external)_ | [/packages/uusid](https://sachinsingh.me/packages/uusid)   | `uusid()`, `createGenerator()`, `hierarchical()`, `fromContent()`                                                  |
+| [`@codewithsachin/ngx-motion`](projects/ngx-motion)                               | [/packages/motion](https://sachinsingh.me/packages/motion) | `provideMotion()`, `MotionService`, `ngxInView`, `ngxHoverSpring`, `ngxPress`                                      |
+| [`@codewithsachin/ngx-gsap`](projects/ngx-gsap)                                   | [/packages/gsap](https://sachinsingh.me/packages/gsap)     | `provideGsap()`, `ScrollService`, `ngxScrub`, `ngxSplitReveal`, `ngxMarquee`, `ngxCountUp`, `<ngx-frame-sequence>` |
+
 ```
-projects/ngx-gsap      → provideGsap(), ScrollService (Lenis), ngxScrub, ngxSplitReveal,
-                         ngxMarquee, ngxCountUp, <ngx-frame-sequence>
-projects/ngx-motion    → provideMotion(), MotionService, ngxInView, ngxHoverSpring, ngxPress
-src/                   → SSR app (Express server in src/server.ts)
+projects/            → the three libraries above
+src/app/docs/        → docs site: shared shell + one page per package
+src/app/portfolio-page/ → the portfolio itself ('' route)
+src/                 → SSR app (Express server in src/server.ts)
+```
+
+### Publishing
+
+```bash
+npm run build:libs
+cd dist/ngx-style-qr && npm publish   # scoped packages are already access:public
 ```
 
 ## Commands
@@ -29,7 +48,7 @@ src/                   → SSR app (Express server in src/server.ts)
 npm install
 
 # libraries first (app tsconfig paths point at dist/)
-ng build ngx-gsap && ng build ngx-motion
+npm run build:libs
 
 ng serve                                  # dev
 ng build                                  # production build (browser + server + prerender)
