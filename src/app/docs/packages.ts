@@ -9,7 +9,7 @@ export const SITE = 'https://sachinsingh.me';
 /** Parent path for every package page. */
 export const DOCS_BASE = '/packages';
 
-export const NPM_SCOPE = '@codewithsachin';
+export const NPM_SCOPE = '@code_with_sachin';
 
 export interface PackageInfo {
   /** Route segment under /packages, e.g. 'qr' → /packages/qr */

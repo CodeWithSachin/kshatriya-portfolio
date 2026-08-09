@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Renderer, Program, Mesh, Triangle, Texture, OGLRenderingContext } from 'ogl';
-import { MotionService } from '@codewithsachin/ngx-motion';
+import { MotionService } from '@code_with_sachin/ngx-motion';
 
 /**
  * CH 00 hero portrait — the signature effect (plan §3/§4 technique 4).

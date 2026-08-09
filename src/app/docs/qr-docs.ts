@@ -8,7 +8,7 @@ import { SetupSection } from './setup-section';
 import { QrPlayground } from './qr-playground';
 
 const IMPORT = `import { Component } from '@angular/core';
-import { StyleQrComponent } from '@codewithsachin/ngx-style-qr';
+import { StyleQrComponent } from '@code_with_sachin/ngx-style-qr';
 
 @Component({
   selector: 'app-share',
@@ -56,7 +56,7 @@ export class Share {}
 readonly code = viewChild.required(StyleQrComponent);
 save() { void this.code().download('portfolio', 'png'); }`;
 
-const HEADLESS = `import { encodeQr, buildSvgModel } from '@codewithsachin/ngx-style-qr';
+const HEADLESS = `import { encodeQr, buildSvgModel } from '@code_with_sachin/ngx-style-qr';
 
 const qr = encodeQr('https://sachinsingh.me', 'H');
 qr.version;         // 3
@@ -163,7 +163,7 @@ const API_ROWS: ApiRow[] = [
   },
 ];
 
-/** Demo + integration docs for @codewithsachin/ngx-style-qr. */
+/** Demo + integration docs for @code_with_sachin/ngx-style-qr. */
 @Component({
   selector: 'app-qr-docs',
   changeDetection: ChangeDetectionStrategy.OnPush,

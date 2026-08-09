@@ -12,7 +12,7 @@ import {
   type QrEyeShape,
   type QrModuleShape,
   type QrPaint,
-} from '@codewithsachin/ngx-style-qr';
+} from '@code_with_sachin/ngx-style-qr';
 
 /** Default mark — base64 so it survives being nested in a serialised SVG. */
 const LOGO = `data:image/svg+xml;base64,${btoa(

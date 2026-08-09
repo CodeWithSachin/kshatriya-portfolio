@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
 import gsap from 'gsap';
-import { ScrubTimelineDirective } from '@codewithsachin/ngx-gsap';
+import { ScrubTimelineDirective } from '@code_with_sachin/ngx-gsap';
 import { MaskMorph } from '../shared/mask-morph';
 import { ViewportService } from '../core/viewport.service';
 

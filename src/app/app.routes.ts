@@ -13,7 +13,7 @@ export const routes: Routes = [
     children: [
       {
         path: 'qr',
-        title: '@codewithsachin/ngx-style-qr — Styled QR codes for Angular',
+        title: '@code_with_sachin/ngx-style-qr — Styled QR codes for Angular',
         loadComponent: () => import('./docs/qr-docs').then((m) => m.QrDocs),
       },
       {
@@ -23,12 +23,12 @@ export const routes: Routes = [
       },
       {
         path: 'motion',
-        title: '@codewithsachin/ngx-motion — motion.dev directives for Angular',
+        title: '@code_with_sachin/ngx-motion — motion.dev directives for Angular',
         loadComponent: () => import('./docs/motion-docs').then((m) => m.MotionDocs),
       },
       {
         path: 'gsap',
-        title: '@codewithsachin/ngx-gsap — GSAP + Lenis directives for Angular',
+        title: '@code_with_sachin/ngx-gsap — GSAP + Lenis directives for Angular',
         loadComponent: () => import('./docs/gsap-docs').then((m) => m.GsapDocs),
       },
     ],
