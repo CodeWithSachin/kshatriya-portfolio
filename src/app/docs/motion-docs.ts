@@ -11,7 +11,7 @@ import { ApiRow, ApiTable } from './api-table';
 import { CodeBlock } from './code-block';
 import { DocsShell } from './docs-shell';
 import { ExampleCard } from './example-card';
-import { PACKAGES } from './packages';
+import { packageByRoute } from './packages';
 import { SetupSection } from './setup-section';
 
 const IN_VIEW = `import { InViewDirective } from '@code_with_sachin/ngx-motion';
@@ -429,7 +429,7 @@ const SERVICE_ROWS: ApiRow[] = [
   styles: ':where(:host){display:block}',
 })
 export class MotionDocs {
-  protected readonly pkg = PACKAGES[1];
+  protected readonly pkg = packageByRoute('motion');
   protected readonly motion = inject(MotionService);
   protected readonly inViewSample = IN_VIEW;
   protected readonly hoverSample = HOVER;

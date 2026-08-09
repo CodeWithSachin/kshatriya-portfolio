@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ApiRow, ApiTable } from './api-table';
 import { CodeBlock } from './code-block';
 import { DocsShell } from './docs-shell';
-import { PACKAGES } from './packages';
+import { packageByRoute } from './packages';
 import { SetupSection } from './setup-section';
 import { QrPlayground } from './qr-playground';
 
@@ -265,7 +265,7 @@ const API_ROWS: ApiRow[] = [
   styles: ':where(:host){display:block}',
 })
 export class QrDocs {
-  protected readonly pkg = PACKAGES[0];
+  protected readonly pkg = packageByRoute('qr');
   protected readonly importSample = IMPORT;
   protected readonly styledSample = STYLED;
   protected readonly logoSample = LOGO;
