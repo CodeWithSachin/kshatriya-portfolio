@@ -13,7 +13,7 @@ import { ApiRow, ApiTable } from './api-table';
 import { CodeBlock } from './code-block';
 import { DocsShell } from './docs-shell';
 import { ExampleCard } from './example-card';
-import { PACKAGES } from './packages';
+import { packageByRoute } from './packages';
 import { SetupSection } from './setup-section';
 
 const MARQUEE = `<div ngxMarquee [speed]="80" class="whitespace-nowrap">
@@ -734,7 +734,7 @@ const SCROLL_ROWS: ApiRow[] = [
   styles: ':where(:host){display:block}',
 })
 export class GsapDocs {
-  protected readonly pkg = PACKAGES[2];
+  protected readonly pkg = packageByRoute('gsap');
   protected readonly scroll = inject(ScrollService);
   protected readonly marqueeSample = MARQUEE;
   protected readonly countSample = COUNT_UP;

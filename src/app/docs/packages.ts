@@ -79,3 +79,17 @@ export const PACKAGES: PackageInfo[] = [
 export function installLine(pkg: PackageInfo): string {
   return `npm i ${[pkg.npm, ...pkg.peers].join(' ')}`;
 }
+
+/**
+ * Look a package up by its route segment.
+ *
+ * Pages used to index into PACKAGES directly, which silently mis-bound every
+ * page after a new entry was inserted mid-array — /packages/motion rendered
+ * uusid's name and install line. Throwing here turns that class of mistake into
+ * a build-time-obvious failure instead of wrong content.
+ */
+export function packageByRoute(route: string): PackageInfo {
+  const found = PACKAGES.find((p) => p.route === route);
+  if (!found) throw new Error(`ngx docs: no package registered for route "${route}"`);
+  return found;
+}

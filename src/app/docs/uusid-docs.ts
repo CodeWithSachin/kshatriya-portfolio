@@ -20,7 +20,7 @@ import { ApiRow, ApiTable } from './api-table';
 import { CodeBlock } from './code-block';
 import { DocsShell } from './docs-shell';
 import { ExampleCard } from './example-card';
-import { PACKAGES } from './packages';
+import { packageByRoute } from './packages';
 
 const QUICK = `import { uusid, uusidBatch, validate } from '@code_with_sachin/uusid';
 
@@ -404,7 +404,7 @@ type Format = 'generate' | 'base32' | 'urlSafe' | 'compact';
   styles: ':where(:host){display:block}',
 })
 export class UusidDocs {
-  protected readonly pkg = PACKAGES.find((p) => p.route === 'uusid')!;
+  protected readonly pkg = packageByRoute('uusid');
 
   protected readonly quickSample = QUICK;
   protected readonly entriesSample = ENTRIES;
