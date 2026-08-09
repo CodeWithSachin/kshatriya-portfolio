@@ -5,7 +5,7 @@ import {
   MotionService,
   PressDirective,
   type InViewPreset,
-} from '@codewithsachin/ngx-motion';
+} from '@code_with_sachin/ngx-motion';
 
 import { ApiRow, ApiTable } from './api-table';
 import { CodeBlock } from './code-block';
@@ -14,7 +14,7 @@ import { ExampleCard } from './example-card';
 import { PACKAGES } from './packages';
 import { SetupSection } from './setup-section';
 
-const IN_VIEW = `import { InViewDirective } from '@codewithsachin/ngx-motion';
+const IN_VIEW = `import { InViewDirective } from '@code_with_sachin/ngx-motion';
 
 @Component({
   imports: [InViewDirective],
@@ -32,7 +32,7 @@ export class Section {}`;
 const HOVER = `<a ngxHoverSpring [scale]="1.05" [lift]="-4">Contact row</a>
 <button ngxPress [depth]="0.94">Tap me</button>`;
 
-const SERVICE = `import { MotionService } from '@codewithsachin/ngx-motion';
+const SERVICE = `import { MotionService } from '@code_with_sachin/ngx-motion';
 
 export class Hero {
   private readonly motion = inject(MotionService);
@@ -74,7 +74,7 @@ const COMBINED = `<!-- Directives compose: spring on hover, depress on pointer-d
   Hire once
 </button>`;
 
-const IMPERATIVE = `import { MotionService } from '@codewithsachin/ngx-motion';
+const IMPERATIVE = `import { MotionService } from '@code_with_sachin/ngx-motion';
 
 export class Panel {
   private readonly motion = inject(MotionService);
@@ -160,7 +160,7 @@ const SERVICE_ROWS: ApiRow[] = [
   },
 ];
 
-/** Demo + integration docs for @codewithsachin/ngx-motion. */
+/** Demo + integration docs for @code_with_sachin/ngx-motion. */
 @Component({
   selector: 'app-motion-docs',
   changeDetection: ChangeDetectionStrategy.OnPush,

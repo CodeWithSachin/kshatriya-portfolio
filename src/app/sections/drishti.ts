@@ -5,7 +5,7 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
-import { FrameSequenceComponent } from '@codewithsachin/ngx-gsap';
+import { FrameSequenceComponent } from '@code_with_sachin/ngx-gsap';
 import { ViewportService } from '../core/viewport.service';
 
 interface Reflection {

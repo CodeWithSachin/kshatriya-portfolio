@@ -7,7 +7,7 @@ import {
   ScrollService,
   ScrubTimelineDirective,
   SplitRevealDirective,
-} from '@codewithsachin/ngx-gsap';
+} from '@code_with_sachin/ngx-gsap';
 
 import { ApiRow, ApiTable } from './api-table';
 import { CodeBlock } from './code-block';
@@ -70,7 +70,7 @@ protected readonly frames = Array.from(
   (_, i) => \`/frames/talwar/f\${String(i + 1).padStart(2, '0')}.webp\`,
 );`;
 
-const SCROLL_SERVICE = `import { ScrollService } from '@codewithsachin/ngx-gsap';
+const SCROLL_SERVICE = `import { ScrollService } from '@code_with_sachin/ngx-gsap';
 
 export class App {
   private readonly scroll = inject(ScrollService);
@@ -305,7 +305,7 @@ const SCROLL_ROWS: ApiRow[] = [
   },
 ];
 
-/** Demo + integration docs for @codewithsachin/ngx-gsap. */
+/** Demo + integration docs for @code_with_sachin/ngx-gsap. */
 @Component({
   selector: 'app-gsap-docs',
   changeDetection: ChangeDetectionStrategy.OnPush,

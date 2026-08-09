@@ -1,8 +1,8 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideClientHydration } from '@angular/platform-browser';
-import { provideGsap } from '@codewithsachin/ngx-gsap';
-import { provideMotion } from '@codewithsachin/ngx-motion';
+import { provideGsap } from '@code_with_sachin/ngx-gsap';
+import { provideMotion } from '@code_with_sachin/ngx-motion';
 
 import { routes } from './app.routes';
 
