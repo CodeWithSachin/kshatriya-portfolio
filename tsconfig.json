@@ -8,9 +8,9 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "@codewithsachin/ngx-gsap": ["./dist/ngx-gsap"],
-      "@codewithsachin/ngx-motion": ["./dist/ngx-motion"],
-      "@codewithsachin/ngx-style-qr": ["./dist/ngx-style-qr"]
+      "@code_with_sachin/ngx-gsap": ["./dist/ngx-gsap"],
+      "@code_with_sachin/ngx-motion": ["./dist/ngx-motion"],
+      "@code_with_sachin/ngx-style-qr": ["./dist/ngx-style-qr"]
     },
     "skipLibCheck": true,
     "isolatedModules": true,

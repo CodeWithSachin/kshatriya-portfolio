@@ -9,7 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { ScrollService } from '@codewithsachin/ngx-gsap';
+import { ScrollService } from '@code_with_sachin/ngx-gsap';
 
 export interface Chapter {
   id: string;

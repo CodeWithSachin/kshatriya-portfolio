@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
 import gsap from 'gsap';
-import { ScrubTimelineDirective } from '@codewithsachin/ngx-gsap';
-import { InViewDirective } from '@codewithsachin/ngx-motion';
+import { ScrubTimelineDirective } from '@code_with_sachin/ngx-gsap';
+import { InViewDirective } from '@code_with_sachin/ngx-motion';
 
 /**
  * CH 03 · ABOUT — "I AM STILL ALIVE." (जीवितोऽस्मि)

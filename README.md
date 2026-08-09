@@ -10,9 +10,9 @@ Full analysis, theme transposition, and build phases: **[docs/REBUILD-PLAN.md](d
 | ---------------------------------- | ------------------------------------------------------------------------------------- |
 | Framework                          | Angular v22 (zoneless, OnPush default, SSR + prerender)                               |
 | Styling                            | Tailwind CSS v4 (`@theme` design tokens in `src/styles.css`)                          |
-| Scroll cinematics                  | GSAP 3 + ScrollTrigger + SplitText, Lenis — wrapped in **`@codewithsachin/ngx-gsap`** |
-| Micro-interactions                 | motion.dev — wrapped in **`@codewithsachin/ngx-motion`**                              |
-| QR codes                           | own encoder + SVG renderer — **`@codewithsachin/ngx-style-qr`**                       |
+| Scroll cinematics                  | GSAP 3 + ScrollTrigger + SplitText, Lenis — wrapped in **`@code_with_sachin/ngx-gsap`** |
+| Micro-interactions                 | motion.dev — wrapped in **`@code_with_sachin/ngx-motion`**                              |
+| QR codes                           | own encoder + SVG renderer — **`@code_with_sachin/ngx-style-qr`**                       |
 | WebGL (hero portrait, mask morphs) | OGL (to be added per plan Phase 2/6)                                                  |
 
 ## Workspace
@@ -23,10 +23,10 @@ on the site itself.
 
 | Package                                                                           | Docs & demo                                                | Exports                                                                                                            |
 | --------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [`@codewithsachin/ngx-style-qr`](projects/ngx-style-qr)                           | [/packages/qr](https://sachinsingh.me/packages/qr)         | `<ngx-style-qr>`, `encodeQr()`, `buildSvgModel()`                                                                  |
+| [`@code_with_sachin/ngx-style-qr`](projects/ngx-style-qr)                           | [/packages/qr](https://sachinsingh.me/packages/qr)         | `<ngx-style-qr>`, `encodeQr()`, `buildSvgModel()`                                                                  |
 | [`@code_with_sachin/uusid`](https://github.com/CodeWithSachin/uusid) _(external)_ | [/packages/uusid](https://sachinsingh.me/packages/uusid)   | `uusid()`, `createGenerator()`, `hierarchical()`, `fromContent()`                                                  |
-| [`@codewithsachin/ngx-motion`](projects/ngx-motion)                               | [/packages/motion](https://sachinsingh.me/packages/motion) | `provideMotion()`, `MotionService`, `ngxInView`, `ngxHoverSpring`, `ngxPress`                                      |
-| [`@codewithsachin/ngx-gsap`](projects/ngx-gsap)                                   | [/packages/gsap](https://sachinsingh.me/packages/gsap)     | `provideGsap()`, `ScrollService`, `ngxScrub`, `ngxSplitReveal`, `ngxMarquee`, `ngxCountUp`, `<ngx-frame-sequence>` |
+| [`@code_with_sachin/ngx-motion`](projects/ngx-motion)                               | [/packages/motion](https://sachinsingh.me/packages/motion) | `provideMotion()`, `MotionService`, `ngxInView`, `ngxHoverSpring`, `ngxPress`                                      |
+| [`@code_with_sachin/ngx-gsap`](projects/ngx-gsap)                                   | [/packages/gsap](https://sachinsingh.me/packages/gsap)     | `provideGsap()`, `ScrollService`, `ngxScrub`, `ngxSplitReveal`, `ngxMarquee`, `ngxCountUp`, `<ngx-frame-sequence>` |
 
 ```
 projects/            → the three libraries above
