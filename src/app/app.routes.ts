@@ -1,9 +1,38 @@
 import { Routes } from '@angular/router';
 import { NotFound } from './layout/not-found';
+import { PortfolioPage } from './portfolio-page/portfolio-page';
 
 export const routes: Routes = [
-  // The portfolio is a single scroll page rendered by App itself;
-  // '' matches with no component. Anything else → themed 404 overlay.
-  { path: '', pathMatch: 'full', children: [] },
+  // Home is the primary route — loaded eagerly so there is no chunk hop before
+  // the preloader can paint.
+  { path: '', pathMatch: 'full', component: PortfolioPage },
+
+  // Package docs + live demos. One lazy chunk each; the shell cross-links them.
+  {
+    path: 'packages',
+    children: [
+      {
+        path: 'qr',
+        title: '@codewithsachin/ngx-style-qr — Styled QR codes for Angular',
+        loadComponent: () => import('./docs/qr-docs').then((m) => m.QrDocs),
+      },
+      {
+        path: 'uusid',
+        title: '@code_with_sachin/uusid — Ultra Unique Secure ID generator',
+        loadComponent: () => import('./docs/uusid-docs').then((m) => m.UusidDocs),
+      },
+      {
+        path: 'motion',
+        title: '@codewithsachin/ngx-motion — motion.dev directives for Angular',
+        loadComponent: () => import('./docs/motion-docs').then((m) => m.MotionDocs),
+      },
+      {
+        path: 'gsap',
+        title: '@codewithsachin/ngx-gsap — GSAP + Lenis directives for Angular',
+        loadComponent: () => import('./docs/gsap-docs').then((m) => m.GsapDocs),
+      },
+    ],
+  },
+
   { path: '**', component: NotFound },
 ];
