@@ -10,8 +10,8 @@ import {
   output,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { MotionService } from 'ngx-motion';
-import { ScrollService } from 'ngx-gsap';
+import { MotionService } from '@codewithsachin/ngx-motion';
+import { ScrollService } from '@codewithsachin/ngx-gsap';
 
 export interface MenuLink {
   id: string;

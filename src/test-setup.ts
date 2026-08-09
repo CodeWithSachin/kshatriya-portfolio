@@ -1,0 +1,39 @@
+/**
+ * jsdom gaps that the app's root services hit on construction.
+ *
+ * `ViewportService` and `ScrollService` both call `window.matchMedia` behind an
+ * `isPlatformBrowser` guard — which is true under jsdom, where the API does not
+ * exist. Stubbing it here rather than in each spec keeps every component test
+ * that pulls in a root service working.
+ */
+if (typeof window !== 'undefined' && !window.matchMedia) {
+  window.matchMedia = (query: string): MediaQueryList =>
+    ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    }) as unknown as MediaQueryList;
+}
+
+// `PreloadService.load()` awaits `document.fonts.ready`, which jsdom does not
+// provide — an unhandled rejection otherwise escapes any spec that renders the
+// portfolio page.
+if (typeof document !== 'undefined' && !document.fonts) {
+  Object.defineProperty(document, 'fonts', {
+    value: {
+      ready: Promise.resolve(),
+      load: () => Promise.resolve([]),
+      // FontFaceSet is an EventTarget — components subscribe to `loadingdone`
+      // and unsubscribe on destroy, so these cannot be omitted.
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    },
+    configurable: true,
+  });
+}
