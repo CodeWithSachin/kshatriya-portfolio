@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { PressDirective } from 'ngx-motion';
+import { PressDirective } from '@codewithsachin/ngx-motion';
 import { AudioService } from '../core/audio.service';
 
 /** Bottom-left audio toggle. Hidden until the track is confirmed playable. */

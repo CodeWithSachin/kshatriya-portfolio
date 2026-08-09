@@ -25,18 +25,11 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.css"
-            ],
+            "styles": ["src/styles.css"],
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": [
-                "localhost",
-                "127.0.0.1",
-                "*.vercel.app",
-                "*.sachinsingh.me"
-              ]
+              "allowedHosts": ["localhost", "127.0.0.1", "*.vercel.app", "*.sachinsingh.me"]
             },
             "ssr": {
               "entry": "src/server.ts"
@@ -79,7 +72,10 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "setupFiles": ["src/test-setup.ts"]
+          }
         }
       }
     },
@@ -131,6 +127,32 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/ngx-motion/tsconfig.spec.json"
+          }
+        }
+      }
+    },
+    "ngx-style-qr": {
+      "projectType": "library",
+      "root": "projects/ngx-style-qr",
+      "sourceRoot": "projects/ngx-style-qr/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/ngx-style-qr/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/ngx-style-qr/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/ngx-style-qr/tsconfig.spec.json"
           }
         }
       }

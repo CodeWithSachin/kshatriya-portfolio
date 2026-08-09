@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { MotionService } from 'ngx-motion';
+import { MotionService } from '@codewithsachin/ngx-motion';
 
 interface Petal {
   x: number;
