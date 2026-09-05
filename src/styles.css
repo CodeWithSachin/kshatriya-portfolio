@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* ============================================================
    Kshatriya Portfolio — design tokens (see plan §4.5 / §10)
@@ -21,9 +21,9 @@
   --color-ivory-soft: #efe7d6;
 
   /* type (Boska + Ranade via Fontshare CDN, Tiro Devanagari via Google Fonts) */
-  --font-display: "Boska", "Harmond", serif;
-  --font-body: "Ranade", system-ui, sans-serif;
-  --font-devanagari: "Tiro Devanagari Sanskrit", serif;
+  --font-display: 'Boska', 'Harmond', serif;
+  --font-body: 'Ranade', system-ui, sans-serif;
+  --font-devanagari: 'Tiro Devanagari Sanskrit', serif;
 
   /* motion */
   --ease-blade: cubic-bezier(0.83, 0, 0.17, 1);
@@ -41,7 +41,7 @@
   }
 }
 .grain::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -61,6 +61,15 @@
 html {
   background-color: var(--color-ink);
   color: var(--color-ivory);
+  /* In-page anchor links glide instead of jumping. Lenis overrides this with
+     `scroll-behavior: auto !important` on the pages where it runs. */
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Lenis smooth-scroll host classes */

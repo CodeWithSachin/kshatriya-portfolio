@@ -199,7 +199,7 @@ const API_ROWS: ApiRow[] = [
         <app-code-block [code]="importSample" title="share.component.ts" />
       </section>
 
-      <section class="flex flex-col gap-4">
+      <section class="scroll-mt-24 flex flex-col gap-4" id="playground">
         <h2 class="font-display text-3xl">Playground</h2>
         <p class="max-w-2xl font-body text-ivory/60">
           Every input below maps one-to-one to a template binding. Scan the result with your phone

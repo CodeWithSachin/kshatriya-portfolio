@@ -10,7 +10,8 @@
     "paths": {
       "@code_with_sachin/ngx-gsap": ["./dist/ngx-gsap"],
       "@code_with_sachin/ngx-motion": ["./dist/ngx-motion"],
-      "@code_with_sachin/ngx-style-qr": ["./dist/ngx-style-qr"]
+      "@code_with_sachin/ngx-style-qr": ["./dist/ngx-style-qr"],
+      "@code_with_sachin/ngx-video-js": ["./dist/ngx-video-js"]
     },
     "skipLibCheck": true,
     "isolatedModules": true,
@@ -49,6 +50,12 @@
     },
     {
       "path": "./projects/ngx-style-qr/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/ngx-video-js/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/ngx-video-js/tsconfig.spec.json"
     }
   ]
 }

@@ -190,7 +190,7 @@ type Format = 'generate' | 'base32' | 'urlSafe' | 'compact';
       </section>
 
       <!-- Playground -->
-      <section class="flex flex-col gap-4">
+      <section class="scroll-mt-24 flex flex-col gap-4" id="playground">
         <h2 class="font-display text-3xl">Playground</h2>
         <p class="max-w-2xl font-body text-ivory/60">
           Running the real package in your browser, from the

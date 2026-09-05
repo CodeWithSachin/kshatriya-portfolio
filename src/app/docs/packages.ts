@@ -27,6 +27,11 @@ export interface PackageInfo {
   repo?: string;
   /** Published from its own repo rather than this workspace. */
   external?: boolean;
+  /**
+   * The page has a `<section id="playground">`, so the hero offers a jump to it.
+   * Set it and add the id together — the button is useless without the anchor.
+   */
+  playground?: boolean;
   /** Runtime kicker shown in the hero. Defaults to Angular. */
   runtime?: string;
   /** SPDX licence. Defaults to MIT. */
@@ -43,6 +48,7 @@ export const PACKAGES: PackageInfo[] = [
     dev: 'यन्त्रम्',
     tagline: 'Styled QR codes as SSR-safe SVG. Zero runtime dependencies.',
     peers: [],
+    playground: true,
   },
   {
     route: 'uusid',
@@ -56,6 +62,7 @@ export const PACKAGES: PackageInfo[] = [
     external: true,
     runtime: 'NODE 14+ · BROWSER · TYPESCRIPT',
     license: 'ISC',
+    playground: true,
   },
   {
     route: 'motion',
@@ -64,6 +71,15 @@ export const PACKAGES: PackageInfo[] = [
     dev: 'गतिः',
     tagline: 'motion.dev directives — scroll reveals, hover springs, press feedback.',
     peers: ['motion'],
+  },
+  {
+    route: 'video',
+    npm: `${NPM_SCOPE}/ngx-video-js`,
+    short: 'video-js',
+    dev: 'चलच्चित्रम्',
+    tagline: 'Video.js 10 web components as one standalone Angular player. SSR-safe.',
+    peers: ['@videojs/html'],
+    playground: true,
   },
   {
     route: 'gsap',
