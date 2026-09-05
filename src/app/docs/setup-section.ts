@@ -18,6 +18,7 @@ export const VERSIONS = {
   gsap: '3.15.0',
   lenis: '1.3.25',
   motion: '12.42.2',
+  '@videojs/html': '10.0.0-beta.27',
 } as const;
 
 /**
@@ -154,12 +155,15 @@ const PEER_RANGE: Record<string, string> = {
   gsap: '^3.13.0',
   lenis: '^1.3.0',
   motion: '^12.0.0',
+  '@videojs/html': '^10.0.0-beta.27',
 };
 
 const PEER_NOTE: Record<string, string> = {
   gsap: 'SplitText became free in 3.13, which is why the range starts there.',
   lenis: 'Only used by ScrollService; the directives work without smooth scroll.',
   motion: 'The animation runtime. Every directive proxies through it.',
+  '@videojs/html':
+    'The custom elements the player wraps. Still beta, so the range is pinned tight.',
 };
 
 function providerName(call: string): string {

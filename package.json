@@ -5,8 +5,9 @@
     "ng": "ng",
     "start": "ng serve --port 4300",
     "build": "ng build",
-    "build:libs": "ng build ngx-gsap && ng build ngx-motion && ng build ngx-style-qr",
+    "build:libs": "ng build ngx-gsap && ng build ngx-motion && ng build ngx-style-qr && ng build ngx-video-js",
     "build:vercel": "npm run build:libs && ng build",
+    "publish:lib": "ng build $LIB && npm publish ./dist/$LIB",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:kshatriya-portfolio": "node dist/kshatriya-portfolio/server/server.mjs"
@@ -24,6 +25,7 @@
     "@angular/ssr": "^22.0.5",
     "@code_with_sachin/uusid": "^3.1.0",
     "@tailwindcss/postcss": "^4.3.2",
+    "@videojs/html": "^10.0.0-beta.27",
     "express": "^5.1.0",
     "gsap": "^3.15.0",
     "lenis": "^1.3.25",
