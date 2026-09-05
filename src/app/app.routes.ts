@@ -27,6 +27,11 @@ export const routes: Routes = [
         loadComponent: () => import('./docs/motion-docs').then((m) => m.MotionDocs),
       },
       {
+        path: 'video',
+        title: '@code_with_sachin/ngx-video-js — Video.js 10 player for Angular',
+        loadComponent: () => import('./docs/video-docs').then((m) => m.VideoDocs),
+      },
+      {
         path: 'gsap',
         title: '@code_with_sachin/ngx-gsap — GSAP + Lenis directives for Angular',
         loadComponent: () => import('./docs/gsap-docs').then((m) => m.GsapDocs),

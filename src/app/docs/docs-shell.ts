@@ -65,6 +65,22 @@ import { DOCS_BASE, PACKAGES, PackageInfo, SITE, WORKSPACE_REPO, installLine } f
             >
               Source ↗
             </a>
+            @if (pkg().playground) {
+              <!--
+                A router fragment link rather than a bare href, so the router's
+                anchorScrolling owns the scroll and the URL carries #playground
+                — which makes it shareable and lands correctly on a cold load,
+                once the route has rendered. scroll-mt on the section clears the
+                sticky nav; scroll-behavior:smooth makes it glide.
+              -->
+              <a
+                [routerLink]="[]"
+                fragment="playground"
+                class="rounded-full border border-ivory/20 px-5 py-2 font-body text-xs text-ivory/80 transition-colors hover:border-ivory/50"
+              >
+                Playground ↓
+              </a>
+            }
           </div>
         </header>
 
@@ -73,7 +89,9 @@ import { DOCS_BASE, PACKAGES, PackageInfo, SITE, WORKSPACE_REPO, installLine } f
           <app-code-block lang="bash" [code]="install()" />
           @if (pkg().peers.length) {
             <p class="font-body text-sm text-ivory/50">
-              {{ peerNote() }} — declared as peer dependencies, so you control the version.
+              {{ peerNote() }} — declared as
+              {{ pkg().peers.length === 1 ? 'a peer dependency' : 'peer dependencies' }}, so you
+              control the version.
             </p>
           }
         </section>
@@ -111,10 +129,6 @@ export class DocsShell {
   protected readonly license = computed(() => this.pkg().license ?? 'MIT');
 
   protected readonly install = computed(() => installLine(this.pkg()));
-  protected readonly peerNote = computed(() => {
-    const peers = this.pkg().peers;
-    return peers.length === 1
-      ? `${peers[0]} is the animation runtime`
-      : `${peers.join(' and ')} are the runtimes`;
-  });
+
+  protected readonly peerNote = computed(() => this.pkg().peers.join(' and '));
 }

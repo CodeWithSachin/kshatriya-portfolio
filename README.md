@@ -6,30 +6,32 @@ Full analysis, theme transposition, and build phases: **[docs/REBUILD-PLAN.md](d
 
 ## Stack
 
-| Layer                              | Tech                                                                                  |
-| ---------------------------------- | ------------------------------------------------------------------------------------- |
-| Framework                          | Angular v22 (zoneless, OnPush default, SSR + prerender)                               |
-| Styling                            | Tailwind CSS v4 (`@theme` design tokens in `src/styles.css`)                          |
+| Layer                              | Tech                                                                                    |
+| ---------------------------------- | --------------------------------------------------------------------------------------- |
+| Framework                          | Angular v22 (zoneless, OnPush default, SSR + prerender)                                 |
+| Styling                            | Tailwind CSS v4 (`@theme` design tokens in `src/styles.css`)                            |
 | Scroll cinematics                  | GSAP 3 + ScrollTrigger + SplitText, Lenis — wrapped in **`@code_with_sachin/ngx-gsap`** |
 | Micro-interactions                 | motion.dev — wrapped in **`@code_with_sachin/ngx-motion`**                              |
 | QR codes                           | own encoder + SVG renderer — **`@code_with_sachin/ngx-style-qr`**                       |
-| WebGL (hero portrait, mask morphs) | OGL (to be added per plan Phase 2/6)                                                  |
+| Video playback                     | Video.js 10 custom elements — wrapped in **`@code_with_sachin/ngx-video-js`**           |
+| WebGL (hero portrait, mask morphs) | OGL (to be added per plan Phase 2/6)                                                    |
 
 ## Workspace
 
-Three publishable Angular libraries live here alongside the site that uses them, plus a docs
+Four publishable Angular libraries live here alongside the site that uses them, plus a docs
 page for `uusid`, which ships from its own repo. Each has a live demo + integration docs page
 on the site itself.
 
 | Package                                                                           | Docs & demo                                                | Exports                                                                                                            |
 | --------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [`@code_with_sachin/ngx-style-qr`](projects/ngx-style-qr)                           | [/packages/qr](https://sachinsingh.me/packages/qr)         | `<ngx-style-qr>`, `encodeQr()`, `buildSvgModel()`                                                                  |
+| [`@code_with_sachin/ngx-style-qr`](projects/ngx-style-qr)                         | [/packages/qr](https://sachinsingh.me/packages/qr)         | `<ngx-style-qr>`, `encodeQr()`, `buildSvgModel()`                                                                  |
 | [`@code_with_sachin/uusid`](https://github.com/CodeWithSachin/uusid) _(external)_ | [/packages/uusid](https://sachinsingh.me/packages/uusid)   | `uusid()`, `createGenerator()`, `hierarchical()`, `fromContent()`                                                  |
-| [`@code_with_sachin/ngx-motion`](projects/ngx-motion)                               | [/packages/motion](https://sachinsingh.me/packages/motion) | `provideMotion()`, `MotionService`, `ngxInView`, `ngxHoverSpring`, `ngxPress`                                      |
-| [`@code_with_sachin/ngx-gsap`](projects/ngx-gsap)                                   | [/packages/gsap](https://sachinsingh.me/packages/gsap)     | `provideGsap()`, `ScrollService`, `ngxScrub`, `ngxSplitReveal`, `ngxMarquee`, `ngxCountUp`, `<ngx-frame-sequence>` |
+| [`@code_with_sachin/ngx-motion`](projects/ngx-motion)                             | [/packages/motion](https://sachinsingh.me/packages/motion) | `provideMotion()`, `MotionService`, `ngxInView`, `ngxHoverSpring`, `ngxPress`                                      |
+| [`@code_with_sachin/ngx-gsap`](projects/ngx-gsap)                                 | [/packages/gsap](https://sachinsingh.me/packages/gsap)     | `provideGsap()`, `ScrollService`, `ngxScrub`, `ngxSplitReveal`, `ngxMarquee`, `ngxCountUp`, `<ngx-frame-sequence>` |
+| [`@code_with_sachin/ngx-video-js`](projects/ngx-video-js)                         | [/packages/video](https://sachinsingh.me/packages/video)   | `<ngx-video-player>`, `loadVideoJsElements()`                                                                      |
 
 ```
-projects/            → the three libraries above
+projects/            → the four libraries above
 src/app/docs/        → docs site: shared shell + one page per package
 src/app/portfolio-page/ → the portfolio itself ('' route)
 src/                 → SSR app (Express server in src/server.ts)
@@ -37,9 +39,36 @@ src/                 → SSR app (Express server in src/server.ts)
 
 ### Publishing
 
+Start to end, for one package:
+
 ```bash
-npm run build:libs
-cd dist/ngx-style-qr && npm publish   # scoped packages are already access:public
+# 1. authenticate — once per machine
+npm login
+npm whoami                                   # confirms who you are publishing as
+
+# 2. bump the version — npm refuses a version it already has
+npm version patch --no-git-tag-version --prefix projects/ngx-video-js
+
+# 3. look before you leap: builds, then prints the file list and tarball size
+LIB=ngx-video-js npm run publish:lib -- --dry-run
+
+# 4. publish for real (add --otp=123456 if the account has 2FA)
+LIB=ngx-video-js npm run publish:lib
+
+# 5. confirm
+npm view @code_with_sachin/ngx-video-js version
+```
+
+`publish:lib` is just `ng build $LIB && npm publish ./dist/$LIB` — you publish
+the **build output**, never the source folder. The leading `./` matters: npm
+reads a bare `dist/x` as a GitHub shorthand and fails on `git ls-remote`.
+`publishConfig.access` is already `"public"` on every package, so scoped
+packages do not need `--access public`.
+
+By hand, the same thing:
+
+```bash
+ng build ngx-style-qr && npm publish ./dist/ngx-style-qr
 ```
 
 ## Commands
