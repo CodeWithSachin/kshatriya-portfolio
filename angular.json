@@ -5,7 +5,6 @@
     "packageManager": "npm",
     "analytics": false
   },
-  "newProjectRoot": "projects",
   "projects": {
     "kshatriya-portfolio": {
       "projectType": "application",
@@ -75,84 +74,6 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "setupFiles": ["src/test-setup.ts"]
-          }
-        }
-      }
-    },
-    "ngx-gsap": {
-      "projectType": "library",
-      "root": "projects/ngx-gsap",
-      "sourceRoot": "projects/ngx-gsap/src",
-      "prefix": "lib",
-      "architect": {
-        "build": {
-          "builder": "@angular/build:ng-packagr",
-          "configurations": {
-            "production": {
-              "tsConfig": "projects/ngx-gsap/tsconfig.lib.prod.json"
-            },
-            "development": {
-              "tsConfig": "projects/ngx-gsap/tsconfig.lib.json"
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test",
-          "options": {
-            "tsConfig": "projects/ngx-gsap/tsconfig.spec.json"
-          }
-        }
-      }
-    },
-    "ngx-motion": {
-      "projectType": "library",
-      "root": "projects/ngx-motion",
-      "sourceRoot": "projects/ngx-motion/src",
-      "prefix": "lib",
-      "architect": {
-        "build": {
-          "builder": "@angular/build:ng-packagr",
-          "configurations": {
-            "production": {
-              "tsConfig": "projects/ngx-motion/tsconfig.lib.prod.json"
-            },
-            "development": {
-              "tsConfig": "projects/ngx-motion/tsconfig.lib.json"
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test",
-          "options": {
-            "tsConfig": "projects/ngx-motion/tsconfig.spec.json"
-          }
-        }
-      }
-    },
-    "ngx-style-qr": {
-      "projectType": "library",
-      "root": "projects/ngx-style-qr",
-      "sourceRoot": "projects/ngx-style-qr/src",
-      "prefix": "lib",
-      "architect": {
-        "build": {
-          "builder": "@angular/build:ng-packagr",
-          "configurations": {
-            "production": {
-              "tsConfig": "projects/ngx-style-qr/tsconfig.lib.prod.json"
-            },
-            "development": {
-              "tsConfig": "projects/ngx-style-qr/tsconfig.lib.json"
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test",
-          "options": {
-            "tsConfig": "projects/ngx-style-qr/tsconfig.spec.json"
           }
         }
       }

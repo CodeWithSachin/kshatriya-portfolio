@@ -48,6 +48,8 @@ export const PACKAGES: PackageInfo[] = [
     dev: 'यन्त्रम्',
     tagline: 'Styled QR codes as SSR-safe SVG. Zero runtime dependencies.',
     peers: [],
+    repo: 'https://github.com/CodeWithSachin/ngx-style-qr',
+    external: true,
     playground: true,
   },
   {
@@ -71,6 +73,8 @@ export const PACKAGES: PackageInfo[] = [
     dev: 'गतिः',
     tagline: 'motion.dev directives — scroll reveals, hover springs, press feedback.',
     peers: ['motion'],
+    repo: 'https://github.com/CodeWithSachin/ngx-motion',
+    external: true,
   },
   {
     route: 'video',
@@ -90,6 +94,8 @@ export const PACKAGES: PackageInfo[] = [
     dev: 'कालः',
     tagline: 'GSAP + Lenis directives — scrub timelines, split text, marquees, sequences.',
     peers: ['gsap', 'lenis'],
+    repo: 'https://github.com/CodeWithSachin/ngx-gsap',
+    external: true,
   },
 ];
 
