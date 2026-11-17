@@ -79,6 +79,8 @@ export const PACKAGES: PackageInfo[] = [
     dev: 'चलच्चित्रम्',
     tagline: 'Video.js 10 web components as one standalone Angular player. SSR-safe.',
     peers: ['@videojs/html'],
+    repo: 'https://github.com/CodeWithSachin/ngx-video-js',
+    external: true,
     playground: true,
   },
   {

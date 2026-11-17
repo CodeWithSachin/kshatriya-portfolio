@@ -22,16 +22,16 @@ Four publishable Angular libraries live here alongside the site that uses them, 
 page for `uusid`, which ships from its own repo. Each has a live demo + integration docs page
 on the site itself.
 
-| Package                                                                           | Docs & demo                                                | Exports                                                                                                            |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [`@code_with_sachin/ngx-style-qr`](projects/ngx-style-qr)                         | [/packages/qr](https://sachinsingh.me/packages/qr)         | `<ngx-style-qr>`, `encodeQr()`, `buildSvgModel()`                                                                  |
-| [`@code_with_sachin/uusid`](https://github.com/CodeWithSachin/uusid) _(external)_ | [/packages/uusid](https://sachinsingh.me/packages/uusid)   | `uusid()`, `createGenerator()`, `hierarchical()`, `fromContent()`                                                  |
-| [`@code_with_sachin/ngx-motion`](projects/ngx-motion)                             | [/packages/motion](https://sachinsingh.me/packages/motion) | `provideMotion()`, `MotionService`, `ngxInView`, `ngxHoverSpring`, `ngxPress`                                      |
-| [`@code_with_sachin/ngx-gsap`](projects/ngx-gsap)                                 | [/packages/gsap](https://sachinsingh.me/packages/gsap)     | `provideGsap()`, `ScrollService`, `ngxScrub`, `ngxSplitReveal`, `ngxMarquee`, `ngxCountUp`, `<ngx-frame-sequence>` |
-| [`@code_with_sachin/ngx-video-js`](projects/ngx-video-js)                         | [/packages/video](https://sachinsingh.me/packages/video)   | `<ngx-video-player>`, `loadVideoJsElements()`                                                                      |
+| Package                                                                                         | Docs & demo                                                | Exports                                                                                                            |
+| ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [`@code_with_sachin/ngx-style-qr`](projects/ngx-style-qr)                                       | [/packages/qr](https://sachinsingh.me/packages/qr)         | `<ngx-style-qr>`, `encodeQr()`, `buildSvgModel()`                                                                  |
+| [`@code_with_sachin/uusid`](https://github.com/CodeWithSachin/uusid) _(external)_               | [/packages/uusid](https://sachinsingh.me/packages/uusid)   | `uusid()`, `createGenerator()`, `hierarchical()`, `fromContent()`                                                  |
+| [`@code_with_sachin/ngx-motion`](projects/ngx-motion)                                           | [/packages/motion](https://sachinsingh.me/packages/motion) | `provideMotion()`, `MotionService`, `ngxInView`, `ngxHoverSpring`, `ngxPress`                                      |
+| [`@code_with_sachin/ngx-gsap`](projects/ngx-gsap)                                               | [/packages/gsap](https://sachinsingh.me/packages/gsap)     | `provideGsap()`, `ScrollService`, `ngxScrub`, `ngxSplitReveal`, `ngxMarquee`, `ngxCountUp`, `<ngx-frame-sequence>` |
+| [`@code_with_sachin/ngx-video-js`](https://github.com/CodeWithSachin/ngx-video-js) _(external)_ | [/packages/video](https://sachinsingh.me/packages/video)   | `<ngx-video-player>`, `loadVideoJsElements()`                                                                      |
 
 ```
-projects/            → the four libraries above
+projects/            → the in-repo libraries above (external ones live in their own repos)
 src/app/docs/        → docs site: shared shell + one page per package
 src/app/portfolio-page/ → the portfolio itself ('' route)
 src/                 → SSR app (Express server in src/server.ts)
@@ -47,16 +47,16 @@ npm login
 npm whoami                                   # confirms who you are publishing as
 
 # 2. bump the version — npm refuses a version it already has
-npm version patch --no-git-tag-version --prefix projects/ngx-video-js
+npm version patch --no-git-tag-version --prefix projects/ngx-gsap
 
 # 3. look before you leap: builds, then prints the file list and tarball size
-LIB=ngx-video-js npm run publish:lib -- --dry-run
+LIB=ngx-gsap npm run publish:lib -- --dry-run
 
 # 4. publish for real (add --otp=123456 if the account has 2FA)
-LIB=ngx-video-js npm run publish:lib
+LIB=ngx-gsap npm run publish:lib
 
 # 5. confirm
-npm view @code_with_sachin/ngx-video-js version
+npm view @code_with_sachin/ngx-gsap version
 ```
 
 `publish:lib` is just `ng build $LIB && npm publish ./dist/$LIB` — you publish
