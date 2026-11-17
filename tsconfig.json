@@ -7,12 +7,6 @@
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    "paths": {
-      "@code_with_sachin/ngx-gsap": ["./dist/ngx-gsap"],
-      "@code_with_sachin/ngx-motion": ["./dist/ngx-motion"],
-      "@code_with_sachin/ngx-style-qr": ["./dist/ngx-style-qr"],
-      "@code_with_sachin/ngx-video-js": ["./dist/ngx-video-js"]
-    },
     "skipLibCheck": true,
     "isolatedModules": true,
     "experimentalDecorators": true,
@@ -32,30 +26,6 @@
     },
     {
       "path": "./tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/ngx-gsap/tsconfig.lib.json"
-    },
-    {
-      "path": "./projects/ngx-gsap/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/ngx-motion/tsconfig.lib.json"
-    },
-    {
-      "path": "./projects/ngx-motion/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/ngx-style-qr/tsconfig.lib.json"
-    },
-    {
-      "path": "./projects/ngx-style-qr/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/ngx-video-js/tsconfig.lib.json"
-    },
-    {
-      "path": "./projects/ngx-video-js/tsconfig.spec.json"
     }
   ]
 }
