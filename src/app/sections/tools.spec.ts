@@ -48,6 +48,19 @@ describe('Tools', () => {
     expect(marks).toContain('img/tool-icons.svg#motion-dev');
   });
 
+  it('carries each brand colour for the hover state, readable on a dark card', () => {
+    const color = (name: string) =>
+      [...host.querySelectorAll('li')]
+        .find((li) => li.querySelector('h3')?.textContent?.trim() === name)
+        ?.querySelector<SVGElement>('.mark')
+        ?.style.getPropertyValue('--brand');
+
+    expect(color('TypeScript')).toBe('#3178C6');
+    expect(color('Supabase')).toBe('#3FCF8E');
+    // Published as black; shown as the brand appears on dark.
+    expect(color('Vercel')).toBe('#FFFFFF');
+  });
+
   it('names the projects a tool was used on', () => {
     const gsap = [...host.querySelectorAll('li')].find(
       (li) => li.querySelector('h3')?.textContent?.trim() === 'GSAP',

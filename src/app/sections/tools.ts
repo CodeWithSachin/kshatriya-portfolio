@@ -3,7 +3,7 @@ import { HoverSpringDirective, InViewDirective } from '@code_with_sachin/ngx-mot
 import { TOOL_CATEGORIES, ToolCategory } from '../content/models';
 import { chapterNumeral } from '../core/chapters';
 import { ContentService } from '../core/content.service';
-import { TOOL_ICON_IDS } from './tool-icons.data';
+import { TOOL_ICON_COLORS } from './tool-icons.data';
 
 /** 'Tailwind CSS' → 'tailwind-css', the id of its symbol in the icon sprite. */
 export function toolSlug(name: string): string {
@@ -20,8 +20,11 @@ type Filter = 'All' | ToolCategory;
  * showing the projects it was actually used on.
  *
  * Every card carries its tool's mark in the bottom-right corner, drawn from a
- * single sprite in one colour so sixteen logos read as one set. A tool with no
- * icon yet (one added later in the admin panel) shows its initials instead.
+ * single sprite. At rest the marks share one muted tone so sixteen logos read
+ * as one set; hovering or focusing a card lights its mark in the brand's own
+ * colour. Touch screens have no hover, so there the marks are always in colour.
+ * A tool with no icon yet (one added later in the admin panel) shows its
+ * initials instead.
  */
 @Component({
   selector: 'app-tools',
@@ -85,7 +88,8 @@ type Filter = 'All' | ToolCategory;
             <!-- the tool's mark, bottom right -->
             @if (tool.icon; as icon) {
               <svg
-                class="mark absolute bottom-5 right-5 size-10 text-ivory/25 transition-all duration-500 group-hover:scale-110 group-hover:text-kesariya-300"
+                class="mark absolute bottom-5 right-5 size-10"
+                [style.--brand]="tool.color"
                 viewBox="0 0 24 24"
                 aria-hidden="true"
               >
@@ -93,7 +97,7 @@ type Filter = 'All' | ToolCategory;
               </svg>
             } @else {
               <span
-                class="mark absolute bottom-5 right-5 flex size-10 items-center justify-center rounded-full border border-ivory/20 font-display text-sm text-ivory/35 transition-colors duration-500 group-hover:border-kesariya-300 group-hover:text-kesariya-300"
+                class="mark absolute bottom-5 right-5 flex size-10 items-center justify-center rounded-full border border-current font-display text-sm"
                 aria-hidden="true"
               >
                 {{ tool.initials }}
@@ -103,6 +107,25 @@ type Filter = 'All' | ToolCategory;
         }
       </ul>
     </section>
+  `,
+  styles: `
+    .mark {
+      color: color-mix(in srgb, var(--color-ivory) 25%, transparent);
+      transition:
+        color 0.4s var(--ease-silk),
+        transform 0.4s var(--ease-silk);
+    }
+    .tile:hover .mark,
+    .tile:focus-within .mark {
+      color: var(--brand, var(--color-kesariya-300));
+      transform: scale(1.12);
+    }
+    /* No hover to reveal it on a touch screen: show the colour outright. */
+    @media (hover: none) {
+      .mark {
+        color: var(--brand, var(--color-kesariya-300));
+      }
+    }
   `,
 })
 export class Tools {
@@ -119,7 +142,8 @@ export class Tools {
       const slug = toolSlug(tool.name);
       return {
         ...tool,
-        icon: TOOL_ICON_IDS.has(slug) ? slug : null,
+        icon: slug in TOOL_ICON_COLORS ? slug : null,
+        color: TOOL_ICON_COLORS[slug] ?? null,
         initials: tool.name
           .replace(/[^A-Za-z0-9]/g, '')
           .slice(0, 2)
