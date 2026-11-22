@@ -127,5 +127,9 @@ values ('numbers', '[{"value":"4","suffix":"+","label":"Years in the Craft","not
 on conflict (key) do nothing;
 
 insert into public.site_content (key, value)
+values ('journey', '[{"dev":"मुंबई","kicker":"CHAPTER · ONE","name":"MUMBAI","tag":"WHERE IT BEGAN","body":"Mumbai taught me hunger. Iconicsoft — web presence, R&D, small screens, long locals. The first commits looked like prayers."},{"dev":"बेंगलुरु","kicker":"CHAPTER · TWO","name":"BENGALURU","tag":"THE FORGE · HOME BASE","body":"Bengaluru opened the room. Miles Education — four roles in four years: LMS, ATS, then a ground-up SSR platform. I didn’t just learn the stack — I learned the tempo. This is still where I work."},{"dev":"विश्व","kicker":"THE AUDIENCE","name":"FROM INDIA, FOR THE WORLD","tag":"BENGALURU → UNITED STATES","body":"I’ve never worked in the US — I build for it, from Bengaluru. 70,000+ CPA professionals, NASBA compliance, cinematic masterclasses. Their standards became my baseline."}]'::jsonb)
+on conflict (key) do nothing;
+
+insert into public.site_content (key, value)
 values ('contact', '{"email":"sachinnnsingh0510@gmail.com","calLink":"devil-oper/15min","links":[{"label":"LINKEDIN","href":"https://www.linkedin.com/in/sachinasingh","note":"Professional DMs welcome. Keep it career-related… or not."},{"label":"GITHUB","href":"https://github.com/CodeWithSachin","note":"Nx monorepos, FastAPI tools — maybe find this site’s code."}]}'::jsonb)
 on conflict (key) do nothing;

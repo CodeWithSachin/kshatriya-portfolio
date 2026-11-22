@@ -13,6 +13,15 @@ export const US_POINTS: readonly Point[] = [
   [292.5, 180.2],
   [195.5, 142.8],
 ];
+export const US_NAMES: readonly string[] = [
+  'NEW YORK',
+  'CHICAGO',
+  'DALLAS',
+  'MIAMI',
+  'SAN FRANCISCO',
+];
+export const US_KM: readonly number[] = [13370, 13730, 14890, 15080, 14000];
+export const ROUTE_KM = 850;
 export const ROUTE = 'M691.3,201Q698.5,214.7 705.6,219.9';
 export const ARCS: readonly string[] = [
   'M705.6,219.9Q511.9,97.5 318.2,133.8',

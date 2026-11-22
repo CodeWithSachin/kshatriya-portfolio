@@ -5,6 +5,7 @@ import {
   ElementRef,
   afterNextRender,
   inject,
+  output,
   viewChild,
 } from '@angular/core';
 import gsap from 'gsap';
@@ -15,6 +16,9 @@ import {
   INDIA_VIEW,
   MUMBAI,
   ROUTE,
+  ROUTE_KM,
+  US_KM,
+  US_NAMES,
   US_POINTS,
   ViewBox,
   WORLD_VIEW,
@@ -34,6 +38,10 @@ const SPOT = {
  * timeline (`addTo`): Mumbai lights up and a route runs to Bengaluru; Bengaluru
  * settles as home base; the view pulls back to the whole world and arcs fan out
  * from Bengaluru to the United States.
+ *
+ * It can also be explored directly: the two city pins are buttons that jump to
+ * their part of the story (`actSelected`), and each US point reveals its name
+ * and its real distance from Bengaluru on hover, tap or keyboard focus.
  *
  * Rendered as-is (no timeline, e.g. reduced motion or before scripts run) it
  * shows the final picture: the world, home base and the arcs.
@@ -77,6 +85,22 @@ const SPOT = {
             fill="url(#journey-spot-fade)"
           />
         </mask>
+        <!-- Arcs warm from sindoor at home to kesariya on arrival. -->
+        <linearGradient
+          id="journey-arc"
+          gradientUnits="userSpaceOnUse"
+          [attr.x1]="bengaluru[0]"
+          y1="0"
+          [attr.x2]="usEdge"
+          y2="0"
+        >
+          <stop offset="0" stop-color="#c21b2e" />
+          <stop offset="1" stop-color="#ffb45e" />
+        </linearGradient>
+        <radialGradient id="journey-glow">
+          <stop offset="0" stop-color="#c21b2e" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#c21b2e" stop-opacity="0" />
+        </radialGradient>
       </defs>
 
       <image href="img/map-world.svg" x="0" y="0" width="1000" height="520" />
@@ -96,10 +120,43 @@ const SPOT = {
       }
       <path class="route line" [attr.d]="route" pathLength="1" />
 
-      @for (point of usPoints; track $index) {
+      <!-- Work travelling out: one pulse per arc, endlessly. -->
+      <g class="packets" aria-hidden="true">
+        @for (arc of arcs; track arc; let i = $index) {
+          <circle class="packet" r="2">
+            <animateMotion
+              [attr.path]="arc"
+              dur="3.4s"
+              [attr.begin]="i * 0.55 + 's'"
+              repeatCount="indefinite"
+              calcMode="spline"
+              keyTimes="0;1"
+              keySplines="0.4 0 0.2 1"
+            />
+          </circle>
+        }
+      </g>
+
+      <text class="route-km" [attr.transform]="at(routeLabel)">{{ routeKm }} KM</text>
+
+      @for (point of usPoints; track $index; let i = $index) {
         <g [attr.transform]="at(point)">
           <g class="sized">
-            <circle class="us-dot" r="4" />
+            <g
+              class="hot"
+              tabindex="0"
+              role="img"
+              [attr.aria-label]="usNames[i] + ', ' + km(usKm[i]) + ' kilometres from Bengaluru'"
+            >
+              <circle class="hit" r="16" />
+              <circle class="us-dot" r="4" />
+              <g class="tip" aria-hidden="true">
+                <text class="label tip-name" y="22" text-anchor="middle">{{ usNames[i] }}</text>
+                <text class="label label-sub" y="35" text-anchor="middle">
+                  {{ km(usKm[i]) }} KM FROM BENGALURU
+                </text>
+              </g>
+            </g>
           </g>
         </g>
       }
@@ -111,7 +168,16 @@ const SPOT = {
 
       <g [attr.transform]="at(mumbai)">
         <g class="sized">
-          <g class="pin pin-mumbai">
+          <g
+            class="pin pin-mumbai pin-button"
+            tabindex="0"
+            role="button"
+            aria-label="Mumbai: where it began. Go to this part of the journey."
+            (click)="actSelected.emit(0)"
+            (keydown.enter)="actSelected.emit(0)"
+            (keydown.space)="$event.preventDefault(); actSelected.emit(0)"
+          >
+            <circle class="hit" r="18" />
             <circle class="pin-ring" r="9" />
             <circle class="pin-dot" r="3.5" />
             <text class="mumbai-label label" x="-14" y="4" text-anchor="end">MUMBAI</text>
@@ -120,7 +186,17 @@ const SPOT = {
       </g>
       <g [attr.transform]="at(bengaluru)">
         <g class="sized">
-          <g class="pin pin-bengaluru">
+          <g
+            class="pin pin-bengaluru pin-button"
+            tabindex="0"
+            role="button"
+            aria-label="Bengaluru: home base. Go to this part of the journey."
+            (click)="actSelected.emit(1)"
+            (keydown.enter)="actSelected.emit(1)"
+            (keydown.space)="$event.preventDefault(); actSelected.emit(1)"
+          >
+            <circle class="glow" r="46" fill="url(#journey-glow)" />
+            <circle class="hit" r="18" />
             <circle class="pin-pulse" r="9" />
             <circle class="pin-ring" r="9" />
             <circle class="pin-dot" r="4.5" />
@@ -146,7 +222,72 @@ const SPOT = {
       stroke-dasharray: 1;
     }
     .arc {
-      stroke-opacity: 0.85;
+      stroke: url(#journey-arc);
+      stroke-opacity: 0.9;
+    }
+    .packet {
+      fill: var(--color-ivory);
+      r: calc(var(--k, 0.75) * 2.6px);
+    }
+    .hit {
+      fill: transparent;
+    }
+    .glow {
+      pointer-events: none;
+    }
+    .pin-button,
+    .hot {
+      cursor: pointer;
+      outline: none;
+    }
+    .pin-button .pin-ring,
+    .hot .us-dot {
+      transition:
+        r 0.25s var(--ease-silk),
+        stroke-width 0.25s var(--ease-silk);
+    }
+    .pin-button:hover .pin-ring,
+    .pin-button:focus-visible .pin-ring {
+      r: 13px;
+      stroke-width: 2.5;
+    }
+    .hot:hover .us-dot,
+    .hot:focus-visible .us-dot {
+      r: 6.5px;
+    }
+    .hot:focus-visible .hit,
+    .pin-button:focus-visible .hit {
+      stroke: var(--color-ivory);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+    .tip {
+      opacity: 0;
+      transform: translateY(-4px);
+      transition:
+        opacity 0.2s,
+        transform 0.2s var(--ease-silk);
+      pointer-events: none;
+    }
+    .hot:hover .tip,
+    .hot:focus-visible .tip {
+      opacity: 1;
+      transform: none;
+    }
+    .tip text,
+    .route-km {
+      paint-order: stroke;
+      stroke: var(--color-ink);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .route-km {
+      opacity: 0;
+      fill: var(--color-kesariya-300);
+      font-family: var(--font-body);
+      font-size: calc(var(--k, 0.75) * 10px);
+      letter-spacing: 0.3em;
+      stroke-width: calc(var(--k, 0.75) * 4px);
     }
     .route {
       stroke-width: calc(var(--k, 0.75) * 2.25);
@@ -205,6 +346,9 @@ const SPOT = {
         animation: none;
         opacity: 0;
       }
+      .packets {
+        display: none;
+      }
     }
   `,
 })
@@ -216,6 +360,19 @@ export class JourneyMap {
   protected readonly route = ROUTE;
   protected readonly arcs = ARCS;
   protected readonly usPoints = US_POINTS;
+  protected readonly usNames = US_NAMES;
+  protected readonly usKm = US_KM;
+  protected readonly routeKm = ROUTE_KM;
+  /** Left-most US point: where the arc gradient ends. */
+  protected readonly usEdge = Math.min(...US_POINTS.map(([x]) => x));
+  /** Just east of the route's midpoint. */
+  protected readonly routeLabel = [
+    (MUMBAI[0] + BENGALURU[0]) / 2 + 3,
+    (MUMBAI[1] + BENGALURU[1]) / 2 - 1,
+  ] as const;
+
+  /** A city pin was activated: 0 for Mumbai, 1 for Bengaluru. */
+  readonly actSelected = output<number>();
   protected readonly mumbai = MUMBAI;
   protected readonly bengaluru = BENGALURU;
   /** Above the cluster of US points. */
@@ -239,6 +396,11 @@ export class JourneyMap {
       observer.observe(this.svgRef().nativeElement);
       destroyRef.onDestroy(() => observer.disconnect());
     });
+  }
+
+  /** 13370 → '13,370' */
+  protected km(value: number): string {
+    return value.toLocaleString('en-US');
   }
 
   protected at([x, y]: readonly [number, number]): string {
@@ -298,6 +460,9 @@ export class JourneyMap {
       t(0.35),
     );
     tl.to(pick('.pin-mumbai'), { autoAlpha: 0.5, duration: t(0.05) }, t(0.4));
+    tl.fromTo(pick('.route-km'), { autoAlpha: 0 }, { autoAlpha: 1, duration: t(0.04) }, t(0.37));
+    tl.to(pick('.route-km'), { autoAlpha: 0, duration: t(0.04) }, t(0.6));
+    tl.fromTo(pick('.glow'), { autoAlpha: 0 }, { autoAlpha: 1, duration: t(0.08) }, t(0.38));
 
     // --- 3 · built in Bengaluru, serving the United States ---------------
     tl.fromTo(
@@ -317,7 +482,8 @@ export class JourneyMap {
       { opacity: 0, duration: t(0.12), ease: 'power1.in' },
       t(0.64),
     );
-    tl.to(pick('.mumbai-label'), { autoAlpha: 0, duration: t(0.04) }, t(0.62));
+    // At world scale Mumbai and its route sit under the home-base pin: clear them.
+    tl.to([pick('.pin-mumbai'), pick('.route')], { autoAlpha: 0, duration: t(0.06) }, t(0.66));
 
     const arcs = all('.arc');
     const dots = all('.us-dot');
@@ -337,6 +503,7 @@ export class JourneyMap {
       );
     });
     tl.fromTo(pick('.us-label'), { autoAlpha: 0 }, { autoAlpha: 1, duration: t(0.04) }, t(0.9));
+    tl.fromTo(pick('.packets'), { autoAlpha: 0 }, { autoAlpha: 1, duration: t(0.05) }, t(0.92));
 
     // The timeline has just put the view on its opening frame; show it.
     this.applyView();

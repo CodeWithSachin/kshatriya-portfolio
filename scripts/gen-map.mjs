@@ -16,7 +16,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
+import { geoDistance, geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 
 const require = createRequire(import.meta.url);
@@ -30,13 +30,17 @@ const CITIES = {
   bengaluru: [77.5946, 12.9716],
 };
 /** Where the audience is: a spread across the US, not a list of offices. */
-const US_POINTS = [
-  [-74.006, 40.7128],
-  [-87.6298, 41.8781],
-  [-96.797, 32.7767],
-  [-80.1918, 25.7617],
-  [-122.4194, 37.7749],
+const US_CITIES = [
+  ['NEW YORK', [-74.006, 40.7128]],
+  ['CHICAGO', [-87.6298, 41.8781]],
+  ['DALLAS', [-96.797, 32.7767]],
+  ['MIAMI', [-80.1918, 25.7617]],
+  ['SAN FRANCISCO', [-122.4194, 37.7749]],
 ];
+
+const EARTH_RADIUS_KM = 6371;
+/** Great-circle distance, rounded to the nearest 10 km. */
+const km = (a, b) => Math.round((geoDistance(a, b) * EARTH_RADIUS_KM) / 10) * 10;
 
 const projection = geoNaturalEarth1().fitExtent(
   [
@@ -100,13 +104,16 @@ function bow([x1, y1], [x2, y2], lift) {
   return `M${x1},${y1}Q${cx},${cy} ${x2},${y2}`;
 }
 
-const usPoints = US_POINTS.map(point);
+const usPoints = US_CITIES.map(([, lonLat]) => point(lonLat));
 const data = {
   WORLD_VIEW: [0, 0, WIDTH, HEIGHT],
   INDIA_VIEW: indiaView,
   MUMBAI: mumbai,
   BENGALURU: bengaluru,
   US_POINTS: usPoints,
+  US_NAMES: US_CITIES.map(([name]) => name),
+  US_KM: US_CITIES.map(([, lonLat]) => km(CITIES.bengaluru, lonLat)),
+  ROUTE_KM: km(CITIES.mumbai, CITIES.bengaluru),
   ROUTE: bow(mumbai, bengaluru, -0.18),
   ARCS: usPoints.map((target, index) => bow(bengaluru, target, 0.2 + index * 0.035)),
 };
@@ -117,9 +124,11 @@ const lines = Object.entries(data).map(([name, value]) => {
       ? 'readonly Point[]'
       : typeof value[0] === 'string'
         ? 'readonly string[]'
-        : name.endsWith('_VIEW')
-          ? 'ViewBox'
-          : 'Point'
+        : name.endsWith('_KM')
+          ? 'readonly number[]'
+          : name.endsWith('_VIEW')
+            ? 'ViewBox'
+            : 'Point'
     : '';
   return `export const ${name}${type && `: ${type}`} = ${JSON.stringify(value)};`;
 });

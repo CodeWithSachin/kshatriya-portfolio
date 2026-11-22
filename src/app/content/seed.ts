@@ -292,9 +292,9 @@ export const SEED_SITE_CONTENT: SiteContent = {
       body: 'Bengaluru opened the room. Miles Education — four roles in four years: LMS, ATS, then a ground-up SSR platform. I didn’t just learn the stack — I learned the tempo. This is still where I work.',
     },
     {
-      dev: 'सेवा',
+      dev: 'विश्व',
       kicker: 'THE AUDIENCE',
-      name: 'BUILT HERE, SERVED THERE',
+      name: 'FROM INDIA, FOR THE WORLD',
       tag: 'BENGALURU → UNITED STATES',
       body: 'I’ve never worked in the US — I build for it, from Bengaluru. 70,000+ CPA professionals, NASBA compliance, cinematic masterclasses. Their standards became my baseline.',
     },
