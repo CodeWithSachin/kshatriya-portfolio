@@ -1,14 +1,16 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, ErrorHandler, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideGsap } from '@code_with_sachin/ngx-gsap';
 import { provideMotion } from '@code_with_sachin/ngx-motion';
 
 import { routes } from './app.routes';
+import { AppErrorHandler } from './core/app-error-handler';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    { provide: ErrorHandler, useClass: AppErrorHandler },
     provideRouter(
       routes,
       // 'top' — package pages are long, and without it a jump from a

@@ -63,23 +63,39 @@ pnpm test                                 # unit tests (Vitest)
 pnpm serve:ssr:kshatriya-portfolio        # run SSR server → http://localhost:4000
 ```
 
-## Deploy (Vercel)
+## Quality gates
 
 ```bash
-pnpm add -g vercel
-vercel        # first run: link the project, accept the Angular preset
-vercel --prod
+pnpm lint            # angular-eslint (templates included)
+pnpm format:check    # Prettier
+pnpm test            # Vitest
+pnpm build           # production build
 ```
 
-`*.vercel.app` is already in the SSR host allowlist. When you attach a custom
-domain: add it to `security.allowedHosts` in `angular.json`, set the absolute
-`og:image` URL in `src/index.html`, rebuild, redeploy.
+`.github/workflows/ci.yml` runs all four on every pull request. Node is pinned
+in `.nvmrc` / `engines`.
+
+## Deploy (Vercel)
+
+Vercel builds with pnpm (`vercel.json` → `buildCommand`) and gives every pull
+request its own preview deployment, which is the staging environment.
+
+- **Security headers** live in `vercel.json` and nowhere else. Vercel applies
+  them at the edge; `src/server.ts` reads the same list so `serve:ssr` answers
+  identically. Loading something from a new origin (a font, an embed, an API)
+  means adding it to the `Content-Security-Policy` there.
+- **Hosts**: the SSR server validates the `Host` header against
+  `security.allowedHosts` in `angular.json` (a build-time option). Add any new
+  domain there before pointing it at the deployment.
+- **Health**: `GET /healthz` returns `{"status":"ok"}`.
+- **SEO**: `robots.txt` points at `/sitemap.xml`, which `src/server.ts`
+  generates. The canonical origin is `SITE` in `src/app/docs/packages.ts`.
 
 ## Notes
 
-- **SSRF host allowlist (v22)**: the SSR server validates the `Host` header at runtime
-  against `security.allowedHosts` in `angular.json` (a build-time option — currently
-  `localhost`, `127.0.0.1`). Add your production domain before deploying.
+- **CSP and inline scripts**: `script-src` allows `'unsafe-inline'` because
+  Angular's SSR output carries inline bootstrap scripts and prerendered pages
+  cannot take a per-request nonce (`autoCsp` is not available with SSR).
+  External script origins are still restricted to the listed hosts.
 - **Devanagari**: keep Sanskrit as real text with `lang="sa"`; never split it per-character
   (conjuncts break) — `ngxSplitReveal` defaults to word mode.
-- Design inspired by Mina Massoud; all content, imagery, and cultural layer are original.

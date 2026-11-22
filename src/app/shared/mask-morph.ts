@@ -161,7 +161,7 @@ export class MaskMorph {
   private loadTexture(gl: OGLRenderingContext, url: string) {
     const texture = new Texture(gl, { generateMipmaps: false });
     const img = new Image();
-    const callbacks: Array<() => void> = [];
+    const callbacks: (() => void)[] = [];
     img.onload = () => {
       texture.image = img;
       callbacks.forEach((cb) => cb());

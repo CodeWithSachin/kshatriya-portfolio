@@ -38,7 +38,7 @@ export interface MenuLink {
         aria-modal="true"
         aria-label="Site index"
         tabindex="-1"
-        (keydown.escape)="close.emit()"
+        (keydown.escape)="closed.emit()"
       >
         <div class="flex items-start justify-between text-[10px] tracking-[0.35em] text-ivory/50">
           <span>
@@ -84,11 +84,11 @@ export class MenuOverlay {
 
   readonly open = input.required<boolean>();
   readonly links = input.required<MenuLink[]>();
-  readonly close = output<void>();
+  readonly closed = output<void>();
 
   constructor() {
     const destroyRef = inject(DestroyRef);
-    let cancels: Array<() => void> = [];
+    let cancels: (() => void)[] = [];
 
     // Runs after render whenever `open()` flips true: focus the dialog and
     // stagger the links in. WAAPI commits final styles, so links stay visible.
@@ -120,7 +120,7 @@ export class MenuOverlay {
 
   protected go(event: Event, id: string): void {
     event.preventDefault();
-    this.close.emit();
+    this.closed.emit();
     // Wait a tick for the overlay to unmount, then smooth-scroll.
     setTimeout(() => this.scroll.scrollTo(`#${id}`), 60);
   }

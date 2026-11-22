@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin
 
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml  (single-page site — add after deploy)
+Sitemap: https://sachinsingh.me/sitemap.xml
