@@ -1,52 +1,79 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
+/**
+ * Fixed header: the wordmark on the left, the index button on the right.
+ *
+ * The header floats over every chapter, dark and light alike, so the wordmark
+ * blends with whatever is behind it (`mix-blend-mode: difference`): ivory over
+ * the ink chapters, near-black over the ivory ones.
+ *
+ * Two things follow from how blending works:
+ * - The blended element has to be the fixed element itself. Inside a fixed
+ *   wrapper it would only blend with that wrapper, which is empty. So the host
+ *   lays out nothing (`contents`) and each piece is fixed on its own.
+ * - "SINGH" must stay sindoor, and difference would turn red into teal over
+ *   ivory. So the wordmark is drawn twice in the same spot: a blended copy that
+ *   shows everything except SINGH, and a plain copy that shows only SINGH.
+ *
+ * The wordmark steps aside while the index is open: the overlay has its own
+ * title line in that corner.
+ *
+ * z-[46]: above the menu overlay (z-45) so the ✕ stays clickable, below the
+ * preloader (z-50).
+ */
 @Component({
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  // z-[46]: must float ABOVE the menu overlay (z-45) so the hamburger→✕
-  // stays clickable to close it, while staying below the preloader (z-50).
-  host: { class: 'fixed inset-x-0 top-0 z-[46] block' },
+  host: { class: 'contents' },
   template: `
-    <div class="flex items-start justify-between p-6 md:px-10 md:py-8">
-      <!--
-        The header floats over every chapter, light ones included, so the logo
-        carries its own ground: an ink plate with the sun mark in brand colours.
-        Without it the ivory wordmark vanished on the ivory chapters.
-      -->
-      <a
-        href="#hero"
-        aria-label="Sachin Singh — back to the top"
-        class="flex items-center gap-3 rounded-2xl border border-ivory/15 bg-ink/80 py-2 pl-2 pr-4 shadow-lg shadow-ink/30 backdrop-blur-md transition-colors hover:border-sindoor-500"
-      >
-        <img src="favicon.svg" alt="" width="40" height="40" class="size-10 rounded-xl" />
-        <span class="font-display text-lg leading-none tracking-wide">
-          <span class="block text-ivory">SACHIN</span>
-          <span class="block text-sindoor-300">SINGH</span>
-          <span class="mt-1.5 hidden text-[9px] tracking-[0.3em] text-ivory/60 sm:block">
-            PORTFOLIO · <span class="font-devanagari" lang="sa">क्षत्रिय</span> · V.S. 2083
-          </span>
-        </span>
-      </a>
+    <a
+      href="#hero"
+      aria-label="Sachin Singh — back to the top"
+      class="logo fixed left-6 top-6 z-[46] text-ivory mix-blend-difference md:left-10 md:top-8"
+      [class.hidden]="menuOpen()"
+    >
+      <span class="block">SACHIN</span>
+      <span class="invisible block">SINGH</span>
+      <span class="mt-1.5 block text-[9px] tracking-[0.3em] opacity-60">
+        PORTFOLIO · <span class="font-devanagari" lang="sa">क्षत्रिय</span> · V.S. 2083
+      </span>
+    </a>
+    <!-- The brand-coloured half, unblended, laid exactly over the gap above. -->
+    <span
+      class="logo pointer-events-none fixed left-6 top-6 z-[46] md:left-10 md:top-8"
+      [class.hidden]="menuOpen()"
+      aria-hidden="true"
+    >
+      <span class="invisible block">SACHIN</span>
+      <span class="block text-sindoor-500">SINGH</span>
+    </span>
 
-      <button
-        type="button"
-        class="group flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-ivory/15 bg-ink/60 backdrop-blur transition-colors hover:border-sindoor-500"
-        [attr.aria-expanded]="menuOpen()"
-        aria-label="Open index"
-        (click)="menuToggle.emit()"
-      >
-        <span
-          class="h-px w-4 bg-ivory transition-transform duration-300"
-          [class.translate-y-[3.5px]]="menuOpen()"
-          [class.rotate-45]="menuOpen()"
-        ></span>
-        <span
-          class="h-px w-4 bg-ivory transition-transform duration-300"
-          [class.-translate-y-[3.5px]]="menuOpen()"
-          [class.-rotate-45]="menuOpen()"
-        ></span>
-      </button>
-    </div>
+    <button
+      type="button"
+      class="group fixed right-6 top-6 z-[46] flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-ivory/15 bg-ink/60 backdrop-blur transition-colors hover:border-sindoor-500 md:right-10 md:top-8"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Open index"
+      (click)="menuToggle.emit()"
+    >
+      <span
+        class="h-px w-4 bg-ivory transition-transform duration-300"
+        [class.translate-y-[3.5px]]="menuOpen()"
+        [class.rotate-45]="menuOpen()"
+      ></span>
+      <span
+        class="h-px w-4 bg-ivory transition-transform duration-300"
+        [class.-translate-y-[3.5px]]="menuOpen()"
+        [class.-rotate-45]="menuOpen()"
+      ></span>
+    </button>
+  `,
+  styles: `
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      line-height: 1;
+      letter-spacing: 0.025em;
+    }
   `,
 })
 export class Header {
