@@ -24,6 +24,7 @@ const ORDER = [
   { id: 'numbers', label: 'SANKHYA' },
   { id: 'packages', label: 'SAMHITA' },
   { id: 'projects', label: 'NIRMANA' },
+  { id: 'tools', label: 'SHASTRA' },
   { id: 'journey', label: 'BHUMI' },
   { id: 'cta', label: 'INVITE' },
   { id: 'contact', label: 'SAMPARK' },

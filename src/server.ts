@@ -8,7 +8,9 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import { join } from 'node:path';
 
 import vercelConfig from '../vercel.json';
+import { SEED_PROJECTS } from './app/content/seed';
 import { DOCS_BASE, PACKAGES, SITE } from './app/docs/packages';
+import { environment } from './environments/environment';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -44,13 +46,33 @@ app.get('/healthz', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
-/** Every indexable URL. Routes that come from content are appended here. */
-function sitemapUrls(): string[] {
-  return ['/', ...PACKAGES.map((pkg) => `${DOCS_BASE}/${pkg.route}`)];
+/** Published project slugs: from the backend when there is one, else the seed. */
+async function projectSlugs(): Promise<string[]> {
+  const seed = SEED_PROJECTS.map((project) => project.slug);
+  if (!environment.supabaseUrl) return seed;
+  try {
+    const response = await fetch(
+      `${environment.supabaseUrl}/rest/v1/projects?select=slug&published=eq.true&order=sort.asc`,
+      {
+        headers: { apikey: environment.supabasePublishableKey },
+        signal: AbortSignal.timeout(3000),
+      },
+    );
+    if (!response.ok) return seed;
+    const rows = (await response.json()) as { slug: string }[];
+    return rows.map((row) => row.slug);
+  } catch {
+    return seed;
+  }
 }
 
-app.get('/sitemap.xml', (_req, res) => {
-  const body = sitemapUrls()
+app.get('/sitemap.xml', async (_req, res) => {
+  const paths = [
+    '/',
+    ...PACKAGES.map((pkg) => `${DOCS_BASE}/${pkg.route}`),
+    ...(await projectSlugs()).map((slug) => `/projects/${encodeURIComponent(slug)}`),
+  ];
+  const body = paths
     .map((path) => `  <url><loc>${SITE}${path === '/' ? '' : path}</loc></url>`)
     .join('\n');
   res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400');

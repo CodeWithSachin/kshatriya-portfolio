@@ -37,7 +37,9 @@ import { DOCS_BASE } from '../docs/packages';
 import { About } from '../sections/about';
 import { Contact } from '../sections/contact';
 import { Journey } from '../sections/journey';
+import { Projects } from '../sections/projects';
 import { Slash } from '../sections/slash';
+import { Tools } from '../sections/tools';
 import { PauseOffscreen } from '../shared/pause-offscreen';
 import { PortraitShader } from '../shared/portrait-shader';
 
@@ -56,6 +58,8 @@ import { PortraitShader } from '../shared/portrait-shader';
     PauseOffscreen,
     Slash,
     About,
+    Projects,
+    Tools,
     Journey,
     MarqueeDirective,
     CountUpDirective,
@@ -66,7 +70,6 @@ import { PortraitShader } from '../shared/portrait-shader';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './portfolio-page.html',
-  styleUrl: './portfolio-page.css',
 })
 export class PortfolioPage {
   /** Preloader gate — the intro owns the screen until it hands over. */
@@ -98,49 +101,6 @@ export class PortfolioPage {
       return { ...stat, count: Number.isFinite(count) && stat.value.trim() !== '' ? count : null };
     }),
   );
-
-  /**
-   * Shipped work and what is next. `url` marks something live; everything else
-   * is a reserved slot until the write-up exists.
-   */
-  protected readonly upcoming = [
-    {
-      dev: 'यन्त्र',
-      title: 'Miles Masterclass',
-      url: 'https://www.milesmasterclass.com',
-      status: 'LIVE · CASE STUDY SOON',
-      blurb:
-        'AI-powered CPE training for accounting professionals — the platform behind 70,000+ users. Built solo on the frontend: cinematic course delivery, SSR, and a design system that holds it together.',
-      tags: ['Angular', 'SSR', 'Design System', 'AI'],
-    },
-    {
-      dev: 'सेतु',
-      title: 'Wave Connect SSO',
-      url: '',
-      status: 'COMING SOON',
-      blurb:
-        'Single sign-on across the Wave estate — one identity, every product, multi-tenant from the first line.',
-      tags: ['SSO', 'Identity', 'Multi-tenant'],
-    },
-    {
-      dev: 'विद्या',
-      title: 'Wave University',
-      url: '',
-      status: 'COMING SOON',
-      blurb:
-        'The learning surface of the Wave platform: cohorts, curricula and progress, tenant-aware end to end.',
-      tags: ['Angular', 'LMS', 'Multi-tenant'],
-    },
-    {
-      dev: 'बोध',
-      title: 'Bodh',
-      url: '',
-      status: 'COMING SOON',
-      blurb:
-        'Multi-tenant knowledge and assessment engine — one deployment, many institutions, isolated data.',
-      tags: ['Multi-tenant', 'Platform'],
-    },
-  ];
 
   protected readonly slogans = [
     'NO SECOND TRY',
