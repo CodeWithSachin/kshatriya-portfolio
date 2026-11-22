@@ -60,7 +60,9 @@ import { PetalsCanvas } from './petals-canvas';
       <app-petals-canvas class="absolute inset-0" [density]="vp.mobile() ? 14 : 28" />
 
       <!-- top row -->
-      <div class="relative flex items-start justify-between text-[10px] tracking-[0.35em] text-ivory/50">
+      <div
+        class="relative flex items-start justify-between text-[10px] tracking-[0.35em] text-ivory/50"
+      >
         <span>
           <span class="font-devanagari text-base text-sindoor-300" lang="sa">०</span>
           CHAPTER 00 / ENTERING
@@ -74,7 +76,10 @@ import { PetalsCanvas } from './petals-canvas';
       <!-- bottom row -->
       <div class="relative flex items-end justify-between gap-6">
         <div class="flex items-end gap-4">
-          <span class="font-display text-[16vw] leading-[0.8] text-ivory md:text-[10rem]" aria-hidden="true">
+          <span
+            class="font-display text-[16vw] leading-[0.8] text-ivory md:text-[10rem]"
+            aria-hidden="true"
+          >
             @for (d of digits(); track $index) {
               <span class="digit-col">
                 <span class="digit-stack" [style.transform]="'translateY(-' + d + 'em)'">
@@ -85,7 +90,9 @@ import { PetalsCanvas } from './petals-canvas';
             }
           </span>
           <span class="mb-3 text-2xl text-sindoor-500">%</span>
-          <span class="mb-4 hidden text-[10px] leading-relaxed tracking-[0.3em] text-ivory/40 md:block">
+          <span
+            class="mb-4 hidden text-[10px] leading-relaxed tracking-[0.3em] text-ivory/40 md:block"
+          >
             ASSEMBLING<br />TOKENS · PORTRAIT
           </span>
         </div>
@@ -154,10 +161,11 @@ export class Preloader {
       this.entered.emit();
     };
     try {
-      const anim = host.animate(
-        [{ opacity: 1 }, { opacity: 0, visibility: 'hidden' }],
-        { duration: 650, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
-      );
+      const anim = host.animate([{ opacity: 1 }, { opacity: 0, visibility: 'hidden' }], {
+        duration: 650,
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+        fill: 'forwards',
+      });
       anim.finished.then(done).catch(done);
     } catch {
       done();

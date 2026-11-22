@@ -18,7 +18,9 @@ import { DOCS_BASE, PACKAGES, PackageInfo, SITE, WORKSPACE_REPO, installLine } f
         class="sticky top-0 z-50 border-b border-ivory/10 bg-ink/85 backdrop-blur-md"
         aria-label="Packages"
       >
-        <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4">
+        <div
+          class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-4 sm:px-6"
+        >
           <a routerLink="/" class="font-display text-lg leading-none text-ivory">
             Sachin<span class="text-sindoor-500">.</span>
           </a>
@@ -37,13 +39,15 @@ import { DOCS_BASE, PACKAGES, PackageInfo, SITE, WORKSPACE_REPO, installLine } f
         </div>
       </nav>
 
-      <div class="mx-auto flex max-w-5xl flex-col gap-12 px-6 pt-14">
+      <div class="mx-auto flex max-w-5xl flex-col gap-12 px-4 pt-14 sm:px-6">
         <header class="flex flex-col gap-4">
           <p class="font-body text-[10px] tracking-[0.4em] text-sindoor-300">
             <span class="font-devanagari text-base" lang="sa">{{ pkg().dev }}</span>
             · {{ runtime() }}
           </p>
-          <h1 class="font-display text-5xl leading-none md:text-6xl">
+          <h1
+            class="font-display text-3xl leading-none [overflow-wrap:anywhere] sm:text-5xl md:text-6xl"
+          >
             {{ pkg().npm }}
           </h1>
           <p class="max-w-2xl font-body text-ivory/60">{{ pkg().tagline }}</p>

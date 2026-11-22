@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { MotionService } from '@code_with_sachin/ngx-motion';
+import { runWhileVisible } from '../core/visible-loop';
 
 interface Petal {
   x: number;
@@ -88,7 +89,6 @@ export class PetalsCanvas {
 
       const petals: Petal[] = Array.from({ length: this.density() }, () => spawn(false));
 
-      let raf = 0;
       let t = 0;
       const draw = () => {
         t += 0.008;
@@ -119,12 +119,11 @@ export class PetalsCanvas {
           ctx.fill();
           ctx.restore();
         }
-        raf = requestAnimationFrame(draw);
       };
-      raf = requestAnimationFrame(draw);
+      const stopLoop = runWhileVisible(canvas, draw);
 
       destroyRef.onDestroy(() => {
-        cancelAnimationFrame(raf);
+        stopLoop();
         window.removeEventListener('resize', resize);
       });
     });

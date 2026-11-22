@@ -39,5 +39,11 @@ export const routes: Routes = [
     ],
   },
 
+  // One case-study page per project; the slug is bound to the component's input.
+  {
+    path: 'projects/:slug',
+    loadComponent: () => import('./projects/project-page').then((m) => m.ProjectPage),
+  },
+
   { path: '**', component: NotFound },
 ];

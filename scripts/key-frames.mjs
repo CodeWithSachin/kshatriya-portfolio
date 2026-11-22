@@ -15,7 +15,9 @@ const LOW = Number(process.argv[3] ?? 10);
 const HIGH = Number(process.argv[4] ?? 52);
 
 const dir = join(new URL('..', import.meta.url).pathname, 'public', rel);
-const files = readdirSync(dir).filter((f) => f.endsWith('.webp')).sort();
+const files = readdirSync(dir)
+  .filter((f) => f.endsWith('.webp'))
+  .sort();
 
 const smooth = (v) => {
   const t = Math.min(1, Math.max(0, (v - LOW) / (HIGH - LOW)));
@@ -31,7 +33,9 @@ for (const f of files) {
 
   const rgba = Buffer.alloc(width * height * 4);
   for (let i = 0, j = 0; i < rgb.length; i += 3, j += 4) {
-    const r = rgb[i], g = rgb[i + 1], b = rgb[i + 2];
+    const r = rgb[i],
+      g = rgb[i + 1],
+      b = rgb[i + 2];
     rgba[j] = r;
     rgba[j + 1] = g;
     rgba[j + 2] = b;

@@ -6,15 +6,15 @@ Full analysis, theme transposition, and build phases: **[docs/REBUILD-PLAN.md](d
 
 ## Stack
 
-| Layer                              | Tech                                                                                    |
-| ---------------------------------- | --------------------------------------------------------------------------------------- |
-| Framework                          | Angular v22 (zoneless, OnPush default, SSR + prerender)                                 |
-| Styling                            | Tailwind CSS v4 (`@theme` design tokens in `src/styles.css`)                            |
-| Scroll cinematics                  | GSAP 3 + ScrollTrigger + SplitText, Lenis — wrapped in **`@code_with_sachin/ngx-gsap`** |
-| Micro-interactions                 | motion.dev — wrapped in **`@code_with_sachin/ngx-motion`**                              |
-| QR codes                           | own encoder + SVG renderer — **`@code_with_sachin/ngx-style-qr`**                       |
-| Video playback                     | Video.js 10 custom elements — wrapped in **`@code_with_sachin/ngx-video-js`**           |
-| WebGL (hero portrait, mask morphs) | OGL (to be added per plan Phase 2/6)                                                    |
+| Layer                 | Tech                                                                                    |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Framework             | Angular v22 (zoneless, OnPush default, SSR + prerender)                                 |
+| Styling               | Tailwind CSS v4 (`@theme` design tokens in `src/styles.css`)                            |
+| Scroll cinematics     | GSAP 3 + ScrollTrigger + SplitText, Lenis — wrapped in **`@code_with_sachin/ngx-gsap`** |
+| Micro-interactions    | motion.dev — wrapped in **`@code_with_sachin/ngx-motion`**                              |
+| QR codes              | own encoder + SVG renderer — **`@code_with_sachin/ngx-style-qr`**                       |
+| Video playback        | Video.js 10 custom elements — wrapped in **`@code_with_sachin/ngx-video-js`**           |
+| WebGL (hero portrait) | OGL                                                                                     |
 
 ## Workspace
 
@@ -42,40 +42,88 @@ Work in the package's own repository — each README there covers development an
 releasing (`npm run release`). Once a new version is on npm, pick it up here:
 
 ```bash
-npm i @code_with_sachin/ngx-gsap@latest
+pnpm add @code_with_sachin/ngx-gsap@latest
 ```
 
 To try unreleased changes in the site first, `npm run pack` in the package repo
-and install the tarball here (`npm i ../ngx-gsap/code_with_sachin-ngx-gsap-0.1.2.tgz`),
+and install the tarball here (`pnpm add ../ngx-gsap/code_with_sachin-ngx-gsap-0.1.2.tgz`),
 then reinstall from npm before committing.
 
 ## Commands
 
-```bash
-npm install
+The project uses **pnpm** (the version is pinned in `package.json` → `packageManager`).
+Dependency build scripts are allow-listed in `pnpm-workspace.yaml`.
 
-ng serve                                  # dev
-ng build                                  # production build (browser + server + prerender)
-npm run serve:ssr:kshatriya-portfolio     # run SSR server → http://localhost:4000
+```bash
+pnpm install
+
+pnpm start                                # dev → http://localhost:4300
+pnpm build                                # production build (browser + server + prerender)
+pnpm test                                 # unit tests (Vitest)
+pnpm serve:ssr:kshatriya-portfolio        # run SSR server → http://localhost:4000
 ```
+
+## Content
+
+Packages, projects, experiences, tools and the editable site copy (bio, stats,
+contact) are read through `ContentService` (`src/app/core/content.service.ts`).
+Every read is an `httpResource`; each one falls back to the bundled seed in
+`src/app/content/seed.ts` when no backend is configured or a request fails, so
+the site never renders empty.
+
+**Without a backend** (the committed default) the site is fully static and
+renders from the seed.
+
+**With Supabase:**
+
+1. Create a project and run `supabase/migrations/*.sql`, then `supabase/seed.sql`
+   (regenerate it with `pnpm db:seed-sql` after editing the seed).
+2. Create your user under Authentication, disable public sign-ups, and make
+   yourself an admin from the SQL editor:
+   `insert into public.admins (user_id) select id from auth.users where email = '<you>';`
+3. In Vercel, set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` for the
+   Production and Preview environments. `scripts/write-env.mjs` bakes them in at
+   build time and refuses anything that looks like a secret key.
+
+Row level security does the enforcing: anonymous visitors can read published
+rows only, and writes require a signed-in user listed in `admins`.
+
+Content pages then render per request and are cached at the CDN for five
+minutes, so an edit goes live without a redeploy.
+
+## Quality gates
+
+```bash
+pnpm lint            # angular-eslint (templates included)
+pnpm format:check    # Prettier
+pnpm test            # Vitest
+pnpm build           # production build
+```
+
+`.github/workflows/ci.yml` runs all four on every pull request. Node is pinned
+in `.nvmrc` / `engines`.
 
 ## Deploy (Vercel)
 
-```bash
-npm i -g vercel
-vercel        # first run: link the project, accept the Angular preset
-vercel --prod
-```
+Vercel builds with pnpm (`vercel.json` → `buildCommand`) and gives every pull
+request its own preview deployment, which is the staging environment.
 
-`*.vercel.app` is already in the SSR host allowlist. When you attach a custom
-domain: add it to `security.allowedHosts` in `angular.json`, set the absolute
-`og:image` URL in `src/index.html`, rebuild, redeploy.
+- **Security headers** live in `vercel.json` and nowhere else. Vercel applies
+  them at the edge; `src/server.ts` reads the same list so `serve:ssr` answers
+  identically. Loading something from a new origin (a font, an embed, an API)
+  means adding it to the `Content-Security-Policy` there.
+- **Hosts**: the SSR server validates the `Host` header against
+  `security.allowedHosts` in `angular.json` (a build-time option). Add any new
+  domain there before pointing it at the deployment.
+- **Health**: `GET /healthz` returns `{"status":"ok"}`.
+- **SEO**: `robots.txt` points at `/sitemap.xml`, which `src/server.ts`
+  generates. The canonical origin is `SITE` in `src/app/docs/packages.ts`.
 
 ## Notes
 
-- **SSRF host allowlist (v22)**: the SSR server validates the `Host` header at runtime
-  against `security.allowedHosts` in `angular.json` (a build-time option — currently
-  `localhost`, `127.0.0.1`). Add your production domain before deploying.
+- **CSP and inline scripts**: `script-src` allows `'unsafe-inline'` because
+  Angular's SSR output carries inline bootstrap scripts and prerendered pages
+  cannot take a per-request nonce (`autoCsp` is not available with SSR).
+  External script origins are still restricted to the listed hosts.
 - **Devanagari**: keep Sanskrit as real text with `lang="sa"`; never split it per-character
   (conjuncts break) — `ngxSplitReveal` defaults to word mode.
-- Design inspired by Mina Massoud; all content, imagery, and cultural layer are original.

@@ -37,3 +37,36 @@ if (typeof document !== 'undefined' && !document.fonts) {
     configurable: true,
   });
 }
+
+// Scroll-spy and in-view directives observe elements after render; jsdom has no
+// IntersectionObserver. Nothing ever intersects in a test, so a silent stub is
+// the faithful behaviour.
+if (typeof globalThis.IntersectionObserver === 'undefined') {
+  globalThis.IntersectionObserver = class {
+    readonly root = null;
+    readonly rootMargin = '';
+    readonly thresholds = [];
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  } as unknown as typeof IntersectionObserver;
+}
+
+// The journey map watches its own size and measures its paths; jsdom has
+// neither ResizeObserver nor SVG geometry. Sizes never change in a test and
+// path length is irrelevant to what the specs assert, so both are inert.
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  globalThis.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  } as unknown as typeof ResizeObserver;
+}
+if (typeof SVGElement !== 'undefined') {
+  const geometry = SVGElement.prototype as unknown as Partial<SVGGeometryElement>;
+  geometry.getTotalLength ??= () => 0;
+  geometry.getPointAtLength ??= () => ({ x: 0, y: 0 }) as DOMPoint;
+}

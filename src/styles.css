@@ -80,3 +80,16 @@ html.lenis body {
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
+
+/*
+ * Very large screens. Everything on the site is sized in rem or viewport
+ * units, so past a 1920px-wide viewport the root size grows with the screen:
+ * a 2560px display shows the 1920px composition, larger, instead of the same
+ * small type stranded in a wider and wider page. Capped so a 4K wall does not
+ * turn it into a billboard.
+ */
+@media (min-width: 120rem) {
+  html {
+    font-size: clamp(16px, 0.8333vw, 24px);
+  }
+}

@@ -5,7 +5,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   selector: 'app-not-found',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="grain fixed inset-0 z-[60] flex flex-col items-center justify-center gap-8 bg-ink px-6 text-center">
+    <div
+      class="grain fixed inset-0 z-[60] flex flex-col items-center justify-center gap-8 bg-ink px-6 text-center"
+    >
       <p class="text-[10px] tracking-[0.4em] text-sindoor-300">
         <span class="font-devanagari text-base" lang="sa">४०४</span> · PAGE NOT FOUND
       </p>

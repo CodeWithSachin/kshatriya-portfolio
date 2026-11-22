@@ -365,7 +365,9 @@ type Format = 'generate' | 'base32' | 'urlSafe' | 'compact';
         >
           <div class="flex flex-col gap-3">
             <p class="break-all font-mono text-sm text-kesariya-300">{{ hierarchyId() }}</p>
-            <p class="font-body text-sm text-ivory/55">{{ hierarchyInfo() }}</p>
+            <p class="font-body text-sm text-ivory/55 [overflow-wrap:anywhere]">
+              {{ hierarchyInfo() }}
+            </p>
           </div>
         </app-example>
 

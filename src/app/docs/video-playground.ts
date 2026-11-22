@@ -71,11 +71,7 @@ const SAMPLE_CUES: Record<string, [string, string, string]> = {
     'Pick a language from the settings menu.',
     'Tracks come straight from the tracks input.',
   ],
-  hi: [
-    'यह एक WebVTT उपशीर्षक ट्रैक है।',
-    'सेटिंग्स मेन्यू से भाषा चुनें।',
-    'ट्रैक सीधे tracks इनपुट से आते हैं।',
-  ],
+  hi: ['यह एक WebVTT उपशीर्षक ट्रैक है।', 'सेटिंग्स मेन्यू से भाषा चुनें।', 'ट्रैक सीधे tracks इनपुट से आते हैं।'],
   es: [
     'Esta es una pista de subtítulos WebVTT.',
     'Elige un idioma en el menú de ajustes.',
@@ -227,10 +223,14 @@ const CONTROL_GROUPS: { label: string; keys: (keyof VideoControls)[] }[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgxVideoPlayer, CodeBlock],
   template: `
-    <div class="rounded-2xl border border-ivory/10 p-6 md:p-8">
+    <div class="rounded-2xl border border-ivory/10 p-4 sm:p-6 md:p-8">
       <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
-        <!-- Preview -->
-        <div class="flex min-w-0 flex-col gap-4 sticky top-20">
+        <!--
+          Preview. It follows the scroll only in the two-column layout (lg and
+          up), where it sits beside the controls. In one column it would stick
+          on top of the controls scrolling up underneath it.
+        -->
+        <div class="flex min-w-0 flex-col gap-4 lg:sticky lg:top-24">
           <div
             [style.--media-accent-color]="accent()"
             [style.--media-border-radius]="radius() + 'px'"
@@ -316,8 +316,7 @@ const CONTROL_GROUPS: { label: string; keys: (keyof VideoControls)[] }[] = [
                 Detected <span class="text-kesariya-300">{{ resolved() }}</span> from the URL.
               } @else {
                 Forced — auto would have picked
-                <span class="text-kesariya-300">{{ detected() }}</span
-                >.
+                <span class="text-kesariya-300">{{ detected() }}</span>.
               }
               hls uses &lt;hlsjs-video&gt;, so the quality and audio menus fill in.
             </p>

@@ -1,3 +1,5 @@
+import { SEED_PACKAGES } from '../content/seed';
+
 /**
  * Single source of truth for the docs site.
  *
@@ -40,64 +42,13 @@ export interface PackageInfo {
 
 export const WORKSPACE_REPO = 'https://github.com/CodeWithSachin/kshatriya-portfolio';
 
-export const PACKAGES: PackageInfo[] = [
-  {
-    route: 'qr',
-    npm: `${NPM_SCOPE}/ngx-style-qr`,
-    short: 'style-qr',
-    dev: 'यन्त्रम्',
-    tagline: 'Styled QR codes as SSR-safe SVG. Zero runtime dependencies.',
-    peers: [],
-    repo: 'https://github.com/CodeWithSachin/ngx-style-qr',
-    external: true,
-    playground: true,
-  },
-  {
-    route: 'uusid',
-    npm: '@code_with_sachin/uusid',
-    short: 'uusid',
-    dev: 'नामाङ्क',
-    tagline:
-      'Ultra Unique Secure ID generator — sortable, prefixed, encrypted, hierarchical. Zero dependencies.',
-    peers: [],
-    repo: 'https://github.com/CodeWithSachin/uusid',
-    external: true,
-    runtime: 'NODE 14+ · BROWSER · TYPESCRIPT',
-    license: 'ISC',
-    playground: true,
-  },
-  {
-    route: 'motion',
-    npm: `${NPM_SCOPE}/ngx-motion`,
-    short: 'motion',
-    dev: 'गतिः',
-    tagline: 'motion.dev directives — scroll reveals, hover springs, press feedback.',
-    peers: ['motion'],
-    repo: 'https://github.com/CodeWithSachin/ngx-motion',
-    external: true,
-  },
-  {
-    route: 'video',
-    npm: `${NPM_SCOPE}/ngx-video-js`,
-    short: 'video-js',
-    dev: 'चलच्चित्रम्',
-    tagline: 'Video.js 10 web components as one standalone Angular player. SSR-safe.',
-    peers: ['@videojs/html'],
-    repo: 'https://github.com/CodeWithSachin/ngx-video-js',
-    external: true,
-    playground: true,
-  },
-  {
-    route: 'gsap',
-    npm: `${NPM_SCOPE}/ngx-gsap`,
-    short: 'gsap',
-    dev: 'कालः',
-    tagline: 'GSAP + Lenis directives — scrub timelines, split text, marquees, sequences.',
-    peers: ['gsap', 'lenis'],
-    repo: 'https://github.com/CodeWithSachin/ngx-gsap',
-    external: true,
-  },
-];
+/**
+ * The registry the docs pages are built from. The list itself lives with the
+ * rest of the seed content; the home page reads the editable copy through
+ * `ContentService`, while each docs page is hand-written and resolves its own
+ * entry from here.
+ */
+export const PACKAGES: PackageInfo[] = SEED_PACKAGES;
 
 /** `npm i` line for a package, peers included. */
 export function installLine(pkg: PackageInfo): string {

@@ -13,8 +13,7 @@ import { join } from 'node:path';
 const root = new URL('..', import.meta.url).pathname;
 const svg = readFileSync(join(root, 'public', 'favicon.svg'), 'utf8');
 
-const png = (size) =>
-  new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng();
+const png = (size) => new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng();
 
 const ico = await pngToIco([png(16), png(32), png(48)]);
 writeFileSync(join(root, 'public', 'favicon.ico'), ico);
