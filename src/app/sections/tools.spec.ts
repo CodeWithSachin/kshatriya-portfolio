@@ -62,9 +62,10 @@ describe('Tools', () => {
   });
 
   it('names the projects a tool was used on', () => {
-    const gsap = [...host.querySelectorAll('li')].find(
-      (li) => li.querySelector('h3')?.textContent?.trim() === 'GSAP',
+    const go = [...host.querySelectorAll('li')].find(
+      (li) => li.querySelector('h3')?.textContent?.trim() === 'Go',
     );
-    expect(gsap?.textContent).toContain('Miles Masterclass');
+    expect(go?.textContent).toContain('Creadex');
+    expect(go?.textContent).toContain('Wave Connect');
   });
 });

@@ -104,7 +104,7 @@ create table public.experiences (
 -- ---------------------------------------------------------------- tools
 create table public.tools (
   name text primary key,
-  category text not null check (category in ('Framework', 'Language', 'Motion', 'Backend', 'Tooling')),
+  category text not null check (category in ('Frontend', 'Motion', 'Backend', 'Database', 'Tooling')),
   note text not null default '',
   sort integer not null default 0,
   published boolean not null default true,

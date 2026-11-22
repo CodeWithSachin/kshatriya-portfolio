@@ -6,7 +6,7 @@
  *
  * Product marks come from simple-icons. Things that are concepts or have no
  * mark there (Signals, SSR, Lenis, motion.dev) get a plain line glyph drawn
- * here, never an imitation of someone's logo.
+ * here, never an imitation of someone's logo. The same goes for AWS.
  *
  * A tool is matched by the slug of its name ('Tailwind CSS' → 'tailwind-css'),
  * so a tool added later in the admin panel picks up an icon as soon as an
@@ -26,7 +26,20 @@ const BRAND = {
   gsap: 'gsap',
   'webgl-ogl': 'webgl',
   nestjs: 'nestjs',
-  fastapi: 'fastapi',
+  'node-js': 'nodedotjs',
+  'express-js': 'express',
+  go: 'go',
+  react: 'react',
+  'next-js': 'nextdotjs',
+  postgresql: 'postgresql',
+  redis: 'redis',
+  mysql: 'mysql',
+  mongodb: 'mongodb',
+  firebase: 'firebase',
+  docker: 'docker',
+  'github-actions': 'githubactions',
+  k6: 'k6',
+  n8n: 'n8n',
   supabase: 'supabase',
   nx: 'nx',
   vitest: 'vitest',
@@ -42,6 +55,8 @@ const ON_DARK = {
   angular: '#DD0031',
   nx: '#FFFFFF',
   vercel: '#FFFFFF',
+  'next-js': '#FFFFFF',
+  'express-js': '#FFFFFF',
   'webgl-ogl': '#CC0000',
 };
 
@@ -51,6 +66,7 @@ const GLYPH_COLOR = {
   ssr: '#F7F2E7',
   'motion-dev': '#FFF312',
   lenis: '#FF98A2',
+  aws: '#FF9900',
 };
 
 /** Tool slug → line glyph (24×24, stroked). */
@@ -62,6 +78,8 @@ const GLYPH = {
   // An easing curve between two states.
   'motion-dev':
     '<path d="M4 19C12 19 12 5 20 5"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/>',
+  // A cloud. AWS is not in simple-icons, and its logo is not ours to redraw.
+  aws: '<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5 3.75 3.75 0 0 1 17.5 18Z"/>',
   // Scroll, smoothed.
   lenis:
     '<rect x="8" y="2.5" width="8" height="13" rx="4"/><path d="M12 6v3M5 20c2.3-2 4.7-2 7 0s4.7 2 7 0"/>',

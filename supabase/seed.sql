@@ -21,115 +21,199 @@ values ('gsap', '@code_with_sachin/ngx-gsap', 'gsap', 'कालः', 'GSAP + Le
 on conflict (route) do nothing;
 
 insert into public.projects (slug, dev, title, status, url, blurb, tags, role, period, problem, approach, results, stack, gallery, draft, sort)
-values ('miles-masterclass', 'यन्त्र', 'Miles Masterclass', 'LIVE', 'https://www.milesmasterclass.com', 'AI-powered CPE training for accounting professionals — the platform behind 70,000+ users. Built solo on the frontend: cinematic course delivery, SSR, and a design system that holds it together.', array['Angular', 'SSR', 'Design System', 'AI']::text[], 'Senior Software Engineer — sole frontend engineer', 'Miles Education · Bengaluru', 'Accounting professionals in the US have to earn continuing education credits every year, and most of the options feel like compliance paperwork. Miles wanted the opposite: masterclasses that feel like cinema, delivered to tens of thousands of CPAs, while still meeting NASBA requirements.', 'A ground-up Angular platform, server-rendered so course pages are fast and indexable, with a design system underneath so every surface stays consistent.
+values ('miles-masterclass', 'यन्त्र', 'Miles Masterclass', 'LIVE', 'https://www.milesmasterclass.com', 'A content and CPE platform for 70,000+ US accounting professionals. I built its first version, and am now the sole frontend architect of its ground-up Angular 21 SSR rewrite.', array['Angular 21', 'SSR', 'Design System', 'CPE']::text[], 'Senior Software Engineer — sole frontend architect', 'Miles Education · first version 2023, rewrite Aug 2025 – present', 'Miles Masterclass began as a client-side learning system. It had grown into a public, subscription product where discoverability drives sign-ups, and a client-rendered app is slow to first paint and hard for search engines to read.
 
-The frontend was built solo, so the quiet parts mattered as much as the visible ones: signals for state, a monorepo that keeps the pieces honest, and motion used where it carries meaning rather than everywhere.', '[{"value":"70,000+","label":"professionals served"},{"value":"Solo","label":"frontend engineer"},{"value":"NASBA","label":"compliant CPE delivery"}]'::jsonb, array['Angular', 'Signals', 'SSR', 'TypeScript', 'Tailwind CSS', 'GSAP']::text[], '[]'::jsonb, true, 0)
+The product surface is wide: cinematic Masterclasses, NASBA-compliant CPE credit tracking and certificate generation, Reels, podcasts, live weekly webinars with Q&A, firm-wide compliance reporting, across 20+ content categories. All of it had to keep running while it was rebuilt.', 'A ground-up rewrite in Angular 21 with server-side rendering through @angular/ssr, for SEO and first-contentful-paint gains.
+
+Enterprise architecture throughout: lazy-loaded feature modules, smart and presentational components kept apart, Signal-based state, Deferrable Views for progressive loading, and a custom design system underneath.
+
+The rewrite ships alongside the existing production platform, which I maintain in parallel, together with the internal tooling around it: automation scripts, admin dashboards and content-management utilities.', '[{"value":"70,000+","label":"US accounting professionals served"},{"value":"20+","label":"content categories"},{"value":"Sole","label":"frontend architect of the rewrite"}]'::jsonb, array['Angular', 'Signals', 'SSR', 'TypeScript', 'RxJS']::text[], '[]'::jsonb, false, 0)
 on conflict (slug) do nothing;
 
 insert into public.projects (slug, dev, title, status, url, blurb, tags, role, period, problem, approach, results, stack, gallery, draft, sort)
-values ('wave-connect-sso', 'सेतु', 'Wave Connect SSO', 'COMING SOON', '', 'Single sign-on across the Wave estate — one identity, every product, multi-tenant from the first line.', array['SSO', 'Identity', 'Multi-tenant']::text[], 'Frontend engineering', 'In progress', 'Every product in the Wave estate had its own front door. People needed one identity that works everywhere, and each tenant needed its own boundaries.', 'One sign-on surface shared by every product, designed as multi-tenant from the first line rather than retrofitted later.', '[]'::jsonb, array['Angular', 'TypeScript']::text[], '[]'::jsonb, true, 1)
+values ('creadex', 'प्रमाण', 'Creadex', 'IN PROGRESS', '', 'An Open Badges 3.0 digital credentialing platform: issuers design and issue signed badges, earners claim and share them, and anyone can verify them publicly. Built end to end in Go and Angular 22.', array['Go', 'Angular 22', 'Open Badges 3.0', 'Multi-tenant SaaS']::text[], 'Sole builder, from architecture spec and ADRs through CI, deployment and runbooks', 'Illusion Art · Sep 2026 – present', 'Organisations that issue credentials need them to be verifiable by anyone, portable, and impossible to forge. Creadex is a Credly-style multi-tenant SaaS for that, with Miles Education as its first tenant.
+
+It is designed for 500 issuers, 5 million badges and 1,000 verifications per minute.', 'A Go 1.27 modular monolith (API and worker binaries, 20+ domain modules behind interface boundaries) on PostgreSQL 17 with per-tenant row-level security, Redis 7 and S3-compatible storage.
+
+Credentials are standards-compliant: Open Badges 3.0 verifiable credentials signed as VC-JWT (EdDSA, Ed25519 per issuer), keys published at /.well-known/openbadges, PNG badges with baked-in metadata, status-list revocation and public verification pages. Issuer signing keys are envelope-encrypted with AES-256-GCM under a master key held in AWS KMS or OpenBao, with documented rotation.
+
+The integration surface is an OpenAPI 3.1 contract with official JS, Python and Go SDKs built against shared conformance fixtures, webhooks over a transactional outbox, OIDC SSO, API keys, white-label domains and an embeddable badge-card web component.
+
+On the SaaS side: self-serve signup and trials, a configurable plan matrix, Razorpay billing, a platform console with TOTP and impersonation, and daily analytics rollups. Two Angular 22 apps (issuer admin and earner dashboard). CI runs vet, staticcheck, govulncheck and race-enabled tests; a k6 harness covers load; it is deployed on AWS ap-south-1 with runbooks for migrations, key rotation, backup and restore, and incidents.', '[{"value":"500","label":"issuers designed for"},{"value":"5M","label":"badges designed for"},{"value":"1,000","label":"verifications per minute designed for"}]'::jsonb, array['Go', 'Angular', 'TypeScript', 'PostgreSQL', 'Redis', 'AWS', 'k6', 'GitHub Actions']::text[], '[]'::jsonb, false, 1)
 on conflict (slug) do nothing;
 
 insert into public.projects (slug, dev, title, status, url, blurb, tags, role, period, problem, approach, results, stack, gallery, draft, sort)
-values ('wave-university', 'विद्या', 'Wave University', 'COMING SOON', '', 'The learning surface of the Wave platform: cohorts, curricula and progress, tenant-aware end to end.', array['Angular', 'LMS', 'Multi-tenant']::text[], 'Frontend engineering', 'In progress', 'Institutions on the Wave platform need to run cohorts, publish curricula and follow progress, each inside its own tenant.', 'A learning surface that is tenant-aware end to end, so cohorts, curricula and progress never leak between institutions.', '[]'::jsonb, array['Angular', 'TypeScript']::text[], '[]'::jsonb, true, 2)
+values ('wave-connect', 'सेतु', 'Wave Connect', 'ON GITHUB', 'https://github.com/CodeWithSachin/sso.wave-connect', 'A multi-tenant B2B single sign-on and identity platform in an Nx monorepo: 11 NestJS services and three Angular 21 apps.', array['SSO', 'Identity', 'Multi-tenant', 'Nx']::text[], 'Author', 'Personal project', 'Businesses want one identity across every product they use, with their own directory, their own authorization rules and an audit trail, without any tenant seeing another.', 'An Nx monorepo holding 11 NestJS services (identity, SSO, authorization, directory, audit, webhooks, admin and developer-portal APIs) and three Angular 21 apps: the login portal, an admin console and a developer portal.
+
+Authorization runs on OpenFGA and messaging on NATS, with Go and Node SDKs, rate limiting, OpenTelemetry tracing, and Docker, Kubernetes and Terraform infrastructure.
+
+It evolved from Wave, an 8-service NestJS and Next.js platform with OAuth2 (Google, GitHub, Apple, Microsoft), OTP passwordless login, JWT rotation, RBAC, BullMQ workers and Jaeger tracing.', '[{"value":"11","label":"NestJS services"},{"value":"3","label":"Angular 21 apps"}]'::jsonb, array['NestJS', 'Angular', 'TypeScript', 'Nx', 'Go', 'Node.js', 'Docker', 'Next.js']::text[], '[]'::jsonb, false, 2)
 on conflict (slug) do nothing;
 
 insert into public.projects (slug, dev, title, status, url, blurb, tags, role, period, problem, approach, results, stack, gallery, draft, sort)
-values ('bodh', 'बोध', 'Bodh', 'COMING SOON', '', 'Multi-tenant knowledge and assessment engine — one deployment, many institutions, isolated data.', array['Multi-tenant', 'Platform']::text[], 'Frontend engineering', 'In progress', 'Many institutions want the same knowledge and assessment tooling without sharing a database or a deployment bill.', 'One deployment serving many institutions, with each tenant’s data kept isolated.', '[]'::jsonb, array['Angular', 'TypeScript']::text[], '[]'::jsonb, true, 3)
+values ('catch-the-drop', 'क्रीडा', 'Catch the Drop', 'ON GITHUB', 'https://github.com/CodeWithSachin/shopify-game', 'A falling-product catcher game built to embed in the Spykar Shopify store.', array['Next.js', 'Game', 'Shopify']::text[], 'Author', 'Built for Spykar', 'A small, fast game that could sit inside a Shopify storefront and stay smooth on whatever phone a shopper happens to be holding.', 'Next.js 14 App Router with strict TypeScript and Tailwind CSS, Framer Motion for the interface, Zustand for game state, and a requestAnimationFrame loop with delta-time capping so a slow frame never throws the game forward.', '[]'::jsonb, array['Next.js', 'React', 'TypeScript', 'Tailwind CSS']::text[], '[]'::jsonb, false, 3)
+on conflict (slug) do nothing;
+
+insert into public.projects (slug, dev, title, status, url, blurb, tags, role, period, problem, approach, results, stack, gallery, draft, sort)
+values ('wave-university', 'विद्या', 'Wave University', 'COMING SOON', '', 'The learning surface of the Wave platform: cohorts, curricula and progress, tenant-aware end to end.', array['Angular', 'LMS', 'Multi-tenant']::text[], 'Frontend engineering', 'In progress', 'Institutions on the Wave platform need to run cohorts, publish curricula and follow progress, each inside its own tenant.', 'A learning surface that is tenant-aware end to end, so cohorts, curricula and progress never leak between institutions.', '[]'::jsonb, array['Angular', 'TypeScript']::text[], '[]'::jsonb, true, 4)
+on conflict (slug) do nothing;
+
+insert into public.projects (slug, dev, title, status, url, blurb, tags, role, period, problem, approach, results, stack, gallery, draft, sort)
+values ('bodh', 'बोध', 'Bodh', 'COMING SOON', '', 'Multi-tenant knowledge and assessment engine — one deployment, many institutions, isolated data.', array['Multi-tenant', 'Platform']::text[], 'Frontend engineering', 'In progress', 'Many institutions want the same knowledge and assessment tooling without sharing a database or a deployment bill.', 'One deployment serving many institutions, with each tenant’s data kept isolated.', '[]'::jsonb, array['Angular', 'TypeScript']::text[], '[]'::jsonb, true, 5)
 on conflict (slug) do nothing;
 
 insert into public.experiences (id, company, role, city, period, summary, highlights, tools, sort)
-values ('miles-masterclass', 'Miles Education', 'Senior Software Engineer · Masterclass platform', 'Bengaluru', 'Now', 'A ground-up, server-rendered CPE platform for US accounting professionals, built solo on the frontend.', array['Cinematic course delivery for 70,000+ professionals', 'Server-side rendering and a design system holding every surface together', 'NASBA-compliant learning flows']::text[], array['Angular', 'Signals', 'SSR', 'TypeScript', 'Tailwind CSS', 'GSAP']::text[], 0)
+values ('miles-senior-software-engineer', 'Miles Education', 'Senior Software Engineer', 'Bengaluru', 'Aug 2025 – Present', 'Sole frontend architect of a ground-up SSR rewrite of milesmasterclass.com in Angular 21, taking it from a client-side LMS to an enterprise-grade content and CPE platform for 70,000+ US accounting professionals.', array['SSR with @angular/ssr for SEO and first-contentful-paint on a public subscription platform', 'Lazy-loaded feature modules, Signal-based state, Deferrable Views and a custom design system', 'Shipping Masterclasses, NASBA-compliant CPE tracking and certificates, Reels, podcasts and live webinars while maintaining the production platform', 'Internal tooling for engineering and operations: automation scripts, admin dashboards, content utilities']::text[], array['Angular', 'Signals', 'SSR', 'TypeScript', 'RxJS']::text[], 0)
 on conflict (id) do nothing;
 
 insert into public.experiences (id, company, role, city, period, summary, highlights, tools, sort)
-values ('miles-ats', 'Miles Education', 'Applicant tracking system', 'Bengaluru', 'Earlier', 'The hiring pipeline product: the second of four roles in four years at Miles.', array['Pipeline and candidate workflows', 'Shared component foundations']::text[], array['Angular', 'TypeScript', 'RxJS']::text[], 1)
+values ('miles-senior-full-stack-developer', 'Miles Education', 'Senior Full-Stack Developer', 'Bengaluru', 'Jul 2024 – Aug 2025', 'Architected and led the full revamp of the US CPA Learning Management System, and replaced its monolithic Node.js backend with a modular NestJS architecture.', array['Migrated legacy patterns to Signals, Deferrable Views and standalone components', 'Designed and built an Applicant Tracking System for US job-placement workflows', 'Led the Nx monorepo setup across multiple product lines', 'Automated student WhatsApp communication at scale with n8n and GupShup']::text[], array['Angular', 'Signals', 'RxJS', 'NestJS', 'Node.js', 'Nx', 'n8n']::text[], 1)
 on conflict (id) do nothing;
 
 insert into public.experiences (id, company, role, city, period, summary, highlights, tools, sort)
-values ('miles-lms', 'Miles Education', 'Learning management system', 'Bengaluru', 'Earlier', 'Where Bengaluru began: the learning platform that taught me the tempo.', array['Course and progress surfaces', 'Learning the stack and the pace']::text[], array['Angular', 'TypeScript', 'RxJS']::text[], 2)
+values ('miles-associate-full-stack-developer', 'Miles Education', 'Associate Full-Stack Developer', 'Mumbai', 'Jul 2023 – Jul 2024', 'Built the first version of Miles Masterclass on Angular, and the CPE LMS that lets licensed CPA and CMA professionals earn renewal credits.', array['Video courses, podcasts, webinars and short-form content, serving thousands of active users', 'The Gameplan module: real-time progress tracking across the CPA journey for students and their Student Relations SPOCs']::text[], array['Angular', 'TypeScript', 'RxJS', 'Node.js']::text[], 2)
 on conflict (id) do nothing;
 
 insert into public.experiences (id, company, role, city, period, summary, highlights, tools, sort)
-values ('iconicsoft', 'Iconicsoft', 'Web presence and R&D', 'Mumbai', 'Where it began', 'Mumbai taught me hunger: small screens, long locals, first commits like prayers.', array['Client web presence', 'Research and prototypes']::text[], array['TypeScript']::text[], 3)
+values ('miles-associate-angular-developer', 'Miles Education', 'Associate Angular Developer', 'Mumbai', 'May 2022 – Jul 2023', 'Built the enrollment application for Jain University’s US CMA students, and the licensing tool module within the CPA LMS.', array['Multi-step Angular Reactive Forms with custom validation', 'Licensing tool module inside the CPA LMS']::text[], array['Angular', 'TypeScript', 'RxJS']::text[], 3)
+on conflict (id) do nothing;
+
+insert into public.experiences (id, company, role, city, period, summary, highlights, tools, sort)
+values ('iconicsoft-angular-developer', 'Iconicsoft Technologies', 'Angular Developer', 'Mumbai', 'May 2021 – Apr 2022', 'Managed and enhanced the company’s web presence on Angular, where it all began.', array['Researched emerging frontend technologies', 'Delivered R&D findings to the engineering team']::text[], array['Angular', 'TypeScript']::text[], 4)
 on conflict (id) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('Angular', 'Framework', 'Versions 6 through 22. Home turf.', 0)
+values ('Angular', 'Frontend', 'Versions 6 through 22. Home turf.', 0)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('Signals', 'Framework', 'State, derived state, resources.', 1)
+values ('Signals', 'Frontend', 'State, derived state, resources.', 1)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('SSR', 'Framework', 'Server rendering and hydration.', 2)
+values ('SSR', 'Frontend', 'Server rendering with @angular/ssr.', 2)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('Tailwind CSS', 'Framework', 'Design tokens to utilities.', 3)
+values ('TypeScript', 'Frontend', 'Strict, always.', 3)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('TypeScript', 'Language', 'Strict, always.', 4)
+values ('RxJS', 'Frontend', 'Streams where streams belong.', 4)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('RxJS', 'Language', 'Streams where streams belong.', 5)
+values ('Tailwind CSS', 'Frontend', 'Design tokens to utilities.', 5)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('GSAP', 'Motion', 'Scroll-scrubbed timelines.', 6)
+values ('React', 'Frontend', 'When the job calls for it.', 6)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('motion.dev', 'Motion', 'Springs and micro-interactions.', 7)
+values ('Next.js', 'Frontend', 'App Router, on the React side.', 7)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('Lenis', 'Motion', 'Smooth scroll.', 8)
+values ('GSAP', 'Motion', 'Scroll-scrubbed timelines.', 8)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('WebGL · OGL', 'Motion', 'Shaders for the hero portrait.', 9)
+values ('motion.dev', 'Motion', 'Springs and micro-interactions.', 9)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('NestJS', 'Backend', 'APIs when the frontend needs one.', 10)
+values ('Lenis', 'Motion', 'Smooth scroll.', 10)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('FastAPI', 'Backend', 'Small, fast Python tools.', 11)
+values ('WebGL · OGL', 'Motion', 'Shaders for this site’s hero portrait.', 11)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('Supabase', 'Backend', 'Postgres, auth and storage.', 12)
+values ('Node.js', 'Backend', 'Services, tooling and scripts.', 12)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('Nx', 'Tooling', 'Monorepos that stay honest.', 13)
+values ('NestJS', 'Backend', 'Modular backends and microservices.', 13)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('Vitest', 'Tooling', 'Unit tests.', 14)
+values ('Express.js', 'Backend', 'Small, direct HTTP services.', 14)
 on conflict (name) do nothing;
 
 insert into public.tools (name, category, note, sort)
-values ('Vercel', 'Tooling', 'Deploys and previews.', 15)
+values ('Go', 'Backend', 'Modular monoliths, APIs and workers.', 15)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('PostgreSQL', 'Database', 'With per-tenant row-level security.', 16)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('Redis', 'Database', 'Caching and queues.', 17)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('MySQL', 'Database', 'Relational, where it already lives.', 18)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('MongoDB', 'Database', 'Document stores.', 19)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('Firebase', 'Database', 'Realtime and auth for small apps.', 20)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('Supabase', 'Database', 'Postgres, auth and storage.', 21)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('Nx', 'Tooling', 'Monorepos across product lines.', 22)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('Docker', 'Tooling', 'Containers for every service.', 23)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('AWS', 'Tooling', 'EC2, RDS, S3 and KMS.', 24)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('GitHub Actions', 'Tooling', 'CI and release pipelines.', 25)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('k6', 'Tooling', 'Load testing.', 26)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('n8n', 'Tooling', 'Workflow automation.', 27)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('Vitest', 'Tooling', 'Unit tests.', 28)
+on conflict (name) do nothing;
+
+insert into public.tools (name, category, note, sort)
+values ('Vercel', 'Tooling', 'Deploys and previews.', 29)
 on conflict (name) do nothing;
 
 insert into public.site_content (key, value)
-values ('about', '{"bio":["Senior Software Engineer. Based in *Bengaluru — India*. Survived an MCA at Manipal, mastered 4+ years of *Angular sorcery* — versions 6 through 21. Still debugging my life.","I build platforms the way a *talwar gets forged* — slow, obsessive, a little dramatic. Signals, SSR, monorepos, and the quiet parts of a product nobody notices when they’re done right — currently a cinematic CPE platform serving 70,000+ professionals, built solo on the frontend."],"specs":[{"label":"LOCATION","value":"Bengaluru · India","sa":"भारत","dot":false},{"label":"ROLE","value":"Senior Software Engineer","sa":"","dot":false},{"label":"YEARS","value":"4+ in the craft","sa":"","dot":false},{"label":"STATUS","value":"Available for work · 2026","sa":"","dot":true}]}'::jsonb)
+values ('about', '{"bio":["Senior Software Engineer. Based in *Bengaluru — India*. Survived an MCA at Manipal University Jaipur, then 5+ years of *Angular sorcery* — versions 6 through 22. Still debugging my life.","I build platforms the way a *talwar gets forged* — slow, obsessive, a little dramatic. Right now that means being the sole frontend architect of a ground-up *Angular 21 SSR rewrite* of milesmasterclass.com, for 70,000+ US accounting professionals, while the live platform keeps shipping.","Full-stack when it is needed: *NestJS, Node.js and Go*. Author of five open-source npm packages, and builder of Creadex, an Open Badges 3.0 credentialing platform."],"specs":[{"label":"LOCATION","value":"Bengaluru · India","sa":"भारत","dot":false},{"label":"ROLE","value":"Senior Software Engineer","sa":"","dot":false},{"label":"YEARS","value":"5+ in the craft","sa":"","dot":false},{"label":"EDUCATION","value":"MCA · Manipal University Jaipur","sa":"","dot":false},{"label":"STATUS","value":"Available for work · 2026","sa":"","dot":true}]}'::jsonb)
 on conflict (key) do nothing;
 
 insert into public.site_content (key, value)
-values ('numbers', '[{"value":"4","suffix":"+","label":"Years in the Craft","note":"Angular 6 → 21. Still counting."},{"value":"70","suffix":"K+","label":"Professionals Served","note":"One cinematic CPE platform, built solo on the frontend."},{"value":"15","suffix":"+","label":"Angular Versions Survived","note":"Signals, SSR, zoneless — earned, not skimmed."},{"value":"∞","suffix":"","label":"Cups of Chai","note":"Fueled by kadak chai & deadlines."}]'::jsonb)
+values ('numbers', '[{"value":"5","suffix":"+","label":"Years in the Craft","note":"Angular 6 → 22. Still counting."},{"value":"70","suffix":"K+","label":"Professionals Served","note":"US accounting professionals on one CPE platform."},{"value":"15","suffix":"+","label":"Angular Versions Survived","note":"Signals, SSR, zoneless — earned, not skimmed."},{"value":"5","suffix":"","label":"npm Packages Published","note":"Open source, SSR-safe, each with a live demo here."}]'::jsonb)
 on conflict (key) do nothing;
 
 insert into public.site_content (key, value)
-values ('journey', '[{"dev":"मुंबई","kicker":"CHAPTER · ONE","name":"MUMBAI","tag":"WHERE IT BEGAN","body":"Mumbai taught me hunger. Iconicsoft — web presence, R&D, small screens, long locals. The first commits looked like prayers."},{"dev":"बेंगलुरु","kicker":"CHAPTER · TWO","name":"BENGALURU","tag":"THE FORGE · HOME BASE","body":"Bengaluru opened the room. Miles Education — four roles in four years: LMS, ATS, then a ground-up SSR platform. I didn’t just learn the stack — I learned the tempo. This is still where I work."},{"dev":"विश्व","kicker":"THE AUDIENCE","name":"FROM INDIA, FOR THE WORLD","tag":"BENGALURU → UNITED STATES","body":"I’ve never worked in the US — I build for it, from Bengaluru. 70,000+ CPA professionals, NASBA compliance, cinematic masterclasses. Their standards became my baseline."}]'::jsonb)
+values ('journey', '[{"dev":"मुंबई","kicker":"CHAPTER · ONE","name":"MUMBAI","tag":"WHERE IT BEGAN · 2021 – 2024","body":"Mumbai taught me hunger. Iconicsoft Technologies first, then two years at Miles Education from the same city: the enrollment app, the licensing tool, the first version of Miles Masterclass."},{"dev":"बेंगलुरु","kicker":"CHAPTER · TWO","name":"BENGALURU","tag":"THE FORGE · HOME BASE","body":"Bengaluru, since July 2024. The CPA LMS revamp, an Applicant Tracking System, the Nx monorepo — and now the ground-up SSR rewrite of milesmasterclass.com. This is still where I work."},{"dev":"विश्व","kicker":"THE AUDIENCE","name":"FROM INDIA, FOR THE WORLD","tag":"BENGALURU → UNITED STATES","body":"I’ve never worked in the US — I build for it, from Bengaluru. 70,000+ US accounting professionals, NASBA compliance, cinematic masterclasses. Their standards became my baseline."}]'::jsonb)
 on conflict (key) do nothing;
 
 insert into public.site_content (key, value)
-values ('contact', '{"email":"sachinnnsingh0510@gmail.com","calLink":"devil-oper/15min","links":[{"label":"LINKEDIN","href":"https://www.linkedin.com/in/sachinasingh","note":"Professional DMs welcome. Keep it career-related… or not."},{"label":"GITHUB","href":"https://github.com/CodeWithSachin","note":"Nx monorepos, FastAPI tools — maybe find this site’s code."}]}'::jsonb)
+values ('contact', '{"email":"sachinnnsingh0510@gmail.com","calLink":"devil-oper/15min","links":[{"label":"LINKEDIN","href":"https://www.linkedin.com/in/sachinasingh","note":"Professional DMs welcome. Keep it career-related… or not."},{"label":"GITHUB","href":"https://github.com/CodeWithSachin","note":"Five npm packages, Nx monorepos — maybe find this site’s code."}]}'::jsonb)
 on conflict (key) do nothing;

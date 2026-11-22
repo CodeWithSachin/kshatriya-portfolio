@@ -52,8 +52,8 @@ describe('About career stage', () => {
       tabs()[2].click();
       await fixture.whenStable();
 
-      // Middle of the third of four roles: (2 + 0.5) / 4 of the travel.
-      expect(scrollTo).toHaveBeenCalledWith('#career', 1250);
+      // Middle of the third of five roles: (2 + 0.5) / 5 of the travel.
+      expect(scrollTo).toHaveBeenCalledWith('#career', 1000);
       expect(selected()).toBe(0);
     });
 
@@ -66,8 +66,8 @@ describe('About career stage', () => {
       press('ArrowDown');
       press('ArrowUp');
 
-      expect(scrollTo).toHaveBeenNthCalledWith(1, '#career', 750);
-      expect(scrollTo).toHaveBeenNthCalledWith(2, '#career', 1750);
+      expect(scrollTo).toHaveBeenNthCalledWith(1, '#career', 600);
+      expect(scrollTo).toHaveBeenNthCalledWith(2, '#career', 1800);
     });
   });
 
@@ -84,7 +84,7 @@ describe('About career stage', () => {
       expect(scrollTo).not.toHaveBeenCalled();
       expect(selected()).toBe(2);
       expect(panel()).toContain(SEED_EXPERIENCES[2].summary);
-      expect(tabs().map((tab) => tab.tabIndex)).toEqual([-1, -1, 0, -1]);
+      expect(tabs().map((tab) => tab.tabIndex)).toEqual([-1, -1, 0, -1, -1]);
     });
   });
 });

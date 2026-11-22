@@ -35,6 +35,10 @@ const VH_PER_ROLE = 75;
  *    the right turns over to the role under the scroll. Clicking a role, or
  *    using the arrow keys, scrolls to it.
  *
+ * The stage has to hold the longest role on the shortest screen, so on a
+ * short laptop it aligns to the top instead of centring, and on a short phone
+ * it shows the first two highlights of a role.
+ *
  * Under reduced motion nothing is pinned: the roles are an ordinary tab list.
  */
 @Component({
@@ -148,7 +152,7 @@ const VH_PER_ROLE = 75;
             class="px-6 md:px-16"
             [class]="
               pinned()
-                ? 'sticky top-0 flex h-svh flex-col justify-start overflow-hidden pb-6 pt-24 md:justify-center md:pb-10'
+                ? 'sticky top-0 flex h-svh flex-col justify-start overflow-hidden pb-6 pt-24 md:pb-10 [@media(min-height:860px)]:md:justify-center'
                 : 'py-24'
             "
           >
@@ -188,7 +192,7 @@ const VH_PER_ROLE = 75;
                     [tabindex]="item.id === role.id ? 0 : -1"
                     (click)="goTo(i)"
                     (keydown)="onKeydown($event)"
-                    class="tab group relative rounded-full border px-4 py-2 text-left transition-all duration-500 md:rounded-none md:border-0 md:py-4 md:pl-8 md:pr-2"
+                    class="tab group relative rounded-full border px-3 py-2 text-left transition-all duration-500 sm:px-4 md:rounded-none md:border-0 md:py-3 md:pl-8 md:pr-2"
                     [class]="
                       item.id === role.id
                         ? 'is-active border-sindoor-500 bg-sindoor-500/10 md:bg-transparent'
@@ -211,7 +215,7 @@ const VH_PER_ROLE = 75;
                         class="tab-title mt-1 block font-display leading-tight transition-all duration-500"
                         [class]="
                           item.id === role.id
-                            ? 'text-4xl text-ivory'
+                            ? 'text-3xl text-ivory'
                             : 'text-2xl text-ivory/35 group-hover:text-ivory/70'
                         "
                       >
@@ -265,7 +269,11 @@ const VH_PER_ROLE = 75;
                         class="mt-4 space-y-2 font-body text-[13px] leading-snug text-ivory/75 md:mt-6 md:space-y-3 md:text-sm md:leading-normal"
                       >
                         @for (line of current.highlights; track line; let i = $index) {
-                          <li class="rise flex gap-3" [style.--i]="i + 3">
+                          <li
+                            class="rise flex gap-3"
+                            [class]="i >= 2 ? '[@media(max-height:760px)]:max-md:hidden' : ''"
+                            [style.--i]="i + 3"
+                          >
                             <span
                               class="mt-2 size-1.5 shrink-0 rounded-full bg-sindoor-500"
                               aria-hidden="true"

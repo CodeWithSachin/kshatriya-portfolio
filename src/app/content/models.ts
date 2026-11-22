@@ -58,7 +58,7 @@ export interface Experience {
   sort: number;
 }
 
-export const TOOL_CATEGORIES = ['Framework', 'Language', 'Motion', 'Backend', 'Tooling'] as const;
+export const TOOL_CATEGORIES = ['Frontend', 'Motion', 'Backend', 'Database', 'Tooling'] as const;
 export type ToolCategory = (typeof TOOL_CATEGORIES)[number];
 
 export interface Tool {
