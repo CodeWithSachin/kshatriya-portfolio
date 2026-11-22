@@ -91,6 +91,21 @@ rows only, and writes require a signed-in user listed in `admins`.
 Content pages then render per request and are cached at the CDN for five
 minutes, so an edit goes live without a redeploy.
 
+## Tool logos
+
+The logos on the Shastra cards are fetched from [theSVG](https://thesvg.org) by
+`pnpm gen:icons` and committed under `public/img/tools/`, so the site does not
+depend on that service at runtime. The script picks each logo's dark-background
+variant where one exists, refuses any file that contains scripts, event handlers
+or external references, and records each file's source and licence in
+`src/app/sections/tool-icons.data.ts`.
+
+To add a logo for a new tool, add its slug to `LOGOS` in
+`scripts/gen-tool-icons.mjs` and run the command again.
+
+The logos are trademarks of their respective owners and are shown only to
+identify the tools used. The Angular logo is © Google LLC, licensed CC BY 4.0.
+
 ## Quality gates
 
 ```bash

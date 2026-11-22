@@ -36,35 +36,29 @@ describe('Tools', () => {
     expect(filterButton('ALL').getAttribute('aria-pressed')).toBe('false');
   });
 
-  it('gives every tool its mark from the sprite', () => {
-    const marks = [...host.querySelectorAll('li')].map((li) =>
-      li.querySelector('use')?.getAttribute('href'),
+  it('gives every tool its own logo file', () => {
+    const logos = [...host.querySelectorAll('li')].map((li) =>
+      li.querySelector('img.mark')?.getAttribute('src'),
     );
-    expect(marks.length).toBe(SEED_TOOLS.length);
-    expect(marks.every(Boolean)).toBe(true);
-    expect(marks[0]).toBe('img/tool-icons.svg#angular');
-    expect(marks).toContain('img/tool-icons.svg#tailwind-css');
-    expect(marks).toContain('img/tool-icons.svg#webgl-ogl');
-    expect(marks).toContain('img/tool-icons.svg#motion-dev');
+    expect(logos.length).toBe(SEED_TOOLS.length);
+    expect(logos.every(Boolean)).toBe(true);
+    expect(new Set(logos).size).toBe(SEED_TOOLS.length);
+    expect(logos[0]).toBe('img/tools/angular.svg');
+    expect(logos).toContain('img/tools/tailwind-css.svg');
+    expect(logos).toContain('img/tools/webgl-ogl.svg');
+    expect(logos).toContain('img/tools/node-js.svg');
   });
 
-  it('carries each brand colour for the hover state, readable on a dark card', () => {
-    const color = (name: string) =>
-      [...host.querySelectorAll('li')]
-        .find((li) => li.querySelector('h3')?.textContent?.trim() === name)
-        ?.querySelector<SVGElement>('.mark')
-        ?.style.getPropertyValue('--brand');
-
-    expect(color('TypeScript')).toBe('#3178C6');
-    expect(color('Supabase')).toBe('#3FCF8E');
-    // Published as black; shown as the brand appears on dark.
-    expect(color('Vercel')).toBe('#FFFFFF');
+  it('keeps the logos decorative, since each card already names its tool', () => {
+    const logos = [...host.querySelectorAll<HTMLImageElement>('img.mark')];
+    expect(logos.every((img) => img.getAttribute('alt') === '')).toBe(true);
   });
 
   it('names the projects a tool was used on', () => {
-    const gsap = [...host.querySelectorAll('li')].find(
-      (li) => li.querySelector('h3')?.textContent?.trim() === 'GSAP',
+    const go = [...host.querySelectorAll('li')].find(
+      (li) => li.querySelector('h3')?.textContent?.trim() === 'Go',
     );
-    expect(gsap?.textContent).toContain('Miles Masterclass');
+    expect(go?.textContent).toContain('Creadex');
+    expect(go?.textContent).toContain('Wave Connect');
   });
 });

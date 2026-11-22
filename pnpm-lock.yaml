@@ -319,9 +319,6 @@ importers:
       sharp:
         specifier: ^0.35.5
         version: 0.35.5(@types/node@24.19.2)
-      simple-icons:
-        specifier: ^16.38.0
-        version: 16.38.0
       topojson-client:
         specifier: ^3.1.0
         version: 3.1.0
@@ -3916,10 +3913,6 @@ packages:
 
   signal-polyfill@0.2.3:
     resolution: {integrity: sha512-9lnybFqkhtuH5xJ0IoRMs+k0HhiNEHAqcedRL2gKGI9bLyPWqlhrNSXTi8PRTwx5XiMktQh954gR5q3dBimwXA==}
-
-  simple-icons@16.38.0:
-    resolution: {integrity: sha512-B0Wws90eL0Fm65aH35CA8kM+7/Zzgsaytt0DndBx7VFm3+o9HurVIVRQZ1hvqqYYIyNJq7ycn3kQm2v2FhiWSQ==}
-    engines: {node: '>=0.12.18'}
 
   slice-ansi@10.0.1:
     resolution: {integrity: sha512-CJKEH3zwVX4bOnE+bFbmh+JK/YMT9VAazqBsVBTesnYKXlNtz6oVmrhNp1jHrxHzscuUkWiKZpzNzFraZcrorg==}
@@ -7520,8 +7513,6 @@ snapshots:
   signal-exit@4.1.0: {}
 
   signal-polyfill@0.2.3: {}
-
-  simple-icons@16.38.0: {}
 
   slice-ansi@10.0.1:
     dependencies:

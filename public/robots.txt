@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://sachinsingh.me/sitemap.xml
+Sitemap: https://www.sachinsingh.me/sitemap.xml

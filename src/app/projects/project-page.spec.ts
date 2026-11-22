@@ -27,6 +27,8 @@ describe('ProjectPage', () => {
       'Built with',
     ]);
     expect(page.textContent).toContain('70,000+');
+    expect(page.textContent).toContain('Visit the live site');
+    expect(page.textContent).not.toContain('first pass');
     expect(TestBed.inject(Title).getTitle()).toBe('Miles Masterclass — Case study · Sachin Singh');
   });
 
@@ -36,7 +38,14 @@ describe('ProjectPage', () => {
       a.getAttribute('href'),
     );
 
-    expect(links).toEqual(['/projects/bodh', '/projects/wave-connect-sso']);
+    expect(links).toEqual(['/projects/catch-the-drop', '/projects/creadex']);
+  });
+
+  it('labels a GitHub link as source, not as a live site', async () => {
+    const page = await render('wave-connect');
+
+    expect(page.textContent).toContain('View the source');
+    expect(page.textContent).not.toContain('Visit the live site');
   });
 
   it('shows the not-found page for a slug that matches nothing', async () => {

@@ -3,9 +3,9 @@ import { HoverSpringDirective, InViewDirective } from '@code_with_sachin/ngx-mot
 import { TOOL_CATEGORIES, ToolCategory } from '../content/models';
 import { chapterNumeral } from '../core/chapters';
 import { ContentService } from '../core/content.service';
-import { TOOL_ICON_COLORS } from './tool-icons.data';
+import { TOOL_ICONS } from './tool-icons.data';
 
-/** 'Tailwind CSS' → 'tailwind-css', the id of its symbol in the icon sprite. */
+/** 'Tailwind CSS' → 'tailwind-css', the name of its logo file. */
 export function toolSlug(name: string): string {
   return name
     .toLowerCase()
@@ -19,12 +19,12 @@ type Filter = 'All' | ToolCategory;
  * शस्त्र SHASTRA — the armoury. The tools I work with, filterable by kind, each
  * showing the projects it was actually used on.
  *
- * Every card carries its tool's mark in the bottom-right corner, drawn from a
- * single sprite. At rest the marks share one muted tone so sixteen logos read
- * as one set; hovering or focusing a card lights its mark in the brand's own
- * colour. Touch screens have no hover, so there the marks are always in colour.
- * A tool with no icon yet (one added later in the admin panel) shows its
- * initials instead.
+ * Every card carries its tool's logo in the bottom-right corner, the real one,
+ * fetched from theSVG at build time and stored under public/img/tools. At rest
+ * the logos are drained to one muted grey; hovering or focusing a card shows
+ * its logo in full colour. Touch screens have no hover, so there the logos are
+ * always in colour. A tool with no logo yet (one added later in the admin
+ * panel) shows its initials instead.
  */
 @Component({
   selector: 'app-tools',
@@ -85,16 +85,18 @@ type Filter = 'All' | ToolCategory;
               </p>
             }
 
-            <!-- the tool's mark, bottom right -->
+            <!-- the tool's logo, bottom right -->
             @if (tool.icon; as icon) {
-              <svg
-                class="mark absolute bottom-5 right-5 size-10"
-                [style.--brand]="tool.color"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <use [attr.href]="'img/tool-icons.svg#' + icon" />
-              </svg>
+              <img
+                class="mark absolute bottom-5 right-5 size-10 object-contain"
+                [class.is-black]="tool.invert"
+                [src]="'img/tools/' + icon + '.svg'"
+                alt=""
+                width="40"
+                height="40"
+                loading="lazy"
+                decoding="async"
+              />
             } @else {
               <span
                 class="mark absolute bottom-5 right-5 flex size-10 items-center justify-center rounded-full border border-current font-display text-sm"
@@ -109,21 +111,46 @@ type Filter = 'All' | ToolCategory;
     </section>
   `,
   styles: `
+    /*
+     * At rest every logo is drained to one muted grey so thirty brands read as
+     * a set. Hovering or focusing a card restores the logo exactly as its owner
+     * draws it. A logo that is black is inverted throughout, or it would
+     * disappear on the dark card.
+     */
     .mark {
-      color: color-mix(in srgb, var(--color-ivory) 25%, transparent);
+      filter: grayscale(1) brightness(1.6) opacity(0.38);
       transition:
-        color 0.4s var(--ease-silk),
-        transform 0.4s var(--ease-silk);
+        filter 0.4s var(--ease-silk),
+        transform 0.4s var(--ease-silk),
+        color 0.4s var(--ease-silk);
+    }
+    .mark.is-black {
+      filter: invert(1) grayscale(1) opacity(0.38);
+    }
+    span.mark {
+      filter: none;
+      color: color-mix(in srgb, var(--color-ivory) 35%, transparent);
     }
     .tile:hover .mark,
     .tile:focus-within .mark {
-      color: var(--brand, var(--color-kesariya-300));
+      filter: none;
       transform: scale(1.12);
     }
-    /* No hover to reveal it on a touch screen: show the colour outright. */
+    .tile:hover .mark.is-black,
+    .tile:focus-within .mark.is-black {
+      filter: invert(1);
+    }
+    .tile:hover span.mark,
+    .tile:focus-within span.mark {
+      color: var(--color-kesariya-300);
+    }
+    /* No hover to reveal it on a touch screen: show the real logo outright. */
     @media (hover: none) {
       .mark {
-        color: var(--brand, var(--color-kesariya-300));
+        filter: none;
+      }
+      .mark.is-black {
+        filter: invert(1);
       }
     }
   `,
@@ -142,8 +169,8 @@ export class Tools {
       const slug = toolSlug(tool.name);
       return {
         ...tool,
-        icon: slug in TOOL_ICON_COLORS ? slug : null,
-        color: TOOL_ICON_COLORS[slug] ?? null,
+        icon: slug in TOOL_ICONS ? slug : null,
+        invert: TOOL_ICONS[slug]?.invert ?? false,
         initials: tool.name
           .replace(/[^A-Za-z0-9]/g, '')
           .slice(0, 2)

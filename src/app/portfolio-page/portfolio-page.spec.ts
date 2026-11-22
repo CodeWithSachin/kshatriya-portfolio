@@ -53,9 +53,9 @@ describe('PortfolioPage', () => {
     ].map((a) => a.getAttribute('href'));
     expect(links).toEqual([
       '/projects/miles-masterclass',
-      '/projects/wave-connect-sso',
-      '/projects/wave-university',
-      '/projects/bodh',
+      '/projects/creadex',
+      '/projects/wave-connect',
+      '/projects/catch-the-drop',
     ]);
   });
 

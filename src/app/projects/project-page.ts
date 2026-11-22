@@ -75,7 +75,7 @@ import { PROJECTS_BASE } from '../sections/projects';
                   rel="noopener"
                   class="rounded-full border border-ivory/20 px-5 py-1.5 font-body text-xs text-ivory/80 transition-colors hover:border-ivory/50"
                 >
-                  Visit the live site ↗
+                  {{ p.url.includes('github.com') ? 'View the source' : 'Visit the live site' }} ↗
                 </a>
               }
             </div>

@@ -4,9 +4,13 @@ import { SEED_PACKAGES } from '../content/seed';
  * Single source of truth for the docs site.
  *
  * The published READMEs point at these routes, so change `SITE` here and in the
- * package READMEs together — nothing else hardcodes the domain.
+ * package READMEs together.
+ *
+ * This is the www address on purpose: the bare domain answers with a redirect
+ * to it, and canonical links, the sitemap and Open Graph URLs should name the
+ * address that actually serves the page.
  */
-export const SITE = 'https://sachinsingh.me';
+export const SITE = 'https://www.sachinsingh.me';
 
 /** Parent path for every package page. */
 export const DOCS_BASE = '/packages';
