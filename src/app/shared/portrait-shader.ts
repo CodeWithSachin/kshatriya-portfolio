@@ -126,9 +126,7 @@ export class PortraitShader {
         const imgAspect = texA.aspect() ?? 0.8;
         const planeAspect = width / Math.max(1, height);
         uniforms.uCover.value =
-          planeAspect > imgAspect
-            ? [1, imgAspect / planeAspect]
-            : [planeAspect / imgAspect, 1];
+          planeAspect > imgAspect ? [1, imgAspect / planeAspect] : [planeAspect / imgAspect, 1];
       };
       resize();
       window.addEventListener('resize', resize, { passive: true });

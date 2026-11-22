@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, viewChild } from '@angular/core';
 import { FrameSequenceComponent } from '@code_with_sachin/ngx-gsap';
 import { ViewportService } from '../core/viewport.service';
 
@@ -31,9 +25,7 @@ interface Movement {
       <header
         class="flex items-baseline justify-between border-b border-dotted border-ink/20 px-6 py-5 text-[10px] tracking-[0.35em] text-sindoor-700 md:px-16"
       >
-        <span>
-          ५ · NAVARASA · <span class="font-devanagari text-sm" lang="sa">नवरस</span>
-        </span>
+        <span> ५ · NAVARASA · <span class="font-devanagari text-sm" lang="sa">नवरस</span> </span>
         <span class="text-ink/50">HOW I WORK · IN FOUR MOVEMENTS</span>
       </header>
 
@@ -48,8 +40,12 @@ interface Movement {
           <div
             class="absolute top-1/2 z-10 w-[82vw] max-w-md -translate-y-1/2 rounded-lg bg-ivory/80 p-4 transition-all duration-500 md:w-[42vw] md:bg-transparent md:p-0"
             [class]="
-              (m.side === 'l' ? 'left-4 md:left-16 text-left ' : 'right-4 md:right-16 text-right ') +
-              (active() === i ? 'opacity-100 translate-y-[-50%]' : 'opacity-0 translate-y-[-44%] pointer-events-none')
+              (m.side === 'l'
+                ? 'left-4 md:left-16 text-left '
+                : 'right-4 md:right-16 text-right ') +
+              (active() === i
+                ? 'opacity-100 translate-y-[-50%]'
+                : 'opacity-0 translate-y-[-44%] pointer-events-none')
             "
           >
             <p

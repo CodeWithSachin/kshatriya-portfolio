@@ -15,7 +15,14 @@ const hex = (a, b, t) => {
   const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
   const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
   return (
-    '#' + pa.map((v, i) => Math.round(lerp(v, pb[i], t)).toString(16).padStart(2, '0')).join('')
+    '#' +
+    pa
+      .map((v, i) =>
+        Math.round(lerp(v, pb[i], t))
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')
   );
 };
 
@@ -57,16 +64,21 @@ function navarasaFrame(t) {
           stroke="#1c1917" stroke-width="5" fill="none" stroke-linecap="round"/>
   </g>
   ${petals}
-  ${toran > 0 ? `<g opacity="${toran.toFixed(2)}" stroke="#8b0f1d" stroke-width="8" fill="none">
+  ${
+    toran > 0
+      ? `<g opacity="${toran.toFixed(2)}" stroke="#8b0f1d" stroke-width="8" fill="none">
     <path d="M330 850 V 760 M570 850 V 760 M305 765 H 595 M320 738 H 580"/>
-  </g>` : ''}
+  </g>`
+      : ''
+  }
 </svg>`;
 }
 
 // ---------------------------------------------------------------- drishti
 function drishtiFrame(t) {
   const scale = lerp(1, 1.62, t);
-  const iris = t < 0.5 ? hex('#efe7d6', '#f4771f', t * 2) : hex('#f4771f', '#c21b2e', (t - 0.5) * 2);
+  const iris =
+    t < 0.5 ? hex('#efe7d6', '#f4771f', t * 2) : hex('#f4771f', '#c21b2e', (t - 0.5) * 2);
   const pupil = lerp(13, 27, t);
   const glow = (0.25 + 0.45 * t).toFixed(2);
   const eye = (cx) => `

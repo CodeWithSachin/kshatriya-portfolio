@@ -28,8 +28,18 @@ import { InViewDirective } from '@code_with_sachin/ngx-motion';
         class="crest pointer-events-none absolute right-[-12%] top-1/2 z-0 aspect-square w-[70vw] max-w-4xl -translate-y-1/2 opacity-90 md:right-[-6%] md:w-[46vw]"
         aria-hidden="true"
       >
-        <img class="sun-sketch absolute inset-0 h-full w-full" src="img/sun-sketch.svg" alt="" draggable="false" />
-        <img class="sun-filled absolute inset-0 h-full w-full opacity-0" src="img/sun-filled.svg" alt="" draggable="false" />
+        <img
+          class="sun-sketch absolute inset-0 h-full w-full"
+          src="img/sun-sketch.svg"
+          alt=""
+          draggable="false"
+        />
+        <img
+          class="sun-filled absolute inset-0 h-full w-full opacity-0"
+          src="img/sun-filled.svg"
+          alt=""
+          draggable="false"
+        />
       </div>
 
       <!-- watermark -->
@@ -40,10 +50,13 @@ import { InViewDirective } from '@code_with_sachin/ngx-motion';
       >
 
       <div class="relative z-10">
-        <p class="mb-10 flex items-baseline justify-between text-[10px] tracking-[0.35em] text-sindoor-300">
+        <p
+          class="mb-10 flex items-baseline justify-between text-[10px] tracking-[0.35em] text-sindoor-300"
+        >
           <span>३ · ABOUT</span>
           <span class="text-ivory/40">
-            V.S. 2083 · <span class="font-devanagari text-sm text-kesariya-500" lang="sa">जीवितोऽस्मि</span>
+            V.S. 2083 ·
+            <span class="font-devanagari text-sm text-kesariya-500" lang="sa">जीवितोऽस्मि</span>
           </span>
         </p>
 
@@ -77,14 +90,18 @@ import { InViewDirective } from '@code_with_sachin/ngx-motion';
                 preset="fade-up"
                 [delay]="0.05 * $index"
               >
-                <dt class="w-24 shrink-0 text-[10px] tracking-[0.3em] text-ivory/40">{{ row.label }}</dt>
+                <dt class="w-24 shrink-0 text-[10px] tracking-[0.3em] text-ivory/40">
+                  {{ row.label }}
+                </dt>
                 <dd class="flex-1 text-right text-ivory/85">
                   @if (row.dot) {
                     <span class="mr-2 inline-block size-1.5 rounded-full bg-sindoor-500"></span>
                   }
                   {{ row.value }}
                   @if (row.sa) {
-                    <span class="font-devanagari ml-2 text-kesariya-500" lang="sa">{{ row.sa }}</span>
+                    <span class="font-devanagari ml-2 text-kesariya-500" lang="sa">{{
+                      row.sa
+                    }}</span>
                   }
                 </dd>
               </div>
@@ -112,7 +129,8 @@ export class About {
     const crest = stage.querySelector<HTMLElement>('.crest');
 
     if (filled) tl.fromTo(filled, { autoAlpha: 0 }, { autoAlpha: 1, duration: 6, ease: 'none' }, 0);
-    if (sketch) tl.fromTo(sketch, { autoAlpha: 0.9 }, { autoAlpha: 0.15, duration: 6, ease: 'none' }, 0);
+    if (sketch)
+      tl.fromTo(sketch, { autoAlpha: 0.9 }, { autoAlpha: 0.15, duration: 6, ease: 'none' }, 0);
     if (crest) tl.fromTo(crest, { rotate: -8 }, { rotate: 6, duration: 6, ease: 'none' }, 0);
   }
 }

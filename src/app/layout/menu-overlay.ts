@@ -52,7 +52,9 @@ export interface MenuLink {
           <ul class="space-y-2 md:space-y-4">
             @for (link of links(); track link.id) {
               <li class="menu-link flex items-baseline gap-6 opacity-0">
-                <span class="font-devanagari w-8 text-xl text-sindoor-500" lang="sa">{{ link.dev }}</span>
+                <span class="font-devanagari w-8 text-xl text-sindoor-500" lang="sa">{{
+                  link.dev
+                }}</span>
                 <a
                   class="font-display text-5xl italic leading-none text-ivory transition-colors hover:text-sindoor-300 md:text-8xl"
                   [href]="'#' + link.id"

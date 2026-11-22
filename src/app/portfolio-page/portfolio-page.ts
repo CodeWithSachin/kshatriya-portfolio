@@ -9,7 +9,11 @@ import {
   SplitRevealDirective,
   ScrollService,
 } from '@code_with_sachin/ngx-gsap';
-import { InViewDirective, HoverSpringDirective, PressDirective } from '@code_with_sachin/ngx-motion';
+import {
+  InViewDirective,
+  HoverSpringDirective,
+  PressDirective,
+} from '@code_with_sachin/ngx-motion';
 import { AudioService } from '../core/audio.service';
 import { PreloadService } from '../core/preload.service';
 import { AudioToggle } from '../layout/audio-toggle';

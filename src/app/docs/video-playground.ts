@@ -71,11 +71,7 @@ const SAMPLE_CUES: Record<string, [string, string, string]> = {
     'Pick a language from the settings menu.',
     'Tracks come straight from the tracks input.',
   ],
-  hi: [
-    'यह एक WebVTT उपशीर्षक ट्रैक है।',
-    'सेटिंग्स मेन्यू से भाषा चुनें।',
-    'ट्रैक सीधे tracks इनपुट से आते हैं।',
-  ],
+  hi: ['यह एक WebVTT उपशीर्षक ट्रैक है।', 'सेटिंग्स मेन्यू से भाषा चुनें।', 'ट्रैक सीधे tracks इनपुट से आते हैं।'],
   es: [
     'Esta es una pista de subtítulos WebVTT.',
     'Elige un idioma en el menú de ajustes.',
@@ -316,8 +312,7 @@ const CONTROL_GROUPS: { label: string; keys: (keyof VideoControls)[] }[] = [
                 Detected <span class="text-kesariya-300">{{ resolved() }}</span> from the URL.
               } @else {
                 Forced — auto would have picked
-                <span class="text-kesariya-300">{{ detected() }}</span
-                >.
+                <span class="text-kesariya-300">{{ detected() }}</span>.
               }
               hls uses &lt;hlsjs-video&gt;, so the quality and audio menus fill in.
             </p>

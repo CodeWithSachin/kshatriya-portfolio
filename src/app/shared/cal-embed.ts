@@ -14,10 +14,22 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
   template: `
     <div class="relative p-3 md:p-5">
       <!-- corner brackets -->
-      <span class="absolute left-0 top-0 h-7 w-7 border-l-2 border-t-2 border-sindoor-500" aria-hidden="true"></span>
-      <span class="absolute right-0 top-0 h-7 w-7 border-r-2 border-t-2 border-sindoor-500" aria-hidden="true"></span>
-      <span class="absolute bottom-0 left-0 h-7 w-7 border-b-2 border-l-2 border-sindoor-500" aria-hidden="true"></span>
-      <span class="absolute bottom-0 right-0 h-7 w-7 border-b-2 border-r-2 border-sindoor-500" aria-hidden="true"></span>
+      <span
+        class="absolute left-0 top-0 h-7 w-7 border-l-2 border-t-2 border-sindoor-500"
+        aria-hidden="true"
+      ></span>
+      <span
+        class="absolute right-0 top-0 h-7 w-7 border-r-2 border-t-2 border-sindoor-500"
+        aria-hidden="true"
+      ></span>
+      <span
+        class="absolute bottom-0 left-0 h-7 w-7 border-b-2 border-l-2 border-sindoor-500"
+        aria-hidden="true"
+      ></span>
+      <span
+        class="absolute bottom-0 right-0 h-7 w-7 border-b-2 border-r-2 border-sindoor-500"
+        aria-hidden="true"
+      ></span>
 
       @defer (on viewport) {
         <iframe
@@ -31,11 +43,14 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
         <div
           class="flex h-[72vh] min-h-[560px] w-full items-center justify-center bg-ink-soft/70 text-[10px] tracking-[0.35em] text-ivory/40"
         >
-          LOADING CALENDAR · <span class="font-devanagari ml-2 text-sm text-sindoor-300" lang="sa">प्रतीक्षा</span>
+          LOADING CALENDAR ·
+          <span class="font-devanagari ml-2 text-sm text-sindoor-300" lang="sa">प्रतीक्षा</span>
         </div>
       }
 
-      <div class="mt-4 flex items-baseline justify-between text-[10px] tracking-[0.3em] text-ivory/40">
+      <div
+        class="mt-4 flex items-baseline justify-between text-[10px] tracking-[0.3em] text-ivory/40"
+      >
         <span>CALENDAR NOT LOADING?</span>
         <a
           class="transition-colors hover:text-sindoor-300"

@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, viewChild } from '@angular/core';
 import { FrameSequenceComponent } from '@code_with_sachin/ngx-gsap';
 import { ViewportService } from '../core/viewport.service';
 
@@ -30,9 +24,7 @@ interface Reflection {
       <header
         class="flex items-baseline justify-between border-b border-dotted border-ivory/15 px-6 py-5 text-[10px] tracking-[0.35em] text-sindoor-300 md:px-16"
       >
-        <span>
-          ७ · DRISHTI · <span class="font-devanagari text-sm" lang="sa">दृष्टि</span>
-        </span>
+        <span> ७ · DRISHTI · <span class="font-devanagari text-sm" lang="sa">दृष्टि</span> </span>
         <span class="text-ivory/40">INSPIRATIONS · FOUR REFLECTIONS</span>
       </header>
 
@@ -47,8 +39,12 @@ interface Reflection {
           <div
             class="absolute top-1/2 z-10 w-[82vw] max-w-md -translate-y-1/2 rounded-lg bg-ink/55 p-4 backdrop-blur-sm transition-all duration-500 md:w-[44vw] md:bg-transparent md:p-0 md:backdrop-blur-none"
             [class]="
-              (r.side === 'l' ? 'left-4 md:left-16 text-left ' : 'right-4 md:right-16 text-right ') +
-              (active() === i ? 'opacity-100 translate-y-[-50%]' : 'opacity-0 translate-y-[-44%] pointer-events-none')
+              (r.side === 'l'
+                ? 'left-4 md:left-16 text-left '
+                : 'right-4 md:right-16 text-right ') +
+              (active() === i
+                ? 'opacity-100 translate-y-[-50%]'
+                : 'opacity-0 translate-y-[-44%] pointer-events-none')
             "
           >
             <p
@@ -62,7 +58,9 @@ interface Reflection {
               >
               {{ r.label }}
             </p>
-            <h3 class="font-display text-4xl leading-[0.95] text-ivory md:text-6xl">{{ r.heading }}</h3>
+            <h3 class="font-display text-4xl leading-[0.95] text-ivory md:text-6xl">
+              {{ r.heading }}
+            </h3>
             <p class="mt-4 font-body text-ivory/60">{{ r.body }}</p>
           </div>
         }
@@ -108,7 +106,7 @@ export class Drishti {
       dev: 'कोश',
       label: 'KOSHA · THE TREASURY',
       heading: 'A LIBRARY BEHIND THE EYES.',
-      body: "Micro-interactions saved. Easings stolen with my eyes. Quiet details, archived.",
+      body: 'Micro-interactions saved. Easings stolen with my eyes. Quiet details, archived.',
       side: 'l',
     },
     {

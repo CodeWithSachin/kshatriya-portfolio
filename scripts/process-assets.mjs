@@ -43,7 +43,9 @@ for (const [from, to, maxW] of stills) {
     .webp({ quality: 82 })
     .toFile(outPath);
   const out = await info(outPath);
-  console.log(`✓ ${to}  ${meta.width}×${meta.height} → ${out.width}×${out.height}  (${((out.size ?? 0) / 1024).toFixed(0)} KB)`);
+  console.log(
+    `✓ ${to}  ${meta.width}×${meta.height} → ${out.width}×${out.height}  (${((out.size ?? 0) / 1024).toFixed(0)} KB)`,
+  );
   renameSync(inPath, join(src, from));
 }
 
@@ -70,13 +72,23 @@ async function extract(video, outDir, scaleW, count = 32) {
   mkdirSync(tmp, { recursive: true });
   const { dur, w, h } = probe(video);
   const fps = (count + 1) / Math.max(0.5, dur); // aim ≥count, trim
-  execFileSync(ffmpeg, [
-    '-i', video,
-    '-vf', `fps=${fps.toFixed(4)},scale=${Math.min(scaleW, w)}:-2`,
-    '-y', join(tmp, 'f%04d.png'),
-  ], { stdio: 'pipe' });
+  execFileSync(
+    ffmpeg,
+    [
+      '-i',
+      video,
+      '-vf',
+      `fps=${fps.toFixed(4)},scale=${Math.min(scaleW, w)}:-2`,
+      '-y',
+      join(tmp, 'f%04d.png'),
+    ],
+    { stdio: 'pipe' },
+  );
 
-  const pngs = readdirSync(tmp).filter((f) => f.endsWith('.png')).sort().slice(0, count);
+  const pngs = readdirSync(tmp)
+    .filter((f) => f.endsWith('.png'))
+    .sort()
+    .slice(0, count);
   mkdirSync(join(pub, outDir), { recursive: true });
   // clear old placeholder frames
   for (const f of readdirSync(join(pub, outDir))) rmSync(join(pub, outDir, f));
@@ -89,7 +101,9 @@ async function extract(video, outDir, scaleW, count = 32) {
     i++;
   }
   rmSync(tmp, { recursive: true, force: true });
-  console.log(`✓ ${outDir}: ${pngs.length} frames from ${video.split('/').pop()} (${w}×${h}, ${dur.toFixed(2)}s) — ${(total / 1024).toFixed(0)} KB total`);
+  console.log(
+    `✓ ${outDir}: ${pngs.length} frames from ${video.split('/').pop()} (${w}×${h}, ${dur.toFixed(2)}s) — ${(total / 1024).toFixed(0)} KB total`,
+  );
 }
 
 const tiger = join(pub, 'tiger.mp4');

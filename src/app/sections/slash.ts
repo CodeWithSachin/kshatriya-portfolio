@@ -1,6 +1,10 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
 import gsap from 'gsap';
-import { FrameSequenceComponent, MarqueeDirective, ScrubTimelineDirective } from '@code_with_sachin/ngx-gsap';
+import {
+  FrameSequenceComponent,
+  MarqueeDirective,
+  ScrubTimelineDirective,
+} from '@code_with_sachin/ngx-gsap';
 import { PetalsCanvas } from '../layout/petals-canvas';
 import { ViewportService } from '../core/viewport.service';
 

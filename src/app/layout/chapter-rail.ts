@@ -39,7 +39,9 @@ export interface Chapter {
             >
               <span
                 class="font-devanagari text-sm transition-colors duration-300"
-                [class]="active() === c.id ? 'text-sindoor-500' : 'text-ivory/30 group-hover:text-ivory/60'"
+                [class]="
+                  active() === c.id ? 'text-sindoor-500' : 'text-ivory/30 group-hover:text-ivory/60'
+                "
                 lang="sa"
                 >{{ c.dev }}</span
               >
