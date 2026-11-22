@@ -28,6 +28,7 @@
   <div class="pointer-events-none absolute left-[-10%] top-[46%] z-10 w-[120%] -rotate-6">
     <div
       ngxMarquee
+      appPauseOffscreen
       [speed]="80"
       class="bg-sindoor-700/90 py-3 font-display text-2xl tracking-widest text-ivory"
     >
@@ -272,11 +273,17 @@
 
 <!-- CTA marquee -->
 <section id="cta" class="grain relative overflow-hidden bg-ink py-32">
-  <div ngxMarquee [speed]="120" class="font-display text-[8vw] leading-none">
+  <div ngxMarquee appPauseOffscreen [speed]="120" class="font-display text-[8vw] leading-none">
     <span class="text-stroke mx-8">SO NOW IS THE TIME</span>
     <span class="mx-8 font-devanagari text-sindoor-500" lang="sa">उत्तिष्ठत जाग्रत</span>
   </div>
-  <div ngxMarquee [speed]="120" [direction]="-1" class="mt-6 font-display text-[8vw] leading-none">
+  <div
+    ngxMarquee
+    appPauseOffscreen
+    [speed]="120"
+    [direction]="-1"
+    class="mt-6 font-display text-[8vw] leading-none"
+  >
     <span class="mx-8 text-sindoor-500">SO NOW IS THE TIME</span>
     <span class="text-stroke mx-8 font-devanagari" lang="sa">उत्तिष्ठत जाग्रत</span>
   </div>
@@ -292,84 +299,6 @@
   </div>
 </section>
 
-<!-- संवाद · BOOK A CALL + संपर्क · CONTACT -->
-<section id="contact" class="grain relative bg-ink px-6 py-32 md:px-16">
-  <span
-    class="text-stroke pointer-events-none absolute right-6 top-16 font-display text-[20vw] leading-none opacity-15 md:text-[12vw]"
-    aria-hidden="true"
-    >{{ index('contact') }}</span
-  >
-
-  <div class="relative mb-28">
-    <p
-      class="mb-12 flex items-baseline justify-between text-[10px] tracking-[0.35em] text-sindoor-300"
-    >
-      <span
-        ><span class="font-devanagari text-sm" lang="sa">{{ numeral('contact') }} · संवाद</span> ·
-        BOOK A CALL</span
-      >
-      <span class="text-ivory/40">PICK A TIME</span>
-    </p>
-    <h2 class="text-center font-display text-5xl leading-[0.9] text-ivory md:text-8xl">
-      LET'S CREATE<br />SOMETHING<br />TOGETHER
-    </h2>
-    <p class="mx-auto mt-8 max-w-xl text-center font-body text-ivory/60">
-      Pick a slot below — no back-and-forth emails. If your project is bigger than a 15-minute chat,
-      we'll extend on the call.
-    </p>
-    <app-cal-embed class="mt-14 block" calLink="devil-oper/15min" />
-  </div>
-
-  <p class="mb-10 text-[10px] tracking-[0.35em] text-ivory/40">
-    <span class="font-devanagari text-sindoor-300" lang="sa">संपर्क</span> · OR REACH OUT THE
-    OLD-FASHIONED WAY
-  </p>
-  <div class="divide-y divide-ivory/10 border-y border-ivory/10">
-    <a
-      href="mailto:sachinnnsingh0510@gmail.com"
-      ngxHoverSpring
-      class="flex flex-wrap items-baseline justify-between gap-2 py-8"
-    >
-      <span class="text-[10px] tracking-[0.3em] text-ivory/40">EMAIL</span>
-      <span class="font-display text-2xl text-sindoor-300 md:text-5xl"
-        >sachinnnsingh0510&#64;gmail.com</span
-      >
-      <span class="text-ivory/40">↗</span>
-    </a>
-    <a
-      href="https://www.linkedin.com/in/sachinasingh"
-      target="_blank"
-      rel="noopener"
-      ngxHoverSpring
-      class="flex items-baseline justify-between py-8"
-    >
-      <span class="font-display text-3xl md:text-4xl">LINKEDIN</span>
-      <span class="hidden font-body text-ivory/50 md:block"
-        >Professional DMs welcome. Keep it career-related… or not.</span
-      >
-      <span class="text-ivory/40">↗</span>
-    </a>
-    <a
-      href="https://github.com/CodeWithSachin"
-      target="_blank"
-      rel="noopener"
-      ngxHoverSpring
-      class="flex items-baseline justify-between py-8"
-    >
-      <span class="font-display text-3xl md:text-4xl">GITHUB</span>
-      <span class="hidden font-body text-ivory/50 md:block"
-        >Nx monorepos, FastAPI tools — maybe find this site's code.</span
-      >
-      <span class="text-ivory/40">↗</span>
-    </a>
-  </div>
-  <footer
-    class="mt-16 flex items-center justify-between text-[10px] tracking-[0.35em] text-ivory/40"
-  >
-    <span
-      >◎ SACHIN SINGH <span class="font-devanagari text-sindoor-300" lang="sa">अनन्त</span> ©
-      2026</span
-    >
-    <span>V.S. 2083 · PORTFOLIO</span>
-  </footer>
-</section>
+<!-- संपर्क SAMPARK — book a call + contact -->
+<app-contact />
+<app-footer />

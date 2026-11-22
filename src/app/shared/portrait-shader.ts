@@ -11,6 +11,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { Renderer, Program, Mesh, Triangle, Texture, OGLRenderingContext } from 'ogl';
 import { MotionService } from '@code_with_sachin/ngx-motion';
+import { runWhileVisible } from '../core/visible-loop';
 
 /**
  * CH 00 hero portrait — the signature effect (plan §3/§4 technique 4).
@@ -153,7 +154,6 @@ export class PortraitShader {
       }
 
       // --- loop ---------------------------------------------------------
-      let raf = 0;
       const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
       const frame = () => {
         if (coarse) {
@@ -167,17 +167,17 @@ export class PortraitShader {
         uniforms.uMouse.value = [mouse.x, mouse.y];
         uniforms.uHover.value = reduced ? 0 : mouse.hover;
         renderer.render({ scene: mesh });
-        raf = requestAnimationFrame(frame);
       };
+      let stopLoop: (() => void) | undefined;
       if (reduced) {
         // single static draw once textures land
         texA.onLoad(() => renderer.render({ scene: mesh }));
       } else {
-        raf = requestAnimationFrame(frame);
+        stopLoop = runWhileVisible(container, frame);
       }
 
       destroyRef.onDestroy(() => {
-        cancelAnimationFrame(raf);
+        stopLoop?.();
         window.removeEventListener('resize', resize);
         target.removeEventListener('pointermove', onMove);
         target.removeEventListener('pointerenter', onEnter);

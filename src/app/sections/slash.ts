@@ -7,6 +7,7 @@ import {
 } from '@code_with_sachin/ngx-gsap';
 import { PetalsCanvas } from '../layout/petals-canvas';
 import { ViewportService } from '../core/viewport.service';
+import { PauseOffscreen } from '../shared/pause-offscreen';
 
 interface QuoteLine {
   sa: string;
@@ -26,7 +27,13 @@ interface QuoteLine {
  */
 @Component({
   selector: 'app-slash',
-  imports: [ScrubTimelineDirective, MarqueeDirective, PetalsCanvas, FrameSequenceComponent],
+  imports: [
+    ScrubTimelineDirective,
+    MarqueeDirective,
+    PauseOffscreen,
+    PetalsCanvas,
+    FrameSequenceComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section
@@ -68,6 +75,7 @@ interface QuoteLine {
         >
           <div
             ngxMarquee
+            appPauseOffscreen
             [speed]="60"
             class="font-display text-[6vw] leading-none text-sindoor-700"
           >
@@ -119,6 +127,7 @@ interface QuoteLine {
         <div class="pointer-events-none absolute inset-x-0 bottom-6 z-10 opacity-50">
           <div
             ngxMarquee
+            appPauseOffscreen
             [speed]="40"
             [direction]="-1"
             class="font-display text-2xl italic text-ivory/20"

@@ -15,18 +15,20 @@ import {
   PressDirective,
 } from '@code_with_sachin/ngx-motion';
 import { AudioService } from '../core/audio.service';
-import { CHAPTERS, chapterIndex, chapterNumeral } from '../core/chapters';
+import { CHAPTERS, chapterNumeral } from '../core/chapters';
 import { PreloadService } from '../core/preload.service';
 import { AudioToggle } from '../layout/audio-toggle';
 import { ChapterRail } from '../layout/chapter-rail';
+import { Footer } from '../layout/footer';
 import { Header } from '../layout/header';
 import { MenuOverlay, MenuLink } from '../layout/menu-overlay';
 import { Preloader } from '../layout/preloader';
 import { DOCS_BASE, PACKAGES } from '../docs/packages';
 import { About } from '../sections/about';
+import { Contact } from '../sections/contact';
 import { Journey } from '../sections/journey';
 import { Slash } from '../sections/slash';
-import { CalEmbed } from '../shared/cal-embed';
+import { PauseOffscreen } from '../shared/pause-offscreen';
 import { PortraitShader } from '../shared/portrait-shader';
 
 @Component({
@@ -39,7 +41,9 @@ import { PortraitShader } from '../shared/portrait-shader';
     ChapterRail,
     AudioToggle,
     PortraitShader,
-    CalEmbed,
+    Contact,
+    Footer,
+    PauseOffscreen,
     Slash,
     About,
     Journey,
@@ -60,7 +64,6 @@ export class PortfolioPage {
 
   protected readonly chapters = CHAPTERS;
   protected readonly numeral = chapterNumeral;
-  protected readonly index = chapterIndex;
 
   protected readonly menuLinks: MenuLink[] = [
     { id: 'hero', label: 'HOME', dev: '०', index: '00' },
