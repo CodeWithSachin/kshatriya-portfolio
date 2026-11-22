@@ -54,3 +54,19 @@ if (typeof globalThis.IntersectionObserver === 'undefined') {
     }
   } as unknown as typeof IntersectionObserver;
 }
+
+// The journey map watches its own size and measures its paths; jsdom has
+// neither ResizeObserver nor SVG geometry. Sizes never change in a test and
+// path length is irrelevant to what the specs assert, so both are inert.
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  globalThis.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  } as unknown as typeof ResizeObserver;
+}
+if (typeof SVGElement !== 'undefined') {
+  const geometry = SVGElement.prototype as unknown as Partial<SVGGeometryElement>;
+  geometry.getTotalLength ??= () => 0;
+  geometry.getPointAtLength ??= () => ({ x: 0, y: 0 }) as DOMPoint;
+}

@@ -16,14 +16,20 @@ import { ContentService } from '../core/content.service';
 import { ViewportService } from '../core/viewport.service';
 import { JourneyMap } from './journey-map';
 
-/** Timeline length. Each of the three acts owns a third of it. */
+/** Timeline length, in arbitrary units the tweens are placed against. */
 const TOTAL = 12;
 
 /**
- * Where in the chapter's scroll each act is best seen: Mumbai lit, the route
- * finished at Bengaluru, and every arc landed.
+ * Where in the chapter's scroll each act is best seen: Mumbai lit with the
+ * route setting off, the route finished at Bengaluru, and every arc landed.
  */
-const ACT_STOPS = [0.12, 0.5, 0.97];
+const ACT_STOPS = [0.12, 0.44, 0.985];
+
+/**
+ * Where each act begins, matching the map: Mumbai from the top, Bengaluru as
+ * the route arrives, the world as the view pulls back.
+ */
+const ACT_STARTS = [0, 0.36, 0.5];
 
 /**
  * भूमि THE JOURNEY — from India, for the world.
@@ -47,7 +53,7 @@ const ACT_STOPS = [0.12, 0.5, 0.97];
     <section
       id="journey"
       class="relative bg-ink"
-      [style.height.vh]="reduced() ? null : vp.mobile() ? 300 : 400"
+      [style.height.vh]="reduced() ? null : vp.mobile() ? 420 : 560"
       ngxScrub
       start="top top"
       end="bottom bottom"
@@ -195,16 +201,17 @@ export class Journey {
     tl.eventCallback('onUpdate', () => {
       const progress = tl.progress();
       if (bar) bar.style.width = `${(progress * 100).toFixed(2)}%`;
-      this.active.set(Math.min(acts.length - 1, Math.floor(progress * acts.length)));
+      this.active.set(ACT_STARTS.filter((start) => progress >= start).length - 1);
     });
     // An empty tween so the timeline spans the full scroll range.
     tl.to({}, { duration: TOTAL, ease: 'none' }, 0);
 
     this.map().addTo(tl, TOTAL);
 
-    const step = TOTAL / acts.length;
+    // Each act's text arrives as its part of the map begins and leaves just
+    // before the next one starts.
     acts.forEach((el, i) => {
-      const at = i * step + 0.35;
+      const at = ACT_STARTS[i] * TOTAL + 0.3;
       tl.fromTo(
         el,
         { autoAlpha: 0, y: 40 },
@@ -212,7 +219,11 @@ export class Journey {
         at,
       );
       if (i < acts.length - 1) {
-        tl.to(el, { autoAlpha: 0, y: -40, duration: 0.9, ease: 'power2.in' }, at + step - 1.0);
+        tl.to(
+          el,
+          { autoAlpha: 0, y: -40, duration: 0.8, ease: 'power2.in' },
+          ACT_STARTS[i + 1] * TOTAL - 0.7,
+        );
       }
     });
   }

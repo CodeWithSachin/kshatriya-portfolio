@@ -51,7 +51,7 @@ describe('Journey', () => {
     stops[2].click();
 
     expect(scrollTo).toHaveBeenNthCalledWith(1, '#journey', 120);
-    expect(scrollTo).toHaveBeenNthCalledWith(2, '#journey', 970);
+    expect(scrollTo).toHaveBeenNthCalledWith(2, '#journey', 985);
   });
 
   it('jumps to a city when its pin on the map is activated', () => {
@@ -60,7 +60,7 @@ describe('Journey', () => {
 
     host.querySelector('.pin-bengaluru')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 
-    expect(scrollTo).toHaveBeenCalledWith('#journey', 500);
+    expect(scrollTo).toHaveBeenCalledWith('#journey', 440);
   });
 
   it('labels each US point with its name and distance from Bengaluru', () => {

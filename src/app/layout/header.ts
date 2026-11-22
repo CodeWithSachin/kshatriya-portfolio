@@ -30,7 +30,7 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
       href="#hero"
       aria-label="Sachin Singh — back to the top"
       class="logo fixed left-6 top-6 z-[46] text-ivory mix-blend-difference md:left-10 md:top-8"
-      [class.hidden]="menuOpen()"
+      [class]="menuOpen() ? hiddenLogo : shownLogo"
     >
       <span class="block">SACHIN</span>
       <span class="invisible block">SINGH</span>
@@ -41,7 +41,7 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
     <!-- The brand-coloured half, unblended, laid exactly over the gap above. -->
     <span
       class="logo pointer-events-none fixed left-6 top-6 z-[46] md:left-10 md:top-8"
-      [class.hidden]="menuOpen()"
+      [class]="menuOpen() ? hiddenLogo : shownLogo"
       aria-hidden="true"
     >
       <span class="invisible block">SACHIN</span>
@@ -78,5 +78,12 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 })
 export class Header {
   readonly menuOpen = input(false);
+
+  /**
+   * The wordmark fades out as the index opens and waits for the index's exit
+   * animation before fading back, so the two never sit on top of each other.
+   */
+  protected readonly hiddenLogo = 'opacity-0 pointer-events-none transition-opacity duration-200';
+  protected readonly shownLogo = 'opacity-100 transition-opacity duration-300 delay-500';
   readonly menuToggle = output<void>();
 }

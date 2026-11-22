@@ -36,8 +36,9 @@ const SPOT = {
  *
  * It tells the story in three movements, driven by the chapter's scroll
  * timeline (`addTo`): Mumbai lights up and a route runs to Bengaluru; Bengaluru
- * settles as home base; the view pulls back to the whole world and arcs fan out
- * from Bengaluru to the United States.
+ * settles as home base; the view pulls back to the whole world and arcs reach
+ * the United States one after another. Every line is drawn at a constant rate
+ * tied to the scroll, so nothing appears faster than the reader scrolls.
  *
  * It can also be explored directly: the two city pins are buttons that jump to
  * their part of the story (`actSelected`), and each US point reveals its name
@@ -119,6 +120,13 @@ const SPOT = {
         <path class="arc line" [attr.d]="arc" pathLength="1" />
       }
       <path class="route line" [attr.d]="route" pathLength="1" />
+      <!-- The pen tips: one rides the end of each line while it is being drawn. -->
+      <g aria-hidden="true">
+        @for (arc of arcs; track arc) {
+          <circle class="head arc-head" r="3" />
+        }
+        <circle class="head route-head" r="3" />
+      </g>
 
       <!-- Work travelling out: one pulse per arc, endlessly. -->
       <g class="packets" aria-hidden="true">
@@ -224,6 +232,13 @@ const SPOT = {
     .arc {
       stroke: url(#journey-arc);
       stroke-opacity: 0.9;
+    }
+    .head {
+      opacity: 0;
+      fill: var(--color-ivory);
+      r: calc(var(--k, 0.75) * 3.4px);
+      filter: drop-shadow(0 0 calc(var(--k, 0.75) * 4px) var(--color-kesariya-300));
+      pointer-events: none;
     }
     .packet {
       fill: var(--color-ivory);
@@ -432,78 +447,94 @@ export class JourneyMap {
     const t = (fraction: number) => fraction * total;
     const frame = ([x, y, w, h]: ViewBox) => ({ x, y, w, h });
 
-    // --- 1 · Mumbai, where it began --------------------------------------
-    tl.fromTo(
-      pick('.pin-mumbai'),
-      { autoAlpha: 0, scale: 0.4, svgOrigin: '0 0' },
-      { autoAlpha: 1, scale: 1, duration: t(0.05), ease: 'back.out(2)' },
-      t(0.02),
-    );
-    tl.fromTo(
-      pick('.mumbai-label'),
-      { autoAlpha: 0 },
-      { autoAlpha: 1, duration: t(0.04) },
-      t(0.04),
-    );
-    tl.fromTo(
-      pick('.route'),
-      { strokeDashoffset: 1 },
-      { strokeDashoffset: 0, duration: t(0.17), ease: 'power1.inOut' },
-      t(0.2),
-    );
+    /**
+     * Draws `line` from start to end across [from, to] of the timeline, at a
+     * constant rate, with `head` riding the tip. No easing on purpose: the pen
+     * moves exactly as far as the scroll does, so it can be scrubbed by hand.
+     */
+    const draw = (line: SVGPathElement, head: SVGCircleElement, from: number, to: number) => {
+      const length = line.getTotalLength();
+      // The dash is written by hand from the tween's progress. Tweening
+      // stroke-dashoffset itself did not interpolate here: the offset sat at 1
+      // and snapped to 0 on completion, which made every line pop in whole.
+      const paint = (progress: number) => {
+        line.style.strokeDashoffset = String(1 - progress);
+        const tip = line.getPointAtLength(length * progress);
+        head.setAttribute('cx', String(tip.x));
+        head.setAttribute('cy', String(tip.y));
+        // The tip is only shown while the line is actually being drawn.
+        head.style.opacity = progress > 0 && progress < 1 ? '1' : '0';
+      };
+      tl.to(
+        {},
+        {
+          duration: t(to - from),
+          ease: 'none',
+          onUpdate(this: gsap.core.Tween) {
+            paint(this.progress());
+          },
+        },
+        t(from),
+      );
+      paint(0);
+    };
+    const pop = (target: Element | null, at: number, overshoot = 2) =>
+      tl.fromTo(
+        target,
+        { autoAlpha: 0, scale: 0.4, svgOrigin: '0 0' },
+        { autoAlpha: 1, scale: 1, duration: t(0.03), ease: `back.out(${overshoot})` },
+        t(at),
+      );
+    const fade = (target: Element | null, at: number, to = 1) =>
+      tl.fromTo(target, { autoAlpha: 1 - to }, { autoAlpha: to, duration: t(0.03) }, t(at));
 
-    // --- 2 · Bengaluru, home base ----------------------------------------
-    tl.fromTo(
-      pick('.pin-bengaluru'),
-      { autoAlpha: 0, scale: 0.4, svgOrigin: '0 0' },
-      { autoAlpha: 1, scale: 1, duration: t(0.05), ease: 'back.out(2)' },
-      t(0.35),
-    );
-    tl.to(pick('.pin-mumbai'), { autoAlpha: 0.5, duration: t(0.05) }, t(0.4));
-    tl.fromTo(pick('.route-km'), { autoAlpha: 0 }, { autoAlpha: 1, duration: t(0.04) }, t(0.37));
-    tl.to(pick('.route-km'), { autoAlpha: 0, duration: t(0.04) }, t(0.6));
-    tl.fromTo(pick('.glow'), { autoAlpha: 0 }, { autoAlpha: 1, duration: t(0.08) }, t(0.38));
+    // --- 1 · Mumbai, where it began (0 → 0.33) ----------------------------
+    pop(pick('.pin-mumbai'), 0.02);
+    fade(pick('.mumbai-label'), 0.03);
+    // The road south takes most of the first two acts to travel.
+    draw(pick<SVGPathElement>('.route')!, pick<SVGCircleElement>('.route-head')!, 0.07, 0.36);
 
-    // --- 3 · built in Bengaluru, serving the United States ---------------
+    // --- 2 · Bengaluru, home base (0.33 → 0.5) ---------------------------
+    pop(pick('.pin-bengaluru'), 0.36);
+    fade(pick('.route-km'), 0.37);
+    tl.fromTo(pick('.glow'), { autoAlpha: 0 }, { autoAlpha: 1, duration: t(0.06) }, t(0.38));
+    tl.to(pick('.pin-mumbai'), { autoAlpha: 0.5, duration: t(0.04) }, t(0.4));
+
+    // --- 3 · from India, for the world (0.5 → 1) -------------------------
+    tl.to(pick('.route-km'), { autoAlpha: 0, duration: t(0.03) }, t(0.49));
     tl.fromTo(
       this.view,
       frame(INDIA_VIEW),
       {
         ...frame(WORLD_VIEW),
-        duration: t(0.17),
+        duration: t(0.14),
         ease: 'power2.inOut',
         onUpdate: () => this.applyView(),
       },
-      t(0.62),
+      t(0.5),
     );
     tl.fromTo(
       pick('.region'),
       { opacity: 1 },
-      { opacity: 0, duration: t(0.12), ease: 'power1.in' },
-      t(0.64),
+      { opacity: 0, duration: t(0.1), ease: 'power1.in' },
+      t(0.52),
     );
     // At world scale Mumbai and its route sit under the home-base pin: clear them.
-    tl.to([pick('.pin-mumbai'), pick('.route')], { autoAlpha: 0, duration: t(0.06) }, t(0.66));
+    tl.to([pick('.pin-mumbai'), pick('.route')], { autoAlpha: 0, duration: t(0.05) }, t(0.54));
 
-    const arcs = all('.arc');
+    // One arc at a time: each lands, lights its city, then the next sets off.
+    const arcs = all<SVGPathElement>('.arc');
+    const heads = all<SVGCircleElement>('.arc-head');
     const dots = all('.us-dot');
+    const firstArc = 0.65;
+    const perArc = (0.95 - firstArc) / arcs.length;
     arcs.forEach((arc, index) => {
-      const start = t(0.78) + index * t(0.022);
-      tl.fromTo(
-        arc,
-        { strokeDashoffset: 1 },
-        { strokeDashoffset: 0, duration: t(0.1), ease: 'power1.out' },
-        start,
-      );
-      tl.fromTo(
-        dots[index],
-        { autoAlpha: 0, scale: 0, svgOrigin: '0 0' },
-        { autoAlpha: 1, scale: 1, duration: t(0.03), ease: 'back.out(3)' },
-        start + t(0.09),
-      );
+      const from = firstArc + index * perArc;
+      draw(arc, heads[index], from, from + perArc);
+      pop(dots[index], from + perArc - 0.01, 3);
     });
-    tl.fromTo(pick('.us-label'), { autoAlpha: 0 }, { autoAlpha: 1, duration: t(0.04) }, t(0.9));
-    tl.fromTo(pick('.packets'), { autoAlpha: 0 }, { autoAlpha: 1, duration: t(0.05) }, t(0.92));
+    fade(pick('.us-label'), firstArc + perArc);
+    fade(pick('.packets'), 0.96);
 
     // The timeline has just put the view on its opening frame; show it.
     this.applyView();
