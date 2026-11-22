@@ -54,7 +54,11 @@ import { PROJECTS_BASE } from '../sections/projects';
               <span class="font-devanagari text-base" lang="sa">{{ p.dev }}</span>
               · CASE STUDY
             </p>
-            <h1 class="font-display text-6xl leading-[0.9] md:text-8xl">{{ p.title }}</h1>
+            <h1
+              class="font-display text-5xl leading-[0.9] [overflow-wrap:anywhere] sm:text-6xl md:text-8xl"
+            >
+              {{ p.title }}
+            </h1>
             <p class="max-w-2xl font-body text-lg text-ivory/65">{{ p.blurb }}</p>
 
             <div class="flex flex-wrap items-center gap-3">
@@ -103,8 +107,17 @@ import { PROJECTS_BASE } from '../sections/projects';
               class="grid gap-px overflow-hidden rounded-2xl sm:grid-cols-3"
             >
               @for (result of p.results; track result.label) {
-                <div class="bg-ink-soft p-8" ngxInView preset="fade-up" [delay]="$index * 0.08">
-                  <p class="font-display text-5xl text-sindoor-300">{{ result.value }}</p>
+                <div
+                  class="min-w-0 bg-ink-soft p-6 md:p-8"
+                  ngxInView
+                  preset="fade-up"
+                  [delay]="$index * 0.08"
+                >
+                  <p
+                    class="font-display text-4xl text-sindoor-300 [overflow-wrap:anywhere] md:text-5xl"
+                  >
+                    {{ result.value }}
+                  </p>
                   <p class="mt-3 font-body text-sm text-ivory/55">{{ result.label }}</p>
                 </div>
               }

@@ -56,7 +56,7 @@ const VH_PER_ROLE = 75;
         <!-- क्ष, outlined, filling from the ground up. The outer box takes the
              scroll drift, the inner one the pointer lean, so they never fight. -->
         <div
-          class="glyph pointer-events-none absolute right-[-2%] top-44 z-0 select-none md:right-[5%] md:top-36"
+          class="glyph pointer-events-none absolute right-3 top-48 z-0 select-none md:right-[5%] md:top-36"
           aria-hidden="true"
         >
           <div class="glyph-lean relative font-devanagari" lang="sa">
@@ -147,11 +147,13 @@ const VH_PER_ROLE = 75;
           <div
             class="px-6 md:px-16"
             [class]="
-              pinned() ? 'sticky top-0 flex h-screen flex-col justify-center pb-10 pt-24' : 'py-24'
+              pinned()
+                ? 'sticky top-0 flex h-svh flex-col justify-start overflow-hidden pb-6 pt-24 md:justify-center md:pb-10'
+                : 'py-24'
             "
           >
             <p
-              class="mb-6 flex items-baseline justify-between text-[10px] tracking-[0.35em] text-ivory/40 md:mb-10"
+              class="mb-4 flex items-baseline justify-between text-[10px] tracking-[0.35em] text-ivory/40 md:mb-10"
             >
               <span>
                 <span class="font-devanagari text-sm text-sindoor-300" lang="sa">यात्रा</span> · THE
@@ -163,7 +165,7 @@ const VH_PER_ROLE = 75;
               </span>
             </p>
 
-            <div class="grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
+            <div class="grid gap-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
               <div
                 role="tablist"
                 aria-label="Career"
@@ -231,7 +233,7 @@ const VH_PER_ROLE = 75;
                 role="tabpanel"
                 tabindex="0"
                 [attr.aria-labelledby]="'about-tab-' + role.id"
-                class="relative overflow-hidden rounded-2xl border border-ivory/12 bg-ink-soft/80 p-6 backdrop-blur-sm md:min-h-[26rem] md:p-10"
+                class="relative overflow-hidden rounded-2xl border border-ivory/12 bg-ink-soft/80 p-5 backdrop-blur-sm md:min-h-[26rem] md:p-10"
               >
                 <!-- Keyed on the role, so the whole panel re-enters on every change. -->
                 @for (current of [role]; track current.id) {
@@ -246,13 +248,13 @@ const VH_PER_ROLE = 75;
                       {{ current.company }} · {{ current.city }} · {{ current.period }}
                     </p>
                     <h3
-                      class="rise mt-3 pr-16 font-display text-2xl leading-tight md:text-4xl"
+                      class="rise mt-2 pr-14 font-display text-xl leading-tight md:mt-3 md:text-4xl"
                       [style.--i]="1"
                     >
                       {{ current.role }}
                     </h3>
                     <p
-                      class="rise mt-4 font-body text-sm text-ivory/70 md:mt-5 md:text-base"
+                      class="rise mt-3 font-body text-[13px] leading-snug text-ivory/70 md:mt-5 md:text-base md:leading-normal"
                       [style.--i]="2"
                     >
                       {{ current.summary }}
@@ -260,7 +262,7 @@ const VH_PER_ROLE = 75;
 
                     @if (current.highlights.length) {
                       <ul
-                        class="mt-5 space-y-2.5 font-body text-sm text-ivory/75 md:mt-6 md:space-y-3"
+                        class="mt-4 space-y-2 font-body text-[13px] leading-snug text-ivory/75 md:mt-6 md:space-y-3 md:text-sm md:leading-normal"
                       >
                         @for (line of current.highlights; track line; let i = $index) {
                           <li class="rise flex gap-3" [style.--i]="i + 3">
@@ -294,7 +296,9 @@ const VH_PER_ROLE = 75;
             </div>
 
             @if (pinned()) {
-              <p class="mt-6 text-center text-[10px] tracking-[0.35em] text-ivory/30 md:mt-10">
+              <p
+                class="mt-10 hidden text-center text-[10px] tracking-[0.35em] text-ivory/30 md:block"
+              >
                 KEEP SCROLLING · <span class="font-devanagari" lang="sa">अग्रे</span>
               </p>
             }
@@ -305,8 +309,9 @@ const VH_PER_ROLE = 75;
   `,
   styles: `
     /* The monumental क्ष. */
+    /* On phones it sits beside the two-line headline, not behind it. */
     .glyph {
-      font-size: 62vw;
+      font-size: 38vw;
       line-height: 1;
     }
     @media (min-width: 48rem) {

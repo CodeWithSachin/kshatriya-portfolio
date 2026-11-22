@@ -73,8 +73,10 @@ const ACT_STARTS = [0, 0.36, 0.5];
         }
 
         <header
-          class="pointer-events-none z-20 flex items-baseline justify-between text-[10px] tracking-[0.35em] text-sindoor-300"
-          [class]="reduced() ? 'mb-10' : 'absolute inset-x-0 top-24 px-6 py-5 md:top-28 md:px-16'"
+          class="pointer-events-none z-20 flex flex-col gap-1 text-[10px] tracking-[0.35em] text-sindoor-300 sm:flex-row sm:items-baseline sm:justify-between"
+          [class]="
+            reduced() ? 'mb-10' : 'absolute inset-x-0 top-20 px-6 py-2 md:px-16 xl:top-28 xl:py-5'
+          "
         >
           <span>
             <span class="font-devanagari text-sm" lang="sa">{{ numeral }} · भूमि</span> · THE JOURNEY
@@ -86,12 +88,12 @@ const ACT_STARTS = [0, 0.36, 0.5];
           </span>
         </header>
 
-        <!-- the map: on phones it keeps the upper part of the stage, the text the lower -->
+        <!-- the map: below xl it keeps the upper part of the stage, the text the lower -->
         <div
           [class]="
             reduced()
               ? 'aspect-[1000/520] w-full'
-              : 'absolute inset-x-0 bottom-[44%] top-14 z-0 md:bottom-0'
+              : 'absolute inset-x-0 bottom-[54%] top-32 z-0 xl:bottom-0 xl:top-14'
           "
         >
           <app-journey-map (actSelected)="goTo($event)" />
@@ -100,7 +102,7 @@ const ACT_STARTS = [0, 0.36, 0.5];
         @if (!reduced()) {
           <!-- the stops: where we are, and a way to jump -->
           <nav
-            class="absolute inset-x-0 bottom-[44%] z-20 flex justify-center gap-2 px-4 pb-3 md:bottom-6 md:pb-0"
+            class="absolute inset-x-0 bottom-[54%] z-20 flex translate-y-full justify-center gap-1.5 px-3 pt-2 sm:gap-2 xl:bottom-6 xl:translate-y-0 xl:pt-0"
             aria-label="Journey stops"
           >
             @for (stop of stops; track stop; let i = $index) {
@@ -108,7 +110,7 @@ const ACT_STARTS = [0, 0.36, 0.5];
                 type="button"
                 (click)="goTo(i)"
                 [attr.aria-current]="active() === i ? 'step' : null"
-                class="rounded-full border px-4 py-2 font-body text-[10px] tracking-[0.25em] backdrop-blur-sm transition-colors duration-300"
+                class="whitespace-nowrap rounded-full border px-3 py-2 font-body text-[9px] tracking-[0.18em] backdrop-blur-sm transition-colors duration-300 sm:px-4 sm:text-[10px] sm:tracking-[0.25em]"
                 [class]="
                   active() === i
                     ? 'border-sindoor-500 bg-sindoor-500 text-ivory'
@@ -125,17 +127,27 @@ const ACT_STARTS = [0, 0.36, 0.5];
         <div [class]="reduced() ? 'mt-12 grid gap-10 md:grid-cols-3' : 'contents'">
           @for (act of acts(); track act.name; let i = $index) {
             <div class="act" [class]="reduced() ? '' : overlay + ' ' + positions[i]">
-              <p class="mb-3 flex items-baseline gap-3 text-[10px] tracking-[0.3em] text-ivory/50">
+              <p
+                class="mb-2 flex items-baseline gap-3 text-[10px] tracking-[0.3em] text-ivory/50 xl:mb-3"
+              >
                 <span class="font-devanagari text-xl text-sindoor-300" lang="sa">{{
                   act.dev
                 }}</span>
                 {{ act.kicker }}
               </p>
-              <h3 class="font-display text-[9vw] leading-[0.9] text-ivory md:text-6xl">
+              <h3
+                class="font-display text-[8vw] leading-[0.95] text-ivory sm:text-5xl 2xl:text-6xl"
+              >
                 {{ act.name }}
               </h3>
-              <p class="mt-3 text-[11px] tracking-[0.3em] text-sindoor-300">{{ act.tag }}</p>
-              <p class="mt-4 font-body text-ivory/65">{{ act.body }}</p>
+              <p class="mt-2 text-[10px] tracking-[0.3em] text-sindoor-300 xl:mt-3 xl:text-[11px]">
+                {{ act.tag }}
+              </p>
+              <p
+                class="mt-3 font-body text-sm leading-snug text-ivory/65 sm:text-base sm:leading-normal xl:mt-4"
+              >
+                {{ act.body }}
+              </p>
             </div>
           }
         </div>
@@ -167,15 +179,21 @@ export class Journey {
   protected readonly numeral = chapterNumeral('journey');
   protected readonly acts = computed(() => this.content.site().journey);
 
-  /** An act as an overlay card: bottom of the stage on phones, placed per act from md up. */
+  /**
+   * An act as an overlay card. Up to large tablets the map keeps the top of the
+   * stage and the act sits underneath; from xl (1280px) the map takes the whole
+   * stage and each act is placed over it. Below that there is not enough room
+   * beside the map for a card without covering the cities.
+   */
   protected readonly overlay =
-    'absolute inset-x-4 bottom-6 z-10 rounded-lg bg-ink/70 p-5 backdrop-blur-sm ' +
-    'md:inset-x-auto md:w-[36vw] md:max-w-md md:bg-ink/40 md:p-6';
+    'absolute inset-x-4 bottom-4 z-10 rounded-lg p-2 ' +
+    'md:inset-x-16 xl:inset-x-auto xl:bg-ink/40 xl:p-6 xl:backdrop-blur-sm';
   /** Mumbai left, Bengaluru right, the audience bottom-left under the arcs. */
   protected readonly positions = [
-    'md:bottom-auto md:left-16 md:top-1/2 md:-translate-y-1/2',
-    'md:bottom-auto md:right-16 md:top-1/2 md:-translate-y-1/2',
-    'md:bottom-24 md:left-16',
+    'xl:bottom-auto xl:left-16 xl:top-1/2 xl:w-[34vw] xl:max-w-md xl:-translate-y-1/2',
+    'xl:bottom-auto xl:right-16 xl:top-1/2 xl:w-[34vw] xl:max-w-md xl:-translate-y-1/2',
+    // Wider and shorter than the others, so it stays below the United States.
+    'xl:bottom-20 xl:left-16 xl:w-[40vw] xl:max-w-xl',
   ];
 
   /** Scrolls the chapter to the point where the given act is fully told. */

@@ -485,7 +485,7 @@ const SCROLL_ROWS: ApiRow[] = [
       </section>
 
       <ngx-frame-sequence
-        class="relative -mx-6 block h-screen overflow-hidden"
+        class="relative -mx-4 block sm:-mx-6 h-screen overflow-hidden"
         [frames]="frames"
         [pinLength]="150"
         fit="contain"

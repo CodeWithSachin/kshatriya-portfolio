@@ -1,8 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  ElementRef,
   type WritableSignal,
+  afterNextRender,
   computed,
+  inject,
   signal,
   viewChild,
 } from '@angular/core';
@@ -58,11 +62,11 @@ function toPaint(c: PaintCtl): QrPaint | null {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [StyleQrComponent],
   template: `
-    <div class="rounded-2xl border border-ivory/10 p-6 md:p-8">
+    <div class="rounded-2xl border border-ivory/10 p-4 sm:p-6 md:p-8">
       <div class="flex flex-col gap-10">
         <div class="grid gap-10 lg:grid-cols-[auto_1fr] lg:items-start">
           <!-- Preview -->
-          <div class="flex flex-col items-center gap-5 lg:sticky lg:top-24">
+          <div #previewColumn class="flex min-w-0 flex-col items-center gap-5 lg:sticky lg:top-24">
             <!--
               The component always renders at the requested export size; the box
               below only scales it down for display. That keeps download() honest —
@@ -97,9 +101,9 @@ function toPaint(c: PaintCtl): QrPaint | null {
               </div>
             </div>
 
-            @if (size() > previewMax) {
+            @if (size() > previewMax()) {
               <p class="text-center font-body text-xs text-ivory/40">
-                Preview scaled to {{ previewMax }}px — downloads use the full {{ size() }}px.
+                Preview scaled to {{ previewMax() }}px — downloads use the full {{ size() }}px.
               </p>
             }
 
@@ -488,9 +492,30 @@ export class QrPlayground {
     },
   ];
 
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    // Keep the preview inside its column, whatever the screen width.
+    afterNextRender(() => {
+      const column = this.previewColumn().nativeElement;
+      // The column's parent sets the width; the column itself would report the
+      // preview's own size and never shrink.
+      const frame = column.parentElement ?? column;
+      const observer = new ResizeObserver(() => {
+        const lg = getComputedStyle(frame).gridTemplateColumns.split(' ').length > 1;
+        this.available.set(lg ? Infinity : frame.clientWidth);
+      });
+      observer.observe(frame);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
+
+  private readonly previewColumn = viewChild.required<ElementRef<HTMLElement>>('previewColumn');
+  /** Width the preview has to work with; a phone gives it far less than 360px. */
+  private readonly available = signal(Infinity);
+
   /** How wide the preview box may get, however large the export is. */
-  protected readonly previewMax = 360;
-  protected readonly previewPx = computed(() => Math.min(this.previewMax, this.size()));
+  protected readonly previewMax = computed(() => Math.floor(Math.min(360, this.available())));
+  protected readonly previewPx = computed(() => Math.min(this.previewMax(), this.size()));
   protected readonly previewScale = computed(() => this.previewPx() / this.size());
 
   // Chrome caps a canvas at ~268 megapixels; download('png') rasterises at 2×, so

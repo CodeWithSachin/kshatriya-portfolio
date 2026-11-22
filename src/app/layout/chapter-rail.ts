@@ -55,7 +55,7 @@ export interface Chapter {
                 >{{ c.dev }}</span
               >
               <span
-                class="text-[9px] tracking-[0.3em] transition-all duration-300"
+                class="hidden text-[9px] tracking-[0.3em] transition-all duration-300 xl:inline"
                 [class]="
                   active() === c.id
                     ? 'translate-x-0 text-ivory/80 opacity-100'

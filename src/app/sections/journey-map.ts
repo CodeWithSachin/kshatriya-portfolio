@@ -4,12 +4,14 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
+  computed,
   inject,
   output,
   viewChild,
 } from '@angular/core';
 import gsap from 'gsap';
 
+import { ViewportService } from '../core/viewport.service';
 import {
   ARCS,
   BENGALURU,
@@ -208,8 +210,22 @@ const SPOT = {
             <circle class="pin-pulse" r="9" />
             <circle class="pin-ring" r="9" />
             <circle class="pin-dot" r="4.5" />
-            <text class="label" x="15" y="4">BENGALURU</text>
-            <text class="label label-sub" x="15" y="18">HOME BASE</text>
+            <text
+              class="label"
+              [attr.x]="home().x"
+              [attr.y]="home().y"
+              [attr.text-anchor]="home().anchor"
+            >
+              BENGALURU
+            </text>
+            <text
+              class="label label-sub"
+              [attr.x]="home().x"
+              [attr.y]="home().y + 14"
+              [attr.text-anchor]="home().anchor"
+            >
+              HOME BASE
+            </text>
           </g>
         </g>
       </g>
@@ -375,6 +391,15 @@ export class JourneyMap {
   protected readonly route = ROUTE;
   protected readonly arcs = ARCS;
   protected readonly usPoints = US_POINTS;
+  /**
+   * Where home base's label sits. Beside the pin it runs off a phone screen in
+   * the world view (Bengaluru is three quarters of the way across), so on
+   * narrow screens it goes underneath instead.
+   */
+  private readonly viewport = inject(ViewportService);
+  protected readonly home = computed(() =>
+    this.viewport.mobile() ? { x: 0, y: 26, anchor: 'middle' } : { x: 15, y: 4, anchor: 'start' },
+  );
   protected readonly usNames = US_NAMES;
   protected readonly usKm = US_KM;
   protected readonly routeKm = ROUTE_KM;

@@ -223,7 +223,7 @@ const CONTROL_GROUPS: { label: string; keys: (keyof VideoControls)[] }[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgxVideoPlayer, CodeBlock],
   template: `
-    <div class="rounded-2xl border border-ivory/10 p-6 md:p-8">
+    <div class="rounded-2xl border border-ivory/10 p-4 sm:p-6 md:p-8">
       <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
         <!-- Preview -->
         <div class="flex min-w-0 flex-col gap-4 sticky top-20">
