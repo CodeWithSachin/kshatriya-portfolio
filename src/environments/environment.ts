@@ -8,7 +8,7 @@
  * here: the publishable key is safe to ship, the service-role key is not.
  */
 export const environment = {
-  siteUrl: 'https://sachinsingh.me',
+  siteUrl: 'https://www.sachinsingh.me',
   supabaseUrl: '',
   supabasePublishableKey: '',
 };

@@ -11,7 +11,7 @@
 import { writeFileSync } from 'node:fs';
 
 const env = {
-  siteUrl: process.env.SITE_URL || 'https://sachinsingh.me',
+  siteUrl: process.env.SITE_URL || 'https://www.sachinsingh.me',
   supabaseUrl: (process.env.SUPABASE_URL || '').replace(/\/+$/, ''),
   supabasePublishableKey: process.env.SUPABASE_PUBLISHABLE_KEY || '',
 };
