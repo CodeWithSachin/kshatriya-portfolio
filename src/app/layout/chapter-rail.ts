@@ -19,13 +19,20 @@ export interface Chapter {
 
 /**
  * Left chapter rail — Devanagari numerals with scroll-spy highlight.
+ * The active chapter is marked by weight and size rather than by sindoor:
+ * under the difference blend, red would read as teal over the ivory chapters.
  * IntersectionObserver (zoneless-friendly) marks the active chapter;
  * clicking jumps via Lenis smooth scroll.
  */
 @Component({
   selector: 'app-chapter-rail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 md:block' },
+  // mix-blend-difference: the rail floats over dark and light chapters alike,
+  // so it inverts against whatever is behind it, like the header wordmark.
+  // The blend has to sit on this fixed host to reach the page underneath.
+  host: {
+    class: 'fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 mix-blend-difference md:block',
+  },
   template: `
     <nav aria-label="Chapter navigation">
       <ul class="flex flex-col gap-4">
@@ -38,9 +45,11 @@ export interface Chapter {
               [attr.aria-current]="active() === c.id ? 'true' : null"
             >
               <span
-                class="font-devanagari text-sm transition-colors duration-300"
+                class="inline-block origin-left font-devanagari text-sm transition-all duration-300"
                 [class]="
-                  active() === c.id ? 'text-sindoor-500' : 'text-ivory/30 group-hover:text-ivory/60'
+                  active() === c.id
+                    ? 'scale-125 text-ivory'
+                    : 'text-ivory/35 group-hover:text-ivory/70'
                 "
                 lang="sa"
                 >{{ c.dev }}</span
