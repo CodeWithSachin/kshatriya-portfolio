@@ -1,6 +1,26 @@
 import { DestroyRef, Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
+const PREF_KEY = 'kp-audio';
+
+// Storage can be missing or throw (blocked site data, private windows, test
+// runners), and a preference is never worth breaking the page over.
+function readPref(): string | null {
+  try {
+    return globalThis.localStorage?.getItem(PREF_KEY) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function writePref(value: string): void {
+  try {
+    globalThis.localStorage?.setItem(PREF_KEY, value);
+  } catch {
+    // Preference simply does not persist.
+  }
+}
+
 /**
  * Looping theme audio (ravanahatta/sarangi + nagada — plan §6.5).
  * Drop the track at public/audio/theme.mp3; if absent, the toggle hides
@@ -21,7 +41,7 @@ export class AudioService {
 
   constructor() {
     if (this.isBrowser) {
-      this.enabled.set(localStorage.getItem('kp-audio') !== 'off');
+      this.enabled.set(readPref() !== 'off');
     }
     inject(DestroyRef).onDestroy(() => this.el?.pause());
   }
@@ -54,7 +74,7 @@ export class AudioService {
   async toggle(): Promise<void> {
     if (!this.isBrowser) return;
     this.enabled.update((v) => !v);
-    localStorage.setItem('kp-audio', this.enabled() ? 'on' : 'off');
+    writePref(this.enabled() ? 'on' : 'off');
 
     if (this.enabled()) {
       this.init();

@@ -42,27 +42,31 @@ Work in the package's own repository — each README there covers development an
 releasing (`npm run release`). Once a new version is on npm, pick it up here:
 
 ```bash
-npm i @code_with_sachin/ngx-gsap@latest
+pnpm add @code_with_sachin/ngx-gsap@latest
 ```
 
 To try unreleased changes in the site first, `npm run pack` in the package repo
-and install the tarball here (`npm i ../ngx-gsap/code_with_sachin-ngx-gsap-0.1.2.tgz`),
+and install the tarball here (`pnpm add ../ngx-gsap/code_with_sachin-ngx-gsap-0.1.2.tgz`),
 then reinstall from npm before committing.
 
 ## Commands
 
-```bash
-npm install
+The project uses **pnpm** (the version is pinned in `package.json` → `packageManager`).
+Dependency build scripts are allow-listed in `pnpm-workspace.yaml`.
 
-ng serve                                  # dev
-ng build                                  # production build (browser + server + prerender)
-npm run serve:ssr:kshatriya-portfolio     # run SSR server → http://localhost:4000
+```bash
+pnpm install
+
+pnpm start                                # dev → http://localhost:4300
+pnpm build                                # production build (browser + server + prerender)
+pnpm test                                 # unit tests (Vitest)
+pnpm serve:ssr:kshatriya-portfolio        # run SSR server → http://localhost:4000
 ```
 
 ## Deploy (Vercel)
 
 ```bash
-npm i -g vercel
+pnpm add -g vercel
 vercel        # first run: link the project, accept the Angular preset
 vercel --prod
 ```
