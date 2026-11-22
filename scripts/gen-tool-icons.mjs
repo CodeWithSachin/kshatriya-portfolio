@@ -1,124 +1,170 @@
 /**
- * Builds the icon sprite for the tools (Shastra) chapter:
+ * Fetches the tool logos for the Shastra chapter from theSVG (thesvg.org) and
+ * stores them in the repository, so the site never depends on that service at
+ * runtime:
  *
- *   public/img/tool-icons.svg             one <symbol> per tool, 24×24
- *   src/app/sections/tool-icons.data.ts   which tool names have an icon
+ *   public/img/tools/<tool>.svg           one file per tool, in its real colours
+ *   src/app/sections/tool-icons.data.ts   which tools have a logo
  *
- * Product marks come from simple-icons. Things that are concepts or have no
- * mark there (Signals, SSR, Lenis, motion.dev) get a plain line glyph drawn
- * here, never an imitation of someone's logo. The same goes for AWS.
+ * For each tool the variant drawn for dark backgrounds is used when theSVG has
+ * one (the cards are dark); otherwise the default. A logo that is plain black
+ * with no dark variant is flagged so the page can invert it.
  *
- * A tool is matched by the slug of its name ('Tailwind CSS' → 'tailwind-css'),
- * so a tool added later in the admin panel picks up an icon as soon as an
- * entry for its slug is added below. Until then the card shows its initials.
+ * Signals, SSR and Lenis are not products with a logo there. They get a plain
+ * line glyph drawn here, never an imitation of someone's mark.
  *
- *   node scripts/gen-tool-icons.mjs
+ * A tool is matched by the slug of its name ('Tailwind CSS' → 'tailwind-css').
+ * To give a new tool a logo, add its slug to LOGOS below and run this again.
+ * Until then its card shows its initials.
+ *
+ * The logos are trademarks of their owners, shown to identify the tools used.
+ * theSVG's licence for each file is recorded in the generated data file.
+ *
+ *   node scripts/gen-tool-icons.mjs      (needs network access)
  */
-import { writeFileSync } from 'node:fs';
-import * as simpleIcons from 'simple-icons';
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 
-/** Tool slug → simple-icons slug. */
-const BRAND = {
-  angular: 'angular',
-  'tailwind-css': 'tailwindcss',
-  typescript: 'typescript',
-  rxjs: 'reactivex',
-  gsap: 'gsap',
-  'webgl-ogl': 'webgl',
-  nestjs: 'nestjs',
-  'node-js': 'nodedotjs',
-  'express-js': 'express',
-  go: 'go',
-  react: 'react',
-  'next-js': 'nextdotjs',
-  postgresql: 'postgresql',
-  redis: 'redis',
-  mysql: 'mysql',
-  mongodb: 'mongodb',
-  firebase: 'firebase',
-  docker: 'docker',
-  'github-actions': 'githubactions',
-  k6: 'k6',
-  n8n: 'n8n',
-  supabase: 'supabase',
-  nx: 'nx',
-  vitest: 'vitest',
-  vercel: 'vercel',
-};
+const SOURCE = 'https://thesvg.org';
 
 /**
- * Brand colours that cannot be used as published on this site's dark cards:
- * the official value is black or near-black, so the mark would disappear.
- * Each is replaced by the colour that brand itself uses on dark backgrounds.
+ * Tool slug → theSVG slug. `variant` is preferred over 'dark' when given;
+ * `invert` overrides the automatic check for an all-black logo.
  */
-const ON_DARK = {
-  angular: '#DD0031',
-  nx: '#FFFFFF',
-  vercel: '#FFFFFF',
-  'next-js': '#FFFFFF',
-  'express-js': '#FFFFFF',
-  'webgl-ogl': '#CC0000',
+const LOGOS = {
+  angular: { icon: 'angular' },
+  typescript: { icon: 'typescript' },
+  rxjs: { icon: 'rxjs' },
+  'tailwind-css': { icon: 'tailwind-css' },
+  react: { icon: 'react' },
+  // A black disc with a white N: readable on a dark card only when inverted.
+  'next-js': { icon: 'nextdotjs', invert: true },
+  gsap: { icon: 'gsap' },
+  'motion-dev': { icon: 'motion' },
+  'webgl-ogl': { icon: 'webgl' },
+  'node-js': { icon: 'nodedotjs' },
+  nestjs: { icon: 'nestjs' },
+  'express-js': { icon: 'expressdotjs' },
+  go: { icon: 'go' },
+  postgresql: { icon: 'postgresql' },
+  redis: { icon: 'redis' },
+  mysql: { icon: 'mysql' },
+  mongodb: { icon: 'mongodb' },
+  firebase: { icon: 'firebase' },
+  supabase: { icon: 'supabase' },
+  nx: { icon: 'nx' },
+  docker: { icon: 'docker' },
+  aws: { icon: 'amazon-web-services' },
+  'github-actions': { icon: 'github-actions' },
+  k6: { icon: 'k6' },
+  n8n: { icon: 'n8n', variant: 'color' },
+  vitest: { icon: 'vitest' },
+  vercel: { icon: 'vercel' },
 };
 
-/** Colours for the glyphs, which have no brand value to read. */
-const GLYPH_COLOR = {
-  signals: '#DD0031', // Angular's, since these are Angular signals
-  ssr: '#F7F2E7',
-  'motion-dev': '#FFF312',
-  lenis: '#FF98A2',
-  aws: '#FF9900',
-};
-
-/** Tool slug → line glyph (24×24, stroked). */
-const GLYPH = {
-  // A value changing over time.
-  signals: '<path d="M2 12h3.5l2.5-7 4 14 3-9 1.5 2H22"/>',
+/** Tool slug → line glyph (24×24) and the colour it is drawn in. */
+const GLYPHS = {
+  // A value changing over time. Angular's red, since these are Angular signals.
+  signals: { color: '#DD0031', body: '<path d="M2 12h3.5l2.5-7 4 14 3-9 1.5 2H22"/>' },
   // A server answering a browser.
-  ssr: '<rect x="3" y="3.5" width="18" height="7" rx="1.5"/><rect x="3" y="13.5" width="18" height="7" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/>',
-  // An easing curve between two states.
-  'motion-dev':
-    '<path d="M4 19C12 19 12 5 20 5"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/>',
-  // A cloud. AWS is not in simple-icons, and its logo is not ours to redraw.
-  aws: '<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5 3.75 3.75 0 0 1 17.5 18Z"/>',
+  ssr: {
+    color: '#F7F2E7',
+    body: '<rect x="3" y="3.5" width="18" height="7" rx="1.5"/><rect x="3" y="13.5" width="18" height="7" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/>',
+  },
   // Scroll, smoothed.
-  lenis:
-    '<rect x="8" y="2.5" width="8" height="13" rx="4"/><path d="M12 6v3M5 20c2.3-2 4.7-2 7 0s4.7 2 7 0"/>',
+  lenis: {
+    color: '#FF98A2',
+    body: '<rect x="8" y="2.5" width="8" height="13" rx="4"/><path d="M12 6v3M5 20c2.3-2 4.7-2 7 0s4.7 2 7 0"/>',
+  },
 };
 
-const bySlug = new Map(
-  Object.values(simpleIcons)
-    .filter((icon) => icon && icon.slug)
-    .map((icon) => [icon.slug, icon]),
+async function get(path, as = 'text') {
+  const response = await fetch(SOURCE + path, { signal: AbortSignal.timeout(20000) });
+  if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+  return response[as]();
+}
+
+/**
+ * These files come from the internet and end up served by the site, so refuse
+ * anything that could run or phone home: scripts, event handlers, embedded
+ * HTML, and references to anything outside the file itself.
+ */
+function assertInert(svg, name) {
+  const problems = [
+    [/<script/i, 'a <script>'],
+    [/\son\w+\s*=/i, 'an event handler'],
+    [/<foreignObject/i, 'a <foreignObject>'],
+    [/(?:href|src)\s*=\s*["'](?!#)/i, 'an external reference'],
+    [/url\(\s*["']?(?!#)/i, 'an external url()'],
+    [/<!ENTITY|<!DOCTYPE[^>]*\[/i, 'an entity declaration'],
+  ].filter(([pattern]) => pattern.test(svg));
+  if (problems.length) {
+    throw new Error(`${name}: refusing a file with ${problems.map(([, what]) => what).join(', ')}`);
+  }
+  if (!/^\s*(?:<\?xml[^>]*>\s*)?<svg[\s>]/i.test(svg)) throw new Error(`${name}: not an SVG`);
+}
+
+/** True when every colour in the file is near-black: it would vanish on a dark card. */
+function isAllDark(svg) {
+  if (/currentColor|<(?:linear|radial)Gradient/i.test(svg)) return false;
+  const colors = [
+    ...svg.matchAll(/(?:fill|stroke|stop-color)\s*[=:]\s*["']?(#[0-9a-f]{3,8})\b/gi),
+  ].map(([, hex]) => hex);
+  // No colour stated at all means the SVG default, which is black.
+  if (colors.length === 0) return true;
+  return colors.every((hex) => {
+    const full = hex.length === 4 ? [...hex.slice(1)].map((c) => c + c).join('') : hex.slice(1, 7);
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b < 60;
+  });
+}
+
+const index = await get('/api/icons-full.json', 'json');
+const entries = new Map(
+  (Array.isArray(index) ? index : index.icons).map((icon) => [icon.slug, icon]),
 );
 
-const symbols = [
-  ...Object.entries(BRAND).map(([id, slug]) => {
-    const icon = bySlug.get(slug);
-    if (!icon) throw new Error(`simple-icons has no "${slug}" (for ${id})`);
-    return `<symbol id="${id}" viewBox="0 0 24 24"><path fill="currentColor" d="${icon.path}"/></symbol>`;
-  }),
-  ...Object.entries(GLYPH).map(
-    ([id, body]) =>
-      `<symbol id="${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${body}</symbol>`,
-  ),
-];
+const outDir = new URL('../public/img/tools/', import.meta.url);
+mkdirSync(outDir, { recursive: true });
+for (const file of readdirSync(outDir)) rmSync(new URL(file, outDir));
 
-const sprite = `<svg xmlns="http://www.w3.org/2000/svg">\n${symbols.join('\n')}\n</svg>\n`;
-writeFileSync(new URL('../public/img/tool-icons.svg', import.meta.url), sprite);
+const icons = {};
 
-const colors = Object.fromEntries(
-  [
-    ...Object.entries(BRAND).map(([id, slug]) => [id, ON_DARK[id] ?? `#${bySlug.get(slug).hex}`]),
-    ...Object.entries(GLYPH_COLOR),
-  ].sort(([a], [b]) => a.localeCompare(b)),
-);
-const ids = Object.keys(colors);
+for (const [tool, { icon, variant, invert }] of Object.entries(LOGOS)) {
+  const entry = entries.get(icon);
+  if (!entry) throw new Error(`theSVG has no icon "${icon}" (for ${tool})`);
+  const chosen = [variant, 'dark', 'default'].find((name) => name && entry.variants[name]);
+  const svg = await get(entry.variants[chosen]);
+  assertInert(svg, `${icon}/${chosen}`);
+  writeFileSync(new URL(`${tool}.svg`, outDir), svg.trim() + '\n');
+  icons[tool] = {
+    invert: invert ?? isAllDark(svg),
+    source: `${icon}/${chosen}`,
+    license: entry.license,
+  };
+}
+
+for (const [tool, { color, body }] of Object.entries(GLYPHS)) {
+  writeFileSync(
+    new URL(`${tool}.svg`, outDir),
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${body}</svg>\n`,
+  );
+  icons[tool] = { invert: false, source: 'drawn for this site', license: 'own work' };
+}
+
+const sorted = Object.fromEntries(Object.entries(icons).sort(([a], [b]) => a.localeCompare(b)));
 writeFileSync(
   new URL('../src/app/sections/tool-icons.data.ts', import.meta.url),
   `// Generated by scripts/gen-tool-icons.mjs. Do not edit by hand.\n` +
-    `/**\n * Symbol ids present in public/img/tool-icons.svg, each with the colour its\n` +
-    ` * mark takes on hover: the brand's own, as it appears on a dark background.\n */\n` +
-    `export const TOOL_ICON_COLORS: Readonly<Record<string, string>> = ${JSON.stringify(colors, null, 2)};\n`,
+    `/**\n * Tools that have a logo at public/img/tools/<slug>.svg.\n` +
+    ` * \`invert\`: the logo is plain black and has to be inverted on the dark cards.\n` +
+    ` * \`source\` and \`license\` record where each file came from (theSVG, thesvg.org).\n */\n` +
+    `export const TOOL_ICONS: Readonly<\n  Record<string, { invert: boolean; source: string; license: string }>\n> = ${JSON.stringify(sorted, null, 2)};\n`,
 );
 
-console.log(`tool-icons.svg: ${ids.length} icons, ${(sprite.length / 1024).toFixed(1)} KB`);
+const inverted = Object.entries(icons)
+  .filter(([, icon]) => icon.invert)
+  .map(([tool]) => tool);
+console.log(
+  `${Object.keys(icons).length} tool icons written` +
+    (inverted.length ? `; inverted: ${inverted.join(', ')}` : ''),
+);
