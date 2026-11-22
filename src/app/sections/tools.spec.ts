@@ -36,6 +36,18 @@ describe('Tools', () => {
     expect(filterButton('ALL').getAttribute('aria-pressed')).toBe('false');
   });
 
+  it('gives every tool its mark from the sprite', () => {
+    const marks = [...host.querySelectorAll('li')].map((li) =>
+      li.querySelector('use')?.getAttribute('href'),
+    );
+    expect(marks.length).toBe(SEED_TOOLS.length);
+    expect(marks.every(Boolean)).toBe(true);
+    expect(marks[0]).toBe('img/tool-icons.svg#angular');
+    expect(marks).toContain('img/tool-icons.svg#tailwind-css');
+    expect(marks).toContain('img/tool-icons.svg#webgl-ogl');
+    expect(marks).toContain('img/tool-icons.svg#motion-dev');
+  });
+
   it('names the projects a tool was used on', () => {
     const gsap = [...host.querySelectorAll('li')].find(
       (li) => li.querySelector('h3')?.textContent?.trim() === 'GSAP',

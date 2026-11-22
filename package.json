@@ -14,7 +14,8 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "db:seed-sql": "node --no-warnings scripts/gen-seed-sql.mjs",
-    "gen:map": "node --no-warnings scripts/gen-map.mjs"
+    "gen:map": "node --no-warnings scripts/gen-map.mjs",
+    "gen:icons": "node --no-warnings scripts/gen-tool-icons.mjs"
   },
   "private": true,
   "packageManager": "pnpm@12.21.0",
@@ -60,6 +61,7 @@
     "png-to-ico": "^3.0.2",
     "prettier": "^3.10.1",
     "sharp": "^0.35.5",
+    "simple-icons": "^16.38.0",
     "topojson-client": "^3.1.0",
     "typescript": "~6.0",
     "typescript-eslint": "^8.73.0",

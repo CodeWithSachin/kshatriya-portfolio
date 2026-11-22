@@ -3,12 +3,25 @@ import { HoverSpringDirective, InViewDirective } from '@code_with_sachin/ngx-mot
 import { TOOL_CATEGORIES, ToolCategory } from '../content/models';
 import { chapterNumeral } from '../core/chapters';
 import { ContentService } from '../core/content.service';
+import { TOOL_ICON_IDS } from './tool-icons.data';
+
+/** 'Tailwind CSS' → 'tailwind-css', the id of its symbol in the icon sprite. */
+export function toolSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
 
 type Filter = 'All' | ToolCategory;
 
 /**
  * शस्त्र SHASTRA — the armoury. The tools I work with, filterable by kind, each
  * showing the projects it was actually used on.
+ *
+ * Every card carries its tool's mark in the bottom-right corner, drawn from a
+ * single sprite in one colour so sixteen logos read as one set. A tool with no
+ * icon yet (one added later in the admin panel) shows its initials instead.
  */
 @Component({
   selector: 'app-tools',
@@ -53,7 +66,7 @@ type Filter = 'All' | ToolCategory;
             ngxHoverSpring
             [scale]="1.02"
             [lift]="-4"
-            class="tile flex flex-col gap-3 rounded-2xl border border-ivory/12 bg-ink-soft p-6 transition-colors hover:border-sindoor-500/50"
+            class="tile group relative flex min-h-44 flex-col gap-3 overflow-hidden rounded-2xl border border-ivory/12 bg-ink-soft p-6 transition-colors hover:border-sindoor-500/50"
           >
             <div class="flex items-baseline justify-between gap-3">
               <h3 class="font-display text-2xl leading-tight">{{ tool.name }}</h3>
@@ -63,10 +76,28 @@ type Filter = 'All' | ToolCategory;
             </div>
             <p class="font-body text-sm text-ivory/55">{{ tool.note }}</p>
             @if (tool.usedIn.length) {
-              <p class="mt-auto pt-2 font-body text-[11px] text-kesariya-300/80">
+              <p class="mt-auto pr-14 pt-2 font-body text-[11px] text-kesariya-300/80">
                 <span class="tracking-[0.25em] text-ivory/30">USED ON</span>
                 {{ tool.usedIn.join(' · ') }}
               </p>
+            }
+
+            <!-- the tool's mark, bottom right -->
+            @if (tool.icon; as icon) {
+              <svg
+                class="mark absolute bottom-5 right-5 size-10 text-ivory/25 transition-all duration-500 group-hover:scale-110 group-hover:text-kesariya-300"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <use [attr.href]="'img/tool-icons.svg#' + icon" />
+              </svg>
+            } @else {
+              <span
+                class="mark absolute bottom-5 right-5 flex size-10 items-center justify-center rounded-full border border-ivory/20 font-display text-sm text-ivory/35 transition-colors duration-500 group-hover:border-kesariya-300 group-hover:text-kesariya-300"
+                aria-hidden="true"
+              >
+                {{ tool.initials }}
+              </span>
             }
           </li>
         }
@@ -81,15 +112,23 @@ export class Tools {
   protected readonly filters: Filter[] = ['All', ...TOOL_CATEGORIES];
   protected readonly filter = signal<Filter>('All');
 
-  /** Each tool with the titles of the projects whose stack names it. */
+  /** Each tool with its icon and the titles of the projects whose stack names it. */
   private readonly tools = computed(() => {
     const projects = this.content.projects();
-    return this.content.tools().map((tool) => ({
-      ...tool,
-      usedIn: projects
-        .filter((project) => project.stack.includes(tool.name))
-        .map((project) => project.title),
-    }));
+    return this.content.tools().map((tool) => {
+      const slug = toolSlug(tool.name);
+      return {
+        ...tool,
+        icon: TOOL_ICON_IDS.has(slug) ? slug : null,
+        initials: tool.name
+          .replace(/[^A-Za-z0-9]/g, '')
+          .slice(0, 2)
+          .toUpperCase(),
+        usedIn: projects
+          .filter((project) => project.stack.includes(tool.name))
+          .map((project) => project.title),
+      };
+    });
   });
 
   protected readonly visible = computed(() => {
