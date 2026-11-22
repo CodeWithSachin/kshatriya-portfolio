@@ -276,6 +276,29 @@ export const SEED_SITE_CONTENT: SiteContent = {
     },
     { value: '∞', suffix: '', label: 'Cups of Chai', note: 'Fueled by kadak chai & deadlines.' },
   ],
+  journey: [
+    {
+      dev: 'मुंबई',
+      kicker: 'CHAPTER · ONE',
+      name: 'MUMBAI',
+      tag: 'WHERE IT BEGAN',
+      body: 'Mumbai taught me hunger. Iconicsoft — web presence, R&D, small screens, long locals. The first commits looked like prayers.',
+    },
+    {
+      dev: 'बेंगलुरु',
+      kicker: 'CHAPTER · TWO',
+      name: 'BENGALURU',
+      tag: 'THE FORGE · HOME BASE',
+      body: 'Bengaluru opened the room. Miles Education — four roles in four years: LMS, ATS, then a ground-up SSR platform. I didn’t just learn the stack — I learned the tempo. This is still where I work.',
+    },
+    {
+      dev: 'सेवा',
+      kicker: 'THE AUDIENCE',
+      name: 'BUILT HERE, SERVED THERE',
+      tag: 'BENGALURU → UNITED STATES',
+      body: 'I’ve never worked in the US — I build for it, from Bengaluru. 70,000+ CPA professionals, NASBA compliance, cinematic masterclasses. Their standards became my baseline.',
+    },
+  ],
   contact: {
     email: 'sachinnnsingh0510@gmail.com',
     calLink: 'devil-oper/15min',

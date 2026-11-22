@@ -59,22 +59,19 @@ White = near (face), black = far. No prompt needed.
 > with gold inlay, long curved blade with a thin red light streak along the edge. Same
 > LIGHTING sentence. --ar 3:8 --style raw
 
-## 4 · Journey masks (3)
+## 4 · Journey map
 
-| Spec  | Value                                                                                       |
-| ----- | ------------------------------------------------------------------------------------------- |
-| Files | `public/img/mask-ganesha.webp`, `mask-nandi.webp`, `mask-eagle.webp` — 1200×1600 (3:4), q80 |
-| Code  | `src/app/sections/journey.ts` — `srcs` array                                                |
+The journey chapter draws a real map, generated rather than illustrated:
 
-One template, three subjects — keep the LIGHTING sentence identical so the morph feels like
-one sculpture changing:
+```bash
+node scripts/gen-map.mjs
+```
 
-> Museum-grade sculptural bust portrait of **[SUBJECT]**, centered, chest-up, facing camera.
-> Carved obsidian-and-gold treatment, fine surface detail. Same LIGHTING sentence. --ar 3:4 --style raw
-
-- [SUBJECT 1 — Mumbai]: "Lord Ganesha with an ornate crown, one broken tusk (ekadanta), trunk sweeping left, red tilak"
-- [SUBJECT 2 — Bengaluru]: "Nandi the sacred bull, polished black basalt like the Basavanagudi temple idol, garland of red flowers, bronze temple bell"
-- [SUBJECT 3 — USA]: "a bald eagle, white head feathers rendered like carved marble, golden beak and eye"
+It projects Natural Earth coastlines (`world-atlas`, via `d3-geo`) once at build
+time and writes `public/img/map-world.svg`, `public/img/map-south-asia.svg` and
+`src/app/sections/journey-map.data.ts` (cities, US points, route, arcs, frames).
+Re-run it after changing a city or the projection. Only coastlines are drawn; no
+country borders appear anywhere.
 
 ## 5 · Theme audio
 
@@ -109,7 +106,6 @@ Royalty-free alternative: search Pixabay Music / Artlist for "Rajasthani cinemat
 | 2   | Bandhgala portrait | `img/portrait-modern.webp`  | `app.html` srcB + `preload.service.ts`     |
 | 3   | Depth map          | `img/portrait-depth.webp`   | `app.html` srcDepth + `preload.service.ts` |
 | 4   | Talwar fist        | `img/talwar.webp`           | `sections/slash.ts` img src                |
-| 7   | Masks ×3           | `img/mask-*.webp`           | `sections/journey.ts` srcs                 |
 | 8   | Audio              | `audio/theme.mp3`           | none                                       |
 
 After each swap: `npx ng build` and scroll the chapter. Delete the replaced `.svg`

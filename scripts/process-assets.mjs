@@ -25,9 +25,6 @@ const stills = [
   ['portrait-modern 1.png', 'img/portrait-modern.webp', 1600],
   ['portrait-depth.png', 'img/portrait-depth.webp', 1600],
   ['talwar 1.png', 'img/talwar.webp', 900],
-  ['mask-ganesha 1.png', 'img/mask-ganesha.webp', 1400],
-  ['mask-nandi 1.png', 'img/mask-nandi.webp', 1400],
-  ['mask-eagle 1.png', 'img/mask-eagle.webp', 1400],
 ];
 
 for (const [from, to, maxW] of stills) {

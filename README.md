@@ -6,15 +6,15 @@ Full analysis, theme transposition, and build phases: **[docs/REBUILD-PLAN.md](d
 
 ## Stack
 
-| Layer                              | Tech                                                                                    |
-| ---------------------------------- | --------------------------------------------------------------------------------------- |
-| Framework                          | Angular v22 (zoneless, OnPush default, SSR + prerender)                                 |
-| Styling                            | Tailwind CSS v4 (`@theme` design tokens in `src/styles.css`)                            |
-| Scroll cinematics                  | GSAP 3 + ScrollTrigger + SplitText, Lenis — wrapped in **`@code_with_sachin/ngx-gsap`** |
-| Micro-interactions                 | motion.dev — wrapped in **`@code_with_sachin/ngx-motion`**                              |
-| QR codes                           | own encoder + SVG renderer — **`@code_with_sachin/ngx-style-qr`**                       |
-| Video playback                     | Video.js 10 custom elements — wrapped in **`@code_with_sachin/ngx-video-js`**           |
-| WebGL (hero portrait, mask morphs) | OGL (to be added per plan Phase 2/6)                                                    |
+| Layer                 | Tech                                                                                    |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Framework             | Angular v22 (zoneless, OnPush default, SSR + prerender)                                 |
+| Styling               | Tailwind CSS v4 (`@theme` design tokens in `src/styles.css`)                            |
+| Scroll cinematics     | GSAP 3 + ScrollTrigger + SplitText, Lenis — wrapped in **`@code_with_sachin/ngx-gsap`** |
+| Micro-interactions    | motion.dev — wrapped in **`@code_with_sachin/ngx-motion`**                              |
+| QR codes              | own encoder + SVG renderer — **`@code_with_sachin/ngx-style-qr`**                       |
+| Video playback        | Video.js 10 custom elements — wrapped in **`@code_with_sachin/ngx-video-js`**           |
+| WebGL (hero portrait) | OGL                                                                                     |
 
 ## Workspace
 

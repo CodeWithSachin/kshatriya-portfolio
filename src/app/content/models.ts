@@ -92,6 +92,16 @@ export interface ContactLink {
   note: string;
 }
 
+/** One movement of the journey chapter. */
+export interface JourneyAct {
+  /** Devanagari kicker. */
+  dev: string;
+  kicker: string;
+  name: string;
+  tag: string;
+  body: string;
+}
+
 /** Free-form site copy, stored as one keyed JSON document per block. */
 export interface SiteContent {
   about: {
@@ -100,6 +110,8 @@ export interface SiteContent {
     specs: SpecRow[];
   };
   numbers: NumberStat[];
+  /** Exactly three: Mumbai, Bengaluru, and the audience served from there. */
+  journey: JourneyAct[];
   contact: {
     email: string;
     /** cal.com link, e.g. "devil-oper/15min". */

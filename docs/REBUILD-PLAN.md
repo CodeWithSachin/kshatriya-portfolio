@@ -8,7 +8,9 @@ Goal: recreate the same cinematic chapter-scroll experience as **your** portfoli
 > §1–4 describe the **original site as analyzed** (its Japanese layer intact — that's the factual reference). §4.5 maps every cultural element to its Rajput/Sanskrit counterpart; §5–10 plan **your** build.
 
 > **Since this plan was written:** the Navarasa (tiger) and Drishti (eye) chapters were
-> removed from the site. Their rows below are kept as the record of the original design.
+> removed from the site, and the journey chapter's three masks were replaced by a real map
+> (Mumbai → Bengaluru → the audience in the United States). The rows below are kept as the
+> record of the original design.
 
 ---
 
