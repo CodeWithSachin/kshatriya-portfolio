@@ -85,10 +85,10 @@ describe('ContentService', () => {
   it('finds a project by slug and returns undefined for an unknown one', async () => {
     const { content, settle } = setup(null);
     await settle();
-    const slug = content.project(signal('bodh'));
+    const slug = content.project(signal('creadex'));
     const missing = content.project(signal('nope'));
 
-    expect(slug()?.title).toBe('Bodh');
+    expect(slug()?.title).toBe('Creadex');
     expect(missing()).toBeUndefined();
   });
 });

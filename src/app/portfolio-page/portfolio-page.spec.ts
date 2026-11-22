@@ -56,8 +56,6 @@ describe('PortfolioPage', () => {
       '/projects/creadex',
       '/projects/wave-connect',
       '/projects/catch-the-drop',
-      '/projects/wave-university',
-      '/projects/bodh',
     ]);
   });
 

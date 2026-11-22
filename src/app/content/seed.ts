@@ -72,11 +72,7 @@ export const SEED_PACKAGES: PackageInfo[] = [
   },
 ];
 
-/**
- * Projects. The first four are written from the résumé and are factual; Wave
- * University and Bodh are not on it and still carry placeholder copy
- * (`draft: true` shows a notice on their pages).
- */
+/** Projects, written from the résumé. */
 export const SEED_PROJECTS: Project[] = [
   {
     slug: 'miles-masterclass',
@@ -171,47 +167,6 @@ export const SEED_PROJECTS: Project[] = [
     gallery: [],
     draft: false,
     sort: 3,
-  },
-  {
-    slug: 'wave-university',
-    dev: 'विद्या',
-    title: 'Wave University',
-    status: 'COMING SOON',
-    url: '',
-    blurb:
-      'The learning surface of the Wave platform: cohorts, curricula and progress, tenant-aware end to end.',
-    tags: ['Angular', 'LMS', 'Multi-tenant'],
-    role: 'Frontend engineering',
-    period: 'In progress',
-    problem:
-      'Institutions on the Wave platform need to run cohorts, publish curricula and follow progress, each inside its own tenant.',
-    approach:
-      'A learning surface that is tenant-aware end to end, so cohorts, curricula and progress never leak between institutions.',
-    results: [],
-    stack: ['Angular', 'TypeScript'],
-    gallery: [],
-    draft: true,
-    sort: 4,
-  },
-  {
-    slug: 'bodh',
-    dev: 'बोध',
-    title: 'Bodh',
-    status: 'COMING SOON',
-    url: '',
-    blurb:
-      'Multi-tenant knowledge and assessment engine — one deployment, many institutions, isolated data.',
-    tags: ['Multi-tenant', 'Platform'],
-    role: 'Frontend engineering',
-    period: 'In progress',
-    problem:
-      'Many institutions want the same knowledge and assessment tooling without sharing a database or a deployment bill.',
-    approach: 'One deployment serving many institutions, with each tenant’s data kept isolated.',
-    results: [],
-    stack: ['Angular', 'TypeScript'],
-    gallery: [],
-    draft: true,
-    sort: 5,
   },
 ];
 

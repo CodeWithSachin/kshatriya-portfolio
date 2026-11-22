@@ -7,7 +7,7 @@ import { environment } from '../../environments/environment';
 export interface PageMeta {
   title: string;
   description: string;
-  /** Site-relative path, e.g. '/projects/bodh'. */
+  /** Site-relative path, e.g. '/projects/creadex'. */
   path: string;
 }
 

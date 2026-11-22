@@ -38,7 +38,7 @@ describe('ProjectPage', () => {
       a.getAttribute('href'),
     );
 
-    expect(links).toEqual(['/projects/bodh', '/projects/creadex']);
+    expect(links).toEqual(['/projects/catch-the-drop', '/projects/creadex']);
   });
 
   it('labels a GitHub link as source, not as a live site', async () => {
