@@ -225,8 +225,12 @@ const CONTROL_GROUPS: { label: string; keys: (keyof VideoControls)[] }[] = [
   template: `
     <div class="rounded-2xl border border-ivory/10 p-4 sm:p-6 md:p-8">
       <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
-        <!-- Preview -->
-        <div class="flex min-w-0 flex-col gap-4 sticky top-20">
+        <!--
+          Preview. It follows the scroll only in the two-column layout (lg and
+          up), where it sits beside the controls. In one column it would stick
+          on top of the controls scrolling up underneath it.
+        -->
+        <div class="flex min-w-0 flex-col gap-4 lg:sticky lg:top-24">
           <div
             [style.--media-accent-color]="accent()"
             [style.--media-border-radius]="radius() + 'px'"
