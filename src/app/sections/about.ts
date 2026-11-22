@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular
 import gsap from 'gsap';
 import { ScrubTimelineDirective } from '@code_with_sachin/ngx-gsap';
 import { InViewDirective } from '@code_with_sachin/ngx-motion';
+import { chapterIndex, chapterNumeral } from '../core/chapters';
 
 /**
- * CH 03 · ABOUT — "I AM STILL ALIVE." (जीवितोऽस्मि)
+ * ABOUT — "I AM STILL ALIVE." (जीवितोऽस्मि)
  * Giant sindoor outline headline, bio + dotted spec table, and the Mewar
  * Suryavansha sun crest crossfading sketch → filled as the section scrolls
  * (plan §3 CH 02 / §4.5).
@@ -46,14 +47,16 @@ import { InViewDirective } from '@code_with_sachin/ngx-motion';
       <span
         class="text-stroke pointer-events-none absolute right-6 top-16 z-0 font-display text-[22vw] leading-none opacity-20 md:text-[14vw]"
         aria-hidden="true"
-        >03</span
+        >{{ index }}</span
       >
 
       <div class="relative z-10">
         <p
           class="mb-10 flex items-baseline justify-between text-[10px] tracking-[0.35em] text-sindoor-300"
         >
-          <span>३ · ABOUT</span>
+          <span
+            ><span class="font-devanagari" lang="sa">{{ numeral }}</span> · ABOUT</span
+          >
           <span class="text-ivory/40">
             V.S. 2083 ·
             <span class="font-devanagari text-sm text-kesariya-500" lang="sa">जीवितोऽस्मि</span>
@@ -114,6 +117,9 @@ import { InViewDirective } from '@code_with_sachin/ngx-motion';
 })
 export class About {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  protected readonly numeral = chapterNumeral('about');
+  protected readonly index = chapterIndex('about');
 
   protected readonly specs = [
     { label: 'LOCATION', value: 'Bengaluru · India', sa: 'भारत', dot: false },

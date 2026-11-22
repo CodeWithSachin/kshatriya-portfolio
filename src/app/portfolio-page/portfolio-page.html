@@ -7,7 +7,7 @@
 <app-chapter-rail [chapters]="chapters" />
 <app-audio-toggle />
 
-<!-- CH 00 · HERO — portrait shader: hover reveals bandhgala under the warrior -->
+<!-- HERO — portrait shader: hover reveals bandhgala under the warrior -->
 <section
   id="hero"
   class="grain relative flex min-h-screen flex-col justify-between overflow-hidden bg-ink px-6 pb-10 pt-28 md:px-16"
@@ -71,7 +71,7 @@
   </footer>
 </section>
 
-<!-- CH 01 · MANIFESTO (split-reveal scrub) -->
+<!-- MANIFESTO (split-reveal scrub) -->
 <section id="manifesto" class="grain relative bg-ink px-6 py-40 md:px-16">
   <p class="mb-10 text-[10px] tracking-[0.35em] text-sindoor-300">
     — MANIFESTO · SO… WHY WILL YOU HIRE ME?
@@ -90,16 +90,17 @@
   </p>
 </section>
 
-<!-- CH 01.5 · THE SLASH — pinned Gita 2.3 cinematic -->
+<!-- THE SLASH — pinned Gita 2.3 cinematic -->
 <app-slash />
 
-<!-- CH 03 · ABOUT — जीवितोऽस्मि -->
+<!-- ABOUT — जीवितोऽस्मि -->
 <app-about />
 
-<!-- CH 04 · सङ्ख्या · BY THE NUMBERS -->
+<!-- सङ्ख्या · BY THE NUMBERS -->
 <section id="numbers" class="bg-ivory px-6 py-32 text-ink md:px-16">
   <p class="mb-14 text-[10px] tracking-[0.35em] text-sindoor-700">
-    ४ · <span class="font-devanagari" lang="sa">सङ्ख्या</span> · BY THE NUMBERS — TALLIED SO FAR
+    <span class="font-devanagari" lang="sa">{{ numeral('numbers') }} · सङ्ख्या</span> · BY THE NUMBERS
+    — TALLIED SO FAR
   </p>
   <div
     class="grid grid-cols-1 divide-y divide-ink/10 border border-ink/10 sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0"
@@ -127,11 +128,11 @@
   </div>
 </section>
 
-<!-- CH 05 · संहिता SAMHITA — published packages, each with a live docs page -->
+<!-- संहिता SAMHITA — published packages, each with a live docs page -->
 <section id="packages" class="grain relative bg-ink px-6 py-32 md:px-16">
   <p class="mb-4 text-[10px] tracking-[0.35em] text-sindoor-300">
-    ५ · <span class="font-devanagari" lang="sa">संहिता</span> · OPEN SOURCE — SHIPPED &amp;
-    DOCUMENTED
+    <span class="font-devanagari" lang="sa">{{ numeral('packages') }} · संहिता</span> · OPEN SOURCE —
+    SHIPPED &amp; DOCUMENTED
   </p>
   <h2
     ngxSplitReveal
@@ -189,10 +190,11 @@
   </div>
 </section>
 
-<!-- CH 06 · निर्माण NIRMANA — case studies, skeletons until they are written -->
+<!-- निर्माण NIRMANA — case studies, skeletons until they are written -->
 <section id="projects" class="bg-ivory px-6 py-32 text-ink md:px-16">
   <p class="mb-4 text-[10px] tracking-[0.35em] text-sindoor-700">
-    ६ · <span class="font-devanagari" lang="sa">निर्माण</span> · PROJECTS — IN THE FORGE
+    <span class="font-devanagari" lang="sa">{{ numeral('projects') }} · निर्माण</span> · PROJECTS —
+    IN THE FORGE
   </p>
   <h2 class="max-w-3xl font-display text-5xl md:text-7xl">Shipped, and what is next</h2>
   <p class="mt-6 max-w-xl font-body text-ink/55">
@@ -265,16 +267,10 @@
   </div>
 </section>
 
-<!-- CH 07 · NAVARASA — how I work, 32-frame tiger scrub -->
-<app-navarasa />
-
-<!-- CH 06 · भूमि THE JOURNEY — three lands, three masks -->
+<!-- भूमि THE JOURNEY — three lands, three masks -->
 <app-journey />
 
-<!-- CH 07 · DRISHTI — inspirations, 32-frame eye scrub -->
-<app-drishti />
-
-<!-- CH 07 · CTA marquee -->
+<!-- CTA marquee -->
 <section id="cta" class="grain relative overflow-hidden bg-ink py-32">
   <div ngxMarquee [speed]="120" class="font-display text-[8vw] leading-none">
     <span class="text-stroke mx-8">SO NOW IS THE TIME</span>
@@ -296,19 +292,22 @@
   </div>
 </section>
 
-<!-- CH 09 · संवाद · BOOK A CALL + संपर्क · CONTACT -->
+<!-- संवाद · BOOK A CALL + संपर्क · CONTACT -->
 <section id="contact" class="grain relative bg-ink px-6 py-32 md:px-16">
   <span
     class="text-stroke pointer-events-none absolute right-6 top-16 font-display text-[20vw] leading-none opacity-15 md:text-[12vw]"
     aria-hidden="true"
-    >09</span
+    >{{ index('contact') }}</span
   >
 
   <div class="relative mb-28">
     <p
       class="mb-12 flex items-baseline justify-between text-[10px] tracking-[0.35em] text-sindoor-300"
     >
-      <span>९ · <span class="font-devanagari text-sm" lang="sa">संवाद</span> · BOOK A CALL</span>
+      <span
+        ><span class="font-devanagari text-sm" lang="sa">{{ numeral('contact') }} · संवाद</span> ·
+        BOOK A CALL</span
+      >
       <span class="text-ivory/40">PICK A TIME</span>
     </p>
     <h2 class="text-center font-display text-5xl leading-[0.9] text-ivory md:text-8xl">

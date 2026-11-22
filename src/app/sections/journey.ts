@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } fro
 import gsap from 'gsap';
 import { ScrubTimelineDirective } from '@code_with_sachin/ngx-gsap';
 import { MaskMorph } from '../shared/mask-morph';
+import { chapterNumeral } from '../core/chapters';
 import { ViewportService } from '../core/viewport.service';
 
 interface Land {
@@ -15,7 +16,7 @@ interface Land {
 }
 
 /**
- * CH 06 · भूमि THE JOURNEY — three lands, three masks (plan §3 CH 05).
+ * भूमि THE JOURNEY — three lands, three masks (plan §3 CH 05).
  * Sticky 400vh stage: the mask morphs Ganesha → Nandi → Eagle with a
  * glitch dissolve while land texts swap sides; red hairline tracks progress.
  */
@@ -44,7 +45,7 @@ interface Land {
           class="absolute inset-x-0 top-0 z-20 flex items-baseline justify-between px-6 py-5 text-[10px] tracking-[0.35em] text-sindoor-300 md:px-16"
         >
           <span>
-            ६ · <span class="font-devanagari text-sm" lang="sa">भूमि</span> · THE JOURNEY
+            <span class="font-devanagari text-sm" lang="sa">{{ numeral }} · भूमि</span> · THE JOURNEY
           </span>
           <span class="text-ivory/40">THREE LANDS · THREE MASKS</span>
         </header>
@@ -92,6 +93,8 @@ export class Journey {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly morph = viewChild.required(MaskMorph);
   protected readonly vp = inject(ViewportService);
+
+  protected readonly numeral = chapterNumeral('journey');
 
   protected readonly lands: Land[] = [
     {

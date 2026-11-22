@@ -15,17 +15,16 @@ import {
   PressDirective,
 } from '@code_with_sachin/ngx-motion';
 import { AudioService } from '../core/audio.service';
+import { CHAPTERS, chapterIndex, chapterNumeral } from '../core/chapters';
 import { PreloadService } from '../core/preload.service';
 import { AudioToggle } from '../layout/audio-toggle';
-import { ChapterRail, Chapter } from '../layout/chapter-rail';
+import { ChapterRail } from '../layout/chapter-rail';
 import { Header } from '../layout/header';
 import { MenuOverlay, MenuLink } from '../layout/menu-overlay';
 import { Preloader } from '../layout/preloader';
 import { DOCS_BASE, PACKAGES } from '../docs/packages';
 import { About } from '../sections/about';
-import { Drishti } from '../sections/drishti';
 import { Journey } from '../sections/journey';
-import { Navarasa } from '../sections/navarasa';
 import { Slash } from '../sections/slash';
 import { CalEmbed } from '../shared/cal-embed';
 import { PortraitShader } from '../shared/portrait-shader';
@@ -43,9 +42,7 @@ import { PortraitShader } from '../shared/portrait-shader';
     CalEmbed,
     Slash,
     About,
-    Navarasa,
     Journey,
-    Drishti,
     MarqueeDirective,
     CountUpDirective,
     SplitRevealDirective,
@@ -61,20 +58,9 @@ export class PortfolioPage {
   protected readonly entered = signal(false);
   protected readonly menuOpen = signal(false);
 
-  protected readonly chapters: Chapter[] = [
-    { id: 'hero', dev: '०', label: 'HERO' },
-    { id: 'manifesto', dev: '१', label: 'MANIFESTO' },
-    { id: 'slash', dev: '२', label: 'KSHATRA' },
-    { id: 'about', dev: '३', label: 'ABOUT' },
-    { id: 'numbers', dev: '४', label: 'SANKHYA' },
-    { id: 'packages', dev: '५', label: 'SAMHITA' },
-    { id: 'projects', dev: '६', label: 'NIRMANA' },
-    { id: 'navarasa', dev: '७', label: 'NAVARASA' },
-    { id: 'journey', dev: '८', label: 'BHUMI' },
-    { id: 'drishti', dev: '९', label: 'DRISHTI' },
-    { id: 'cta', dev: '१०', label: 'INVITE' },
-    { id: 'contact', dev: '११', label: 'SAMPARK' },
-  ];
+  protected readonly chapters = CHAPTERS;
+  protected readonly numeral = chapterNumeral;
+  protected readonly index = chapterIndex;
 
   protected readonly menuLinks: MenuLink[] = [
     { id: 'hero', label: 'HOME', dev: '०', index: '00' },

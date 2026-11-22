@@ -37,3 +37,20 @@ if (typeof document !== 'undefined' && !document.fonts) {
     configurable: true,
   });
 }
+
+// Scroll-spy and in-view directives observe elements after render; jsdom has no
+// IntersectionObserver. Nothing ever intersects in a test, so a silent stub is
+// the faithful behaviour.
+if (typeof globalThis.IntersectionObserver === 'undefined') {
+  globalThis.IntersectionObserver = class {
+    readonly root = null;
+    readonly rootMargin = '';
+    readonly thresholds = [];
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  } as unknown as typeof IntersectionObserver;
+}

@@ -59,53 +59,7 @@ White = near (face), black = far. No prompt needed.
 > with gold inlay, long curved blade with a thin red light streak along the edge. Same
 > LIGHTING sentence. --ar 3:8 --style raw
 
-## 4 · Navarasa tiger frames (32)
-
-| Spec  | Value                                                                          |
-| ----- | ------------------------------------------------------------------------------ |
-| Files | `public/frames/navarasa/f01.webp … f32.webp`, 1200×1200, q70, ≤80KB each       |
-| Code  | `src/app/sections/navarasa.ts` — change `.svg` → `.webp` in the `frames` array |
-
-**Step 1 — base still:**
-
-> Rajasthani miniature ink painting on ivory paper: a royal Bengal tiger seated in profile,
-> its stripes flowing upward into nine long calligraphic brushstroke tails, a large flat
-> kesariya-orange sun disc behind its head, sparse gold-leaf accents. Elegant negative space,
-> museum quality. --ar 1:1
-
-**Step 2 — animate (Kling / Runway Gen-4, 4s):**
-
-> Slow, deliberate ink animation: the nine brushstroke tails grow and unfurl one by one,
-> small diya flames ignite at the tail tips, red marigold petals scatter across the
-> composition, a toran arch fades in at the base. Camera static. Ink-wash style preserved.
-
-**Step 3 — extract + compress:**
-
-```bash
-ffmpeg -i tiger.mp4 -vf "fps=8,scale=1200:-1" tmp/f%04d.png
-# pick the best 32, renumber f01..f32, then:
-for f in tmp/f*.png; do cwebp -q 70 "$f" -o "public/frames/navarasa/$(basename ${f%.png}).webp"; done
-```
-
-## 5 · Drishti eye frames (32)
-
-| Spec  | Value                                                                   |
-| ----- | ----------------------------------------------------------------------- |
-| Files | `public/frames/drishti/f01.webp … f32.webp`, 1600×900, q70, ≤150KB each |
-| Code  | `src/app/sections/drishti.ts` — `.svg` → `.webp`                        |
-
-**Base still:**
-
-> Extreme macro close-up of an Indian man's eyes, kohl-lined, filling a cinematic 16:9 frame.
-> Website interfaces and code editors reflected in the irises. Dark moody grade, black
-> background. Hyperdetailed lashes and skin. --ar 16:9 --style raw
-
-**Animate (4s):** slow push-in toward the eyes; irises gradually shift from natural brown to
-saffron then deep sindoor red; reflections flicker like scrolling websites. Camera dolly only.
-
-Same ffmpeg/cwebp pipeline, `scale=1600:-1`.
-
-## 6 · Journey masks (3)
+## 4 · Journey masks (3)
 
 | Spec  | Value                                                                                       |
 | ----- | ------------------------------------------------------------------------------------------- |
@@ -122,7 +76,7 @@ one sculpture changing:
 - [SUBJECT 2 — Bengaluru]: "Nandi the sacred bull, polished black basalt like the Basavanagudi temple idol, garland of red flowers, bronze temple bell"
 - [SUBJECT 3 — USA]: "a bald eagle, white head feathers rendered like carved marble, golden beak and eye"
 
-## 7 · Theme audio
+## 5 · Theme audio
 
 | Spec | Value                                                                        |
 | ---- | ---------------------------------------------------------------------------- |
@@ -138,7 +92,7 @@ one sculpture changing:
 Royalty-free alternative: search Pixabay Music / Artlist for "Rajasthani cinematic",
 "ravanahatta", or "Indian war drums ambient".
 
-## 8 · Optional upgrades
+## 6 · Optional upgrades
 
 - **Sun crest / talwar / favicon**: current hand-drawn SVGs are shippable; regenerate only if
   you want painted texture (same prompts style as §6, "Mewar Suryavansha sun face emblem").
@@ -149,16 +103,14 @@ Royalty-free alternative: search Pixabay Music / Artlist for "Rajasthani cinemat
 
 ## Swap checklist
 
-| #   | Asset              | Target file(s)                | Code to touch                              |
-| --- | ------------------ | ----------------------------- | ------------------------------------------ |
-| 1   | Warrior portrait   | `img/portrait-warrior.webp`   | `app.html` srcA + `preload.service.ts`     |
-| 2   | Bandhgala portrait | `img/portrait-modern.webp`    | `app.html` srcB + `preload.service.ts`     |
-| 3   | Depth map          | `img/portrait-depth.webp`     | `app.html` srcDepth + `preload.service.ts` |
-| 4   | Talwar fist        | `img/talwar.webp`             | `sections/slash.ts` img src                |
-| 5   | Tiger frames ×32   | `frames/navarasa/f01–32.webp` | `sections/navarasa.ts` extension           |
-| 6   | Eye frames ×32     | `frames/drishti/f01–32.webp`  | `sections/drishti.ts` extension            |
-| 7   | Masks ×3           | `img/mask-*.webp`             | `sections/journey.ts` srcs                 |
-| 8   | Audio              | `audio/theme.mp3`             | none                                       |
+| #   | Asset              | Target file(s)              | Code to touch                              |
+| --- | ------------------ | --------------------------- | ------------------------------------------ |
+| 1   | Warrior portrait   | `img/portrait-warrior.webp` | `app.html` srcA + `preload.service.ts`     |
+| 2   | Bandhgala portrait | `img/portrait-modern.webp`  | `app.html` srcB + `preload.service.ts`     |
+| 3   | Depth map          | `img/portrait-depth.webp`   | `app.html` srcDepth + `preload.service.ts` |
+| 4   | Talwar fist        | `img/talwar.webp`           | `sections/slash.ts` img src                |
+| 7   | Masks ×3           | `img/mask-*.webp`           | `sections/journey.ts` srcs                 |
+| 8   | Audio              | `audio/theme.mp3`           | none                                       |
 
 After each swap: `npx ng build` and scroll the chapter. Delete the replaced `.svg`
 placeholders once everything looks right.
