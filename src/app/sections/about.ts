@@ -1,8 +1,10 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject } from '@angular/core';
 import gsap from 'gsap';
 import { ScrubTimelineDirective } from '@code_with_sachin/ngx-gsap';
 import { InViewDirective } from '@code_with_sachin/ngx-motion';
 import { chapterIndex, chapterNumeral } from '../core/chapters';
+import { ContentService } from '../core/content.service';
+import { AccentPipe } from '../shared/accent.pipe';
 
 /**
  * ABOUT — "I AM STILL ALIVE." (जीवितोऽस्मि)
@@ -12,7 +14,7 @@ import { chapterIndex, chapterNumeral } from '../core/chapters';
  */
 @Component({
   selector: 'app-about',
-  imports: [ScrubTimelineDirective, InViewDirective],
+  imports: [ScrubTimelineDirective, InViewDirective, AccentPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section
@@ -70,23 +72,24 @@ import { chapterIndex, chapterNumeral } from '../core/chapters';
         <div class="mt-16 grid gap-14 md:grid-cols-2 md:gap-20">
           <!-- bio -->
           <div class="max-w-xl space-y-6 font-body text-lg text-ivory/75">
-            <p ngxInView preset="fade-up">
-              Senior Software Engineer. Based in
-              <span class="text-sindoor-300">Bengaluru — India</span>. Survived an MCA at Manipal,
-              mastered 4+ years of <span class="text-kesariya-500">Angular sorcery</span> — versions
-              6 through 21. Still debugging my life.
-            </p>
-            <p ngxInView preset="fade-up" [delay]="0.12">
-              I build platforms the way a <span class="text-sindoor-300">talwar gets forged</span> —
-              slow, obsessive, a little dramatic. Signals, SSR, monorepos, and the quiet parts of a
-              product nobody notices when they're done right — currently a cinematic CPE platform
-              serving 70,000+ professionals, built solo on the frontend.
-            </p>
+            @for (paragraph of about().bio; track $index) {
+              <p ngxInView preset="fade-up" [delay]="0.12 * $index">
+                @for (part of paragraph | accent; track $index) {
+                  @if (part.accent < 0) {
+                    {{ part.text }}
+                  } @else {
+                    <span [class]="part.accent % 2 ? 'text-kesariya-500' : 'text-sindoor-300'">{{
+                      part.text
+                    }}</span>
+                  }
+                }
+              </p>
+            }
           </div>
 
           <!-- spec table -->
           <dl class="max-w-md self-end font-body text-sm">
-            @for (row of specs; track row.label) {
+            @for (row of about().specs; track row.label) {
               <div
                 class="flex items-baseline gap-3 border-b border-dotted border-ivory/15 py-4"
                 ngxInView
@@ -121,12 +124,8 @@ export class About {
   protected readonly numeral = chapterNumeral('about');
   protected readonly index = chapterIndex('about');
 
-  protected readonly specs = [
-    { label: 'LOCATION', value: 'Bengaluru · India', sa: 'भारत', dot: false },
-    { label: 'ROLE', value: 'Senior Software Engineer', sa: '', dot: false },
-    { label: 'YEARS', value: '4+ in the craft', sa: '', dot: false },
-    { label: 'STATUS', value: 'Available for work · 2026', sa: '', dot: true },
-  ];
+  private readonly content = inject(ContentService);
+  protected readonly about = computed(() => this.content.site().about);
 
   protected build(tl: gsap.core.Timeline): void {
     const stage = this.host.nativeElement;

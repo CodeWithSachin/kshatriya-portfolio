@@ -1,13 +1,8 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { HoverSpringDirective, InViewDirective } from '@code_with_sachin/ngx-motion';
 import { chapterIndex, chapterNumeral } from '../core/chapters';
+import { ContentService } from '../core/content.service';
 import { CalEmbed } from '../shared/cal-embed';
-
-interface ContactLink {
-  label: string;
-  href: string;
-  note: string;
-}
 
 /**
  * संपर्क SAMPARK — book a call, or reach out directly.
@@ -51,7 +46,7 @@ interface ContactLink {
           Pick a slot below — no back-and-forth emails. If your project is bigger than a 15-minute
           chat, we'll extend on the call.
         </p>
-        <app-cal-embed class="mt-14 block" [calLink]="calLink" />
+        <app-cal-embed class="mt-14 block" [calLink]="contact().calLink" />
       </div>
 
       <p class="mb-10 text-[10px] tracking-[0.35em] text-ivory/40">
@@ -67,10 +62,10 @@ interface ContactLink {
         >
           <span class="text-[10px] tracking-[0.3em] text-ivory/40">EMAIL</span>
           <a
-            [href]="'mailto:' + email"
+            [href]="'mailto:' + contact().email"
             ngxHoverSpring
             class="break-all font-display text-2xl text-sindoor-300 md:text-5xl"
-            >{{ email }}</a
+            >{{ contact().email }}</a
           >
           <button
             type="button"
@@ -82,7 +77,7 @@ interface ContactLink {
           <span class="sr-only" role="status">{{ copied() ? 'Email address copied' : '' }}</span>
         </li>
 
-        @for (link of links; track link.href; let i = $index) {
+        @for (link of contact().links; track link.href; let i = $index) {
           <li ngxInView preset="fade-up" [delay]="0.08 * (i + 1)">
             <a
               [href]="link.href"
@@ -105,27 +100,15 @@ export class Contact {
   protected readonly numeral = chapterNumeral('contact');
   protected readonly index = chapterIndex('contact');
 
-  protected readonly calLink = 'devil-oper/15min';
-  protected readonly email = 'sachinnnsingh0510@gmail.com';
-  protected readonly links: ContactLink[] = [
-    {
-      label: 'LINKEDIN',
-      href: 'https://www.linkedin.com/in/sachinasingh',
-      note: 'Professional DMs welcome. Keep it career-related… or not.',
-    },
-    {
-      label: 'GITHUB',
-      href: 'https://github.com/CodeWithSachin',
-      note: "Nx monorepos, FastAPI tools — maybe find this site's code.",
-    },
-  ];
+  private readonly content = inject(ContentService);
+  protected readonly contact = computed(() => this.content.site().contact);
 
   protected readonly copied = signal(false);
   private resetTimer?: ReturnType<typeof setTimeout>;
 
   protected async copyEmail(): Promise<void> {
     try {
-      await navigator.clipboard.writeText(this.email);
+      await navigator.clipboard.writeText(this.contact().email);
     } catch {
       // Clipboard access denied: the address is on screen and the mailto works.
       return;

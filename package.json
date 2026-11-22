@@ -5,14 +5,15 @@
     "ng": "ng",
     "start": "ng serve --port 4300",
     "build": "ng build",
-    "build:vercel": "ng build",
+    "build:vercel": "node scripts/write-env.mjs && ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:kshatriya-portfolio": "node dist/kshatriya-portfolio/server/server.mjs",
     "lint": "ng lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc -p tsconfig.app.json --noEmit"
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "db:seed-sql": "node --no-warnings scripts/gen-seed-sql.mjs"
   },
   "private": true,
   "packageManager": "pnpm@12.21.0",

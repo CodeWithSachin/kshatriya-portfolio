@@ -106,26 +106,23 @@
   <div
     class="grid grid-cols-1 divide-y divide-ink/10 border border-ink/10 sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0"
   >
-    <div class="p-10" ngxInView preset="fade-up">
-      <span class="font-display text-7xl" [ngxCountUp]="4" suffix="+"></span>
-      <p class="mt-4 font-body font-semibold">Years in the Craft</p>
-      <p class="text-sm text-ink/50">Angular 6 → 21. Still counting.</p>
-    </div>
-    <div class="p-10" ngxInView preset="fade-up" [delay]="0.1">
-      <span class="font-display text-7xl" [ngxCountUp]="70" suffix="K+"></span>
-      <p class="mt-4 font-body font-semibold">Professionals Served</p>
-      <p class="text-sm text-ink/50">One cinematic CPE platform, built solo on the frontend.</p>
-    </div>
-    <div class="p-10" ngxInView preset="fade-up" [delay]="0.2">
-      <span class="font-display text-7xl" [ngxCountUp]="15" suffix="+"></span>
-      <p class="mt-4 font-body font-semibold">Angular Versions Survived</p>
-      <p class="text-sm text-ink/50">Signals, SSR, zoneless — earned, not skimmed.</p>
-    </div>
-    <div class="p-10" ngxInView preset="fade-up" [delay]="0.3">
-      <span class="font-display text-7xl text-sindoor-500">∞</span>
-      <p class="mt-4 font-body font-semibold">Cups of Chai</p>
-      <p class="text-sm text-ink/50">Fueled by kadak chai &amp; deadlines.</p>
-    </div>
+    @for (stat of numbers(); track stat.label; let i = $index) {
+      <div class="p-10" ngxInView preset="fade-up" [delay]="i * 0.1">
+        @if (stat.count !== null) {
+          <span
+            class="font-display text-7xl"
+            [ngxCountUp]="stat.count"
+            [suffix]="stat.suffix"
+          ></span>
+        } @else {
+          <span class="font-display text-7xl text-sindoor-500"
+            >{{ stat.value }}{{ stat.suffix }}</span
+          >
+        }
+        <p class="mt-4 font-body font-semibold">{{ stat.label }}</p>
+        <p class="text-sm text-ink/50">{{ stat.note }}</p>
+      </div>
+    }
   </div>
 </section>
 
@@ -150,7 +147,7 @@
   </p>
 
   <div class="mt-16 grid gap-6 lg:grid-cols-3">
-    @for (pkg of packages; track pkg.npm; let i = $index) {
+    @for (pkg of packages(); track pkg.npm; let i = $index) {
       <a
         [routerLink]="docsBase + '/' + pkg.route"
         ngxInView

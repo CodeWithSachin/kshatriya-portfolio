@@ -63,6 +63,34 @@ pnpm test                                 # unit tests (Vitest)
 pnpm serve:ssr:kshatriya-portfolio        # run SSR server → http://localhost:4000
 ```
 
+## Content
+
+Packages, projects, experiences, tools and the editable site copy (bio, stats,
+contact) are read through `ContentService` (`src/app/core/content.service.ts`).
+Every read is an `httpResource`; each one falls back to the bundled seed in
+`src/app/content/seed.ts` when no backend is configured or a request fails, so
+the site never renders empty.
+
+**Without a backend** (the committed default) the site is fully static and
+renders from the seed.
+
+**With Supabase:**
+
+1. Create a project and run `supabase/migrations/*.sql`, then `supabase/seed.sql`
+   (regenerate it with `pnpm db:seed-sql` after editing the seed).
+2. Create your user under Authentication, disable public sign-ups, and make
+   yourself an admin from the SQL editor:
+   `insert into public.admins (user_id) select id from auth.users where email = '<you>';`
+3. In Vercel, set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` for the
+   Production and Preview environments. `scripts/write-env.mjs` bakes them in at
+   build time and refuses anything that looks like a secret key.
+
+Row level security does the enforcing: anonymous visitors can read published
+rows only, and writes require a signed-in user listed in `admins`.
+
+Content pages then render per request and are cached at the CDN for five
+minutes, so an edit goes live without a redeploy.
+
 ## Quality gates
 
 ```bash

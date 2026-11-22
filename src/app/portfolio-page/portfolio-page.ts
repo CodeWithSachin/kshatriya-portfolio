@@ -1,6 +1,15 @@
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { afterNextRender, Component, effect, inject, PLATFORM_ID, signal } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  PLATFORM_ID,
+  signal,
+} from '@angular/core';
 // Bare package names, resolved by the tsconfig `paths` mapping to dist/ — never
 // deep relative paths into dist/types, which break the moment the lib is rebuilt.
 import {
@@ -16,6 +25,7 @@ import {
 } from '@code_with_sachin/ngx-motion';
 import { AudioService } from '../core/audio.service';
 import { CHAPTERS, chapterNumeral } from '../core/chapters';
+import { ContentService } from '../core/content.service';
 import { PreloadService } from '../core/preload.service';
 import { AudioToggle } from '../layout/audio-toggle';
 import { ChapterRail } from '../layout/chapter-rail';
@@ -23,7 +33,7 @@ import { Footer } from '../layout/footer';
 import { Header } from '../layout/header';
 import { MenuOverlay, MenuLink } from '../layout/menu-overlay';
 import { Preloader } from '../layout/preloader';
-import { DOCS_BASE, PACKAGES } from '../docs/packages';
+import { DOCS_BASE } from '../docs/packages';
 import { About } from '../sections/about';
 import { Contact } from '../sections/contact';
 import { Journey } from '../sections/journey';
@@ -54,6 +64,7 @@ import { PortraitShader } from '../shared/portrait-shader';
     HoverSpringDirective,
     PressDirective,
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './portfolio-page.html',
   styleUrl: './portfolio-page.css',
 })
@@ -75,9 +86,18 @@ export class PortfolioPage {
     { id: 'contact', label: 'CONTACT', dev: '६', index: '06' },
   ];
 
-  /** Same registry the docs pages use — one list, never out of step. */
-  protected readonly packages = PACKAGES;
+  private readonly content = inject(ContentService);
+
+  protected readonly packages = this.content.packages;
   protected readonly docsBase = DOCS_BASE;
+
+  /** Stats, with the numeric ones split out so they can count up. */
+  protected readonly numbers = computed(() =>
+    this.content.site().numbers.map((stat) => {
+      const count = Number(stat.value);
+      return { ...stat, count: Number.isFinite(count) && stat.value.trim() !== '' ? count : null };
+    }),
+  );
 
   /**
    * Shipped work and what is next. `url` marks something live; everything else
