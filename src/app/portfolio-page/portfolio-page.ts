@@ -23,6 +23,8 @@ import {
   HoverSpringDirective,
   PressDirective,
 } from '@code_with_sachin/ngx-motion';
+import { AnalyticsService } from '../core/analytics/analytics.service';
+import { TrackDirective } from '../core/analytics/track.directive';
 import { AudioService } from '../core/audio.service';
 import { CHAPTERS, chapterNumeral } from '../core/chapters';
 import { ContentService } from '../core/content.service';
@@ -67,6 +69,7 @@ import { PortraitShader } from '../shared/portrait-shader';
     InViewDirective,
     HoverSpringDirective,
     PressDirective,
+    TrackDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './portfolio-page.html',
@@ -120,6 +123,7 @@ export class PortfolioPage {
   private readonly scroll = inject(ScrollService);
   private readonly preload = inject(PreloadService);
   private readonly audio = inject(AudioService);
+  private readonly analytics = inject(AnalyticsService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   constructor() {
@@ -137,7 +141,17 @@ export class PortfolioPage {
 
   protected onEntered(): void {
     this.entered.set(true);
+    this.analytics.track({
+      name: 'site_enter',
+      params: { audio: this.audio.enabled() ? 'on' : 'off' },
+    });
     this.scroll.init();
     void this.audio.start();
+  }
+
+  protected toggleMenu(): void {
+    const open = !this.menuOpen();
+    if (open) this.analytics.track({ name: 'menu_open' });
+    this.menuOpen.set(open);
   }
 }

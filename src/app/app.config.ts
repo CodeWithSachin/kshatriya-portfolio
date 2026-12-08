@@ -6,6 +6,7 @@ import { provideGsap } from '@code_with_sachin/ngx-gsap';
 import { provideMotion } from '@code_with_sachin/ngx-motion';
 
 import { routes } from './app.routes';
+import { provideAnalytics } from './core/analytics/provide-analytics';
 import { AppErrorHandler } from './core/app-error-handler';
 import { contentApiInterceptor } from './core/content-api.interceptor';
 
@@ -28,5 +29,6 @@ export const appConfig: ApplicationConfig = {
     provideClientHydration(),
     provideGsap(),
     provideMotion(),
+    provideAnalytics(),
   ],
 };

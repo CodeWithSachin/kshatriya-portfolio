@@ -1,5 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+
+import { AnalyticsService } from '../core/analytics/analytics.service';
+import { ConsentService } from '../core/analytics/consent.service';
+import { TrackDirective } from '../core/analytics/track.directive';
 
 import { CodeBlock } from './code-block';
 import { DOCS_BASE, PACKAGES, PackageInfo, SITE, WORKSPACE_REPO, installLine } from './packages';
@@ -11,7 +15,7 @@ import { DOCS_BASE, PACKAGES, PackageInfo, SITE, WORKSPACE_REPO, installLine } f
 @Component({
   selector: 'app-docs-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, RouterLinkActive, CodeBlock],
+  imports: [RouterLink, RouterLinkActive, CodeBlock, TrackDirective],
   template: `
     <div class="grain min-h-screen bg-ink pb-24">
       <nav
@@ -57,6 +61,10 @@ import { DOCS_BASE, PACKAGES, PackageInfo, SITE, WORKSPACE_REPO, installLine } f
               [href]="'https://www.npmjs.com/package/' + pkg().npm"
               target="_blank"
               rel="noopener"
+              [appTrack]="{
+                name: 'package_link_click',
+                params: { package: pkg().route, destination: 'npm' },
+              }"
               class="rounded-full border border-ivory/20 px-5 py-2 font-body text-xs text-ivory/80 transition-colors hover:border-ivory/50"
             >
               npm ↗
@@ -65,6 +73,10 @@ import { DOCS_BASE, PACKAGES, PackageInfo, SITE, WORKSPACE_REPO, installLine } f
               [href]="repo()"
               target="_blank"
               rel="noopener"
+              [appTrack]="{
+                name: 'package_link_click',
+                params: { package: pkg().route, destination: 'github' },
+              }"
               class="rounded-full border border-ivory/20 px-5 py-2 font-body text-xs text-ivory/80 transition-colors hover:border-ivory/50"
             >
               Source ↗
@@ -108,13 +120,34 @@ import { DOCS_BASE, PACKAGES, PackageInfo, SITE, WORKSPACE_REPO, installLine } f
             <a routerLink="/" class="text-sindoor-300 hover:text-sindoor-500">{{ site }}</a>
             @if (pkg().external) {
               — published from its
-              <a [href]="repo()" target="_blank" rel="noopener" class="text-sindoor-300">own repo</a
+              <a
+                [href]="repo()"
+                target="_blank"
+                rel="noopener"
+                class="text-sindoor-300"
+                [appTrack]="{
+                  name: 'package_link_click',
+                  params: { package: pkg().route, destination: 'github' },
+                }"
+                >own repo</a
               >.
             } @else {
               — this package ships from that portfolio's own workspace.
             }
           </p>
-          <p class="font-body text-xs text-ivory/30">{{ license() }} · Sachin Singh</p>
+          <p class="flex flex-wrap gap-x-4 font-body text-xs text-ivory/30">
+            <span>{{ license() }} · Sachin Singh</span>
+            <a routerLink="/privacy" class="transition-colors hover:text-ivory">Privacy</a>
+            @if (analytics.enabled) {
+              <button
+                type="button"
+                class="transition-colors hover:text-ivory"
+                (click)="consent.reopen()"
+              >
+                Cookie settings
+              </button>
+            }
+          </p>
         </footer>
       </div>
     </div>
@@ -123,6 +156,9 @@ import { DOCS_BASE, PACKAGES, PackageInfo, SITE, WORKSPACE_REPO, installLine } f
 })
 export class DocsShell {
   readonly pkg = input.required<PackageInfo>();
+
+  protected readonly analytics = inject(AnalyticsService);
+  protected readonly consent = inject(ConsentService);
 
   protected readonly packages = PACKAGES;
   protected readonly docsBase = DOCS_BASE;

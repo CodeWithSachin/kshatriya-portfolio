@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { HoverSpringDirective, InViewDirective } from '@code_with_sachin/ngx-motion';
 import { TOOL_CATEGORIES, ToolCategory } from '../content/models';
+import { AnalyticsService } from '../core/analytics/analytics.service';
 import { chapterNumeral } from '../core/chapters';
 import { ContentService } from '../core/content.service';
 import { TOOL_ICONS } from './tool-icons.data';
@@ -46,7 +47,7 @@ type Filter = 'All' | ToolCategory;
           <button
             type="button"
             [attr.aria-pressed]="filter() === option"
-            (click)="filter.set(option)"
+            (click)="setFilter(option)"
             class="rounded-full border px-5 py-2 font-body text-xs tracking-[0.15em] transition-colors"
             [class]="
               filter() === option
@@ -161,6 +162,12 @@ export class Tools {
   protected readonly numeral = chapterNumeral('tools');
   protected readonly filters: Filter[] = ['All', ...TOOL_CATEGORIES];
   protected readonly filter = signal<Filter>('All');
+  private readonly analytics = inject(AnalyticsService);
+
+  protected setFilter(option: Filter): void {
+    this.filter.set(option);
+    this.analytics.track({ name: 'tools_filter', params: { filter: option } });
+  }
 
   /** Each tool with its icon and the titles of the projects whose stack names it. */
   private readonly tools = computed(() => {

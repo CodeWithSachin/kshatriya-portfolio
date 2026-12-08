@@ -13,6 +13,7 @@ import {
 import gsap from 'gsap';
 import { ScrollService, ScrubTimelineDirective } from '@code_with_sachin/ngx-gsap';
 import { InViewDirective, MotionService } from '@code_with_sachin/ngx-motion';
+import { AnalyticsService } from '../core/analytics/analytics.service';
 import { chapterNumeral } from '../core/chapters';
 import { ContentService } from '../core/content.service';
 import { ViewportService } from '../core/viewport.service';
@@ -368,6 +369,7 @@ export class About {
   private readonly content = inject(ContentService);
   private readonly motion = inject(MotionService);
   private readonly scroll = inject(ScrollService);
+  private readonly analytics = inject(AnalyticsService);
   protected readonly vp = inject(ViewportService);
   private readonly tabs = viewChildren<ElementRef<HTMLButtonElement>>('tab');
 
@@ -448,6 +450,7 @@ export class About {
    * stage, and the selection follows the scroll; unpinned, it selects directly.
    */
   protected goTo(index: number): void {
+    this.analytics.track({ name: 'about_select', params: { index } });
     if (!this.pinned()) {
       this.select(index);
       return;

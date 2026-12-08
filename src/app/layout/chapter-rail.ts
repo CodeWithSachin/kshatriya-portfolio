@@ -11,6 +11,9 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { ScrollService } from '@code_with_sachin/ngx-gsap';
 
+import { AnalyticsService } from '../core/analytics/analytics.service';
+import type { ChapterId } from '../core/chapters';
+
 export interface Chapter {
   id: string;
   dev: string; // Devanagari numeral
@@ -72,6 +75,7 @@ export interface Chapter {
 })
 export class ChapterRail {
   private readonly scroll = inject(ScrollService);
+  private readonly analytics = inject(AnalyticsService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly chapters = input.required<Chapter[]>();
@@ -85,7 +89,14 @@ export class ChapterRail {
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (entry.isIntersecting) this.active.set(entry.target.id);
+            if (!entry.isIntersecting) continue;
+            const id = entry.target.id;
+            this.active.set(id);
+            const index = this.chapters().findIndex((c) => c.id === id);
+            this.analytics.trackOnce(`chapter:${id}`, {
+              name: 'chapter_view',
+              params: { chapter_id: id as ChapterId, chapter_index: index },
+            });
           }
         },
         { rootMargin: '-45% 0px -45% 0px' },
@@ -100,6 +111,7 @@ export class ChapterRail {
 
   protected go(event: Event, id: string): void {
     event.preventDefault();
+    this.analytics.track({ name: 'chapter_nav', params: { chapter_id: id, source: 'rail' } });
     this.scroll.scrollTo(`#${id}`);
   }
 }

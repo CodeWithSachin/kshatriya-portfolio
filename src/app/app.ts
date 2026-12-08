@@ -2,6 +2,8 @@ import { ViewportScroller } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { ConsentBanner } from './layout/consent-banner';
+
 /**
  * Height of the sticky package nav, plus breathing room. The router's anchor
  * scrolling computes a raw offset and ignores `scroll-margin-top`, so a
@@ -20,7 +22,7 @@ const STICKY_NAV_OFFSET = 96;
  */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ConsentBanner],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

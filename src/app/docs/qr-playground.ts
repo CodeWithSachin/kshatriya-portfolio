@@ -18,6 +18,8 @@ import {
   type QrPaint,
 } from '@code_with_sachin/ngx-style-qr';
 
+import { AnalyticsService } from '../core/analytics/analytics.service';
+
 /** Default mark — base64 so it survives being nested in a serialised SVG. */
 const LOGO = `data:image/svg+xml;base64,${btoa(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
@@ -108,12 +110,10 @@ function toPaint(c: PaintCtl): QrPaint | null {
             }
 
             <div class="flex flex-wrap justify-center gap-3">
-              <button type="button" [class]="btnPrimary" (click)="qr().download(filename(), 'png')">
+              <button type="button" [class]="btnPrimary" (click)="download('png')">
                 Download PNG
               </button>
-              <button type="button" [class]="btnGhost" (click)="qr().download(filename(), 'svg')">
-                SVG
-              </button>
+              <button type="button" [class]="btnGhost" (click)="download('svg')">SVG</button>
             </div>
             <label class="flex items-center gap-2">
               <span class="text-[10px] tracking-[0.3em] text-ivory/40">FILE</span>
@@ -377,6 +377,12 @@ function toPaint(c: PaintCtl): QrPaint | null {
   `,
 })
 export class QrPlayground {
+  private readonly analytics = inject(AnalyticsService);
+
+  protected download(format: 'png' | 'svg'): void {
+    this.analytics.playground('download', format);
+    void this.qr().download(this.filename(), format);
+  }
   protected readonly defaultLogo = LOGO;
 
   // Tailwind class bundles, hoisted so the template stays readable.

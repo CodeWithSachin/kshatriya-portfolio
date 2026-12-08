@@ -12,7 +12,13 @@ import {
 } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
+import { AnalyticsService } from '../core/analytics/analytics.service';
+
 const CAL_ORIGIN = 'https://cal.com';
+/** Origins the booking frame may post from: the link's own, and where it redirects. */
+const CAL_FRAME_ORIGINS = new Set([CAL_ORIGIN, 'https://app.cal.com']);
+/** cal.com's embed messages for a confirmed booking (v1 and v2 payloads). */
+const BOOKING_DONE = new Set(['bookingSuccessful', 'bookingSuccessfulV2']);
 
 interface NetworkInformation {
   saveData?: boolean;
@@ -59,6 +65,7 @@ interface NetworkInformation {
             title="Book a call with Sachin Singh"
             class="frame w-full rounded border-0 bg-ink-soft"
             referrerpolicy="strict-origin-when-cross-origin"
+            (load)="onFrameLoad()"
           ></iframe>
         } @placeholder {
           <div
@@ -78,7 +85,7 @@ interface NetworkInformation {
           <button
             type="button"
             class="rounded-full bg-sindoor-500 px-8 py-4 font-body font-semibold text-ivory"
-            (click)="requested.set(true)"
+            (click)="requestLoad()"
           >
             Load the calendar
           </button>
@@ -94,6 +101,7 @@ interface NetworkInformation {
           [href]="pageUrl()"
           target="_blank"
           rel="noopener"
+          (click)="analytics.track({ name: 'calendar_open_external' })"
           >OPEN ON CAL.COM ↗</a
         >
       </div>
@@ -115,6 +123,7 @@ interface NetworkInformation {
 export class CalEmbed {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly document = inject(DOCUMENT);
+  protected readonly analytics = inject(AnalyticsService);
 
   /** e.g. "devil-oper/15min" */
   readonly calLink = input.required<string>();
@@ -131,11 +140,46 @@ export class CalEmbed {
     ),
   );
 
+  protected requestLoad(): void {
+    this.requested.set(true);
+    this.analytics.track({ name: 'calendar_load_click' });
+  }
+
+  protected onFrameLoad(): void {
+    this.analytics.trackOnce('calendar_view', {
+      name: 'calendar_view',
+      params: { mode: this.requested() ? 'manual' : 'auto' },
+    });
+  }
+
+  /**
+   * The booking frame tells its parent when a booking is confirmed. Only the
+   * fact of a booking is recorded — the message's details (name, email, time)
+   * never leave this handler.
+   */
+  private onFrameMessage(event: MessageEvent): void {
+    if (!CAL_FRAME_ORIGINS.has(event.origin)) return;
+    const data = event.data as { originator?: unknown; type?: unknown } | null;
+    if (data?.originator !== 'CAL' || !BOOKING_DONE.has(String(data.type))) return;
+    this.analytics.trackOnce('booking', {
+      name: 'generate_lead',
+      params: { method: 'cal_booking' },
+    });
+  }
+
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
 
     afterNextRender(() => {
+      if (this.analytics.enabled) {
+        const onMessage = (event: MessageEvent) => this.onFrameMessage(event);
+        this.document.defaultView?.addEventListener('message', onMessage);
+        destroyRef.onDestroy(() =>
+          this.document.defaultView?.removeEventListener('message', onMessage),
+        );
+      }
+
       const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
       if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? '')) {
         this.constrained.set(true);

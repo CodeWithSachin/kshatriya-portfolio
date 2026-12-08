@@ -5,7 +5,14 @@ import { PortfolioPage } from './portfolio-page/portfolio-page';
 export const routes: Routes = [
   // Home is the primary route — loaded eagerly so there is no chunk hop before
   // the preloader can paint.
-  { path: '', pathMatch: 'full', component: PortfolioPage },
+  // Every route sets a title: a route without one keeps the previous page's,
+  // which is also what analytics would record for it.
+  {
+    path: '',
+    pathMatch: 'full',
+    component: PortfolioPage,
+    title: 'Sachin Singh — Senior Software Engineer',
+  },
 
   // Package docs + live demos. One lazy chunk each; the shell cross-links them.
   {
@@ -45,5 +52,10 @@ export const routes: Routes = [
     loadComponent: () => import('./projects/project-page').then((m) => m.ProjectPage),
   },
 
-  { path: '**', component: NotFound },
+  {
+    path: 'privacy',
+    loadComponent: () => import('./layout/privacy-page').then((m) => m.PrivacyPage),
+  },
+
+  { path: '**', component: NotFound, title: 'Page not found · Sachin Singh' },
 ];

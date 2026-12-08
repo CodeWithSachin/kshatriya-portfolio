@@ -33,6 +33,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'packages/motion', renderMode: RenderMode.Prerender },
   { path: 'packages/gsap', renderMode: RenderMode.Prerender },
   { path: 'packages/video', renderMode: RenderMode.Prerender },
+  { path: 'privacy', renderMode: RenderMode.Prerender },
   // Unknown paths render on the server per-request (404 overlay + status).
   { path: '**', renderMode: RenderMode.Server, status: 404 },
 ];
