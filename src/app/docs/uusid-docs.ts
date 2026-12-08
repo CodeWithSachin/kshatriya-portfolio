@@ -3,6 +3,7 @@ import {
   Component,
   afterNextRender,
   computed,
+  inject,
   signal,
 } from '@angular/core';
 import {
@@ -17,6 +18,7 @@ import {
 } from '@code_with_sachin/uusid/browser';
 
 import { ApiRow, ApiTable } from './api-table';
+import { AnalyticsService } from '../core/analytics/analytics.service';
 import { CodeBlock } from './code-block';
 import { DocsShell } from './docs-shell';
 import { ExampleCard } from './example-card';
@@ -483,7 +485,10 @@ export class UusidDocs {
     };
   });
 
+  private readonly analytics = inject(AnalyticsService);
+
   protected generateOne(): void {
+    this.analytics.playground('generate', this.format());
     const gen = this.generator();
     this.current.set(gen[this.format()]());
   }
@@ -494,12 +499,14 @@ export class UusidDocs {
   }
 
   protected generateBatch(): void {
+    this.analytics.playground('generate_batch', this.batchSize());
     const ids = this.generator().generateBatch(this.batchSize());
     this.batch.set(ids);
     this.summarise(ids);
   }
 
   protected generateSorted(): void {
+    this.analytics.playground('generate_sorted', this.batchSize());
     const ids = this.generator().generateSortedBatch(this.batchSize());
     this.batch.set(ids);
     this.summarise(ids);

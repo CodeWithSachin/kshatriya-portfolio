@@ -7,6 +7,7 @@ import {
   type InViewPreset,
 } from '@code_with_sachin/ngx-motion';
 
+import { AnalyticsService } from '../core/analytics/analytics.service';
 import { ApiRow, ApiTable } from './api-table';
 import { CodeBlock } from './code-block';
 import { DocsShell } from './docs-shell';
@@ -431,6 +432,7 @@ const SERVICE_ROWS: ApiRow[] = [
 export class MotionDocs {
   protected readonly pkg = packageByRoute('motion');
   protected readonly motion = inject(MotionService);
+  private readonly analytics = inject(AnalyticsService);
   protected readonly inViewSample = IN_VIEW;
   protected readonly hoverSample = HOVER;
   protected readonly serviceSample = SERVICE;
@@ -451,6 +453,7 @@ export class MotionDocs {
   ];
 
   protected choose(p: InViewPreset): void {
+    this.analytics.playground('preset', p);
     this.preset.set(p);
     this.replay();
   }
@@ -476,11 +479,13 @@ export class MotionDocs {
   ];
 
   protected replayGrid(): void {
+    this.analytics.playground('replay_grid');
     this.showGrid.set(false);
     setTimeout(() => this.showGrid.set(true), 60);
   }
 
   protected pop(el: HTMLElement): void {
+    this.analytics.playground('imperative', 'pop');
     this.motion.animate(
       el,
       { scale: [1, 1.25, 0.95, 1] },
@@ -489,10 +494,12 @@ export class MotionDocs {
   }
 
   protected shake(el: HTMLElement): void {
+    this.analytics.playground('imperative', 'shake');
     this.motion.animate(el, { x: [0, -8, 8, -5, 5, 0] }, { duration: 0.4 });
   }
 
   protected spin(el: HTMLElement): void {
+    this.analytics.playground('imperative', 'spin');
     this.motion.animate(el, { rotate: [0, 360] }, { duration: 0.7, ease: [0.22, 1, 0.36, 1] });
   }
 

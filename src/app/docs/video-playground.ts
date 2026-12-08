@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
   DEFAULT_CONTROLS,
   NgxVideoPlayer,
@@ -9,6 +9,7 @@ import {
   type VideoTextTrack,
 } from '@code_with_sachin/ngx-video-js';
 
+import { AnalyticsService } from '../core/analytics/analytics.service';
 import { CodeBlock } from './code-block';
 
 interface Preset {
@@ -245,6 +246,8 @@ const CONTROL_GROUPS: { label: string; keys: (keyof VideoControls)[] }[] = [
                 [style.--media-scale-unit]="scaleUnit() + 'px'"
                 [style.--media-poster-placeholder-blur]="blur() + 'px'"
                 [src]="src()"
+                (playing)="onVideo('video_start')"
+                (ended)="onVideo('video_complete')"
                 [provider]="provider()"
                 [skin]="skin()"
                 [controls]="controls()"
@@ -846,7 +849,19 @@ export class VideoPlayground {
     return `\n\n// in the component\nreadonly tracks: VideoTextTrack[] = [\n${rows}\n];`;
   });
 
+  private readonly analytics = inject(AnalyticsService);
+
+  /** Once per clip per page view: pausing and resuming is not a new start. */
+  protected onVideo(name: 'video_start' | 'video_complete'): void {
+    const source = this.preset().label || 'custom url';
+    this.analytics.trackOnce(`${name}:${this.src()}`, {
+      name,
+      params: { package: this.analytics.currentPackage(), source },
+    });
+  }
+
   protected pick(p: Preset): void {
+    this.analytics.playground('preset', p.label);
     this.preset.set(p);
     this.draft.set(p.url);
     this.src.set(p.url);
@@ -857,6 +872,7 @@ export class VideoPlayground {
   protected load(): void {
     const url = this.draft().trim();
     if (!url || url === this.src()) return;
+    this.analytics.playground('load_url');
     if (url !== this.preset().url) this.preset.set(BLANK_PRESET);
     this.src.set(url);
     this.reload();
@@ -864,12 +880,14 @@ export class VideoPlayground {
 
   protected setProvider(p: VideoProviderInput): void {
     if (this.provider() === p) return;
+    this.analytics.playground('provider', String(p));
     this.provider.set(p);
     this.reload();
   }
 
   protected setPreload(p: Preload): void {
     if (this.preload() === p) return;
+    this.analytics.playground('preload', p);
     this.preload.set(p);
     this.reload();
   }
@@ -901,12 +919,14 @@ export class VideoPlayground {
 
   protected setSkin(k: VideoSkin): void {
     if (this.skin() === k) return;
+    this.analytics.playground('skin', k);
     this.skin.set(k);
     this.reload();
   }
 
   protected setStreamType(t: StreamType): void {
     if (this.streamType() === t) return;
+    this.analytics.playground('stream_type', t);
     this.streamType.set(t);
     this.reload();
   }

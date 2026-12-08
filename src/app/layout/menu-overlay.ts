@@ -16,6 +16,8 @@ import { isPlatformBrowser } from '@angular/common';
 import { MotionService } from '@code_with_sachin/ngx-motion';
 import { ScrollService } from '@code_with_sachin/ngx-gsap';
 
+import { AnalyticsService } from '../core/analytics/analytics.service';
+
 export interface MenuLink {
   id: string;
   label: string;
@@ -97,6 +99,7 @@ const SHEET_OUT = 0.3;
 export class MenuOverlay {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly scroll = inject(ScrollService);
+  private readonly analytics = inject(AnalyticsService);
   private readonly motion = inject(MotionService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
@@ -200,6 +203,7 @@ export class MenuOverlay {
 
   protected go(event: Event, id: string): void {
     event.preventDefault();
+    this.analytics.track({ name: 'chapter_nav', params: { chapter_id: id, source: 'menu' } });
     this.closed.emit();
     // Start the scroll right away: the page moves into place behind the
     // overlay while it plays its exit.

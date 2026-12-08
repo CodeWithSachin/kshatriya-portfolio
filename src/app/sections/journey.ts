@@ -11,6 +11,7 @@ import {
 import gsap from 'gsap';
 import { ScrollService, ScrubTimelineDirective } from '@code_with_sachin/ngx-gsap';
 import { MotionService } from '@code_with_sachin/ngx-motion';
+import { AnalyticsService } from '../core/analytics/analytics.service';
 import { chapterNumeral } from '../core/chapters';
 import { ContentService } from '../core/content.service';
 import { ViewportService } from '../core/viewport.service';
@@ -96,7 +97,7 @@ const ACT_STARTS = [0, 0.36, 0.5];
               : 'absolute inset-x-0 bottom-[54%] top-32 z-0 xl:bottom-0 xl:top-14'
           "
         >
-          <app-journey-map (actSelected)="goTo($event)" />
+          <app-journey-map (actSelected)="goTo($event, 'map')" />
         </div>
 
         @if (!reduced()) {
@@ -160,6 +161,7 @@ export class Journey {
   private readonly map = viewChild.required(JourneyMap);
   private readonly content = inject(ContentService);
   private readonly scroll = inject(ScrollService);
+  private readonly analytics = inject(AnalyticsService);
   protected readonly vp = inject(ViewportService);
 
   protected readonly stops = ['MUMBAI', 'BENGALURU', 'THE WORLD'];
@@ -197,7 +199,8 @@ export class Journey {
   ];
 
   /** Scrolls the chapter to the point where the given act is fully told. */
-  protected goTo(act: number): void {
+  protected goTo(act: number, source: 'map' | 'tab' = 'tab'): void {
+    this.analytics.track({ name: 'journey_select', params: { act, source } });
     const section = this.host.nativeElement.querySelector<HTMLElement>('#journey');
     if (!section) return;
     const travel = section.offsetHeight - window.innerHeight;

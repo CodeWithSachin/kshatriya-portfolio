@@ -71,6 +71,7 @@ app.get('/sitemap.xml', async (_req, res) => {
     '/',
     ...PACKAGES.map((pkg) => `${DOCS_BASE}/${pkg.route}`),
     ...(await projectSlugs()).map((slug) => `/projects/${encodeURIComponent(slug)}`),
+    '/privacy',
   ];
   const body = paths
     .map((path) => `  <url><loc>${SITE}${path === '/' ? '' : path}</loc></url>`)

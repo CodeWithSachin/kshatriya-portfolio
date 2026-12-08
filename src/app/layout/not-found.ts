@@ -1,4 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { ChangeDetectionStrategy, Component, afterNextRender, inject } from '@angular/core';
+
+import { AnalyticsService } from '../core/analytics/analytics.service';
 
 /** Themed 404 — rendered by the wildcard route as a full-screen overlay. */
 @Component({
@@ -25,4 +28,12 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     </div>
   `,
 })
-export class NotFound {}
+export class NotFound {
+  constructor() {
+    const analytics = inject(AnalyticsService);
+    const location = inject(DOCUMENT).location;
+    afterNextRender(() =>
+      analytics.track({ name: 'not_found', params: { page_path: location.pathname } }),
+    );
+  }
+}

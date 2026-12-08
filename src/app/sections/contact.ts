@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { HoverSpringDirective, InViewDirective } from '@code_with_sachin/ngx-motion';
+import { AnalyticsService } from '../core/analytics/analytics.service';
+import { TrackDirective } from '../core/analytics/track.directive';
 import { chapterIndex, chapterNumeral } from '../core/chapters';
 import { ContentService } from '../core/content.service';
 import { CalEmbed } from '../shared/cal-embed';
@@ -10,7 +12,7 @@ import { CalEmbed } from '../shared/cal-embed';
  */
 @Component({
   selector: 'app-contact',
-  imports: [CalEmbed, HoverSpringDirective, InViewDirective],
+  imports: [CalEmbed, HoverSpringDirective, InViewDirective, TrackDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="contact" class="grain relative bg-ink px-6 pb-16 pt-32 md:px-16">
@@ -63,6 +65,7 @@ import { CalEmbed } from '../shared/cal-embed';
           <span class="text-[10px] tracking-[0.3em] text-ivory/40">EMAIL</span>
           <a
             [href]="'mailto:' + contact().email"
+            [appTrack]="{ name: 'contact_click', params: { method: 'email' } }"
             ngxHoverSpring
             class="break-all font-display text-2xl text-sindoor-300 md:text-5xl"
             >{{ contact().email }}</a
@@ -83,6 +86,7 @@ import { CalEmbed } from '../shared/cal-embed';
               [href]="link.href"
               target="_blank"
               rel="noopener"
+              [appTrack]="{ name: 'contact_click', params: { method: link.label.toLowerCase() } }"
               ngxHoverSpring
               class="flex items-baseline justify-between gap-6 py-8"
             >
@@ -104,6 +108,7 @@ export class Contact {
   protected readonly contact = computed(() => this.content.site().contact);
 
   protected readonly copied = signal(false);
+  private readonly analytics = inject(AnalyticsService);
   private resetTimer?: ReturnType<typeof setTimeout>;
 
   protected async copyEmail(): Promise<void> {
@@ -114,6 +119,7 @@ export class Contact {
       return;
     }
     this.copied.set(true);
+    this.analytics.track({ name: 'contact_click', params: { method: 'copy_email' } });
     clearTimeout(this.resetTimer);
     this.resetTimer = setTimeout(() => this.copied.set(false), 2000);
   }

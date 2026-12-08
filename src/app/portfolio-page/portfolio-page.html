@@ -2,7 +2,7 @@
   <app-preloader (entered)="onEntered()" />
 }
 
-<app-header [menuOpen]="menuOpen()" (menuToggle)="menuOpen.set(!menuOpen())" />
+<app-header [menuOpen]="menuOpen()" (menuToggle)="toggleMenu()" />
 <app-menu-overlay [open]="menuOpen()" [links]="menuLinks" (closed)="menuOpen.set(false)" />
 <app-chapter-rail [chapters]="chapters" />
 <app-audio-toggle />
@@ -150,6 +150,10 @@
     @for (pkg of packages(); track pkg.npm; let i = $index) {
       <a
         [routerLink]="docsBase + '/' + pkg.route"
+        [appTrack]="{
+          name: 'select_content',
+          params: { content_type: 'package', item_id: pkg.route },
+        }"
         ngxInView
         preset="fade-up"
         [delay]="i * 0.1"

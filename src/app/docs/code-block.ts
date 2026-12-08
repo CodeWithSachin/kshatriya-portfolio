@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+
+import { AnalyticsService } from '../core/analytics/analytics.service';
 
 /**
  * A copyable code sample.
@@ -47,6 +49,7 @@ export class CodeBlock {
   readonly title = input('');
 
   protected readonly copied = signal(false);
+  private readonly analytics = inject(AnalyticsService);
 
   protected async copy(): Promise<void> {
     // navigator.clipboard is absent on insecure origins; failing quietly beats
@@ -54,6 +57,13 @@ export class CodeBlock {
     try {
       await navigator.clipboard.writeText(this.code());
       this.copied.set(true);
+      this.analytics.track({
+        name: 'code_copy',
+        params: {
+          package: this.analytics.currentPackage(),
+          sample: this.title() || this.code().split('\n')[0],
+        },
+      });
       setTimeout(() => this.copied.set(false), 1600);
     } catch {
       /* no clipboard — the text is selectable anyway */

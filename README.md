@@ -91,6 +91,69 @@ rows only, and writes require a signed-in user listed in `admins`.
 Content pages then render per request and are cached at the CDN for five
 minutes, so an edit goes live without a redeploy.
 
+## Analytics
+
+Google Analytics 4, loaded directly with gtag.js (no Tag Manager), behind a
+consent banner using Consent Mode v2. The code lives in `src/app/core/analytics/`.
+
+- **Off unless configured.** With `GA4_MEASUREMENT_ID` empty, which is the
+  committed default, nothing loads: no script, no banner, no requests. Set it in
+  Vercel for **Production only**, so preview deployments never send data.
+  `scripts/write-env.mjs` bakes it in at build time and rejects anything that
+  isn't a `G-…` ID.
+- **Consent.** GA4 starts with `analytics_storage: denied`. It sends cookieless
+  pings and sets no cookies until the visitor clicks Accept. Decline removes
+  any `_ga` cookies. The choice is stored in `localStorage` (`kp-consent`), and
+  "Cookie settings" in the footer reopens the banner. Browsers that send Global
+  Privacy Control are treated as having declined and are never asked.
+  `/privacy` explains all of this to visitors.
+- **Performance.** gtag.js and `web-vitals` load after the `load` event, when the
+  browser is idle. The server and prerendered HTML never include either one.
+- **Events.** Page views are sent per router navigation. A fragment-only change
+  doesn't count as a new page. Every other event, and its parameters, is typed
+  in `src/app/core/analytics/events.ts`, so an event name or parameter that
+  isn't in that file won't compile. Components send events through
+  `AnalyticsService`; for a link, use the `[appTrack]` directive:
+  `<a [appTrack]="{ name: 'contact_click', params: { method: 'github' } }">`.
+- **Bookings.** A confirmed cal.com booking sends `generate_lead`. The listener
+  accepts messages only from cal.com origins and sends no booking details.
+- **UTM tags.** Tag the links you hand out, such as
+  `https://www.sachinsingh.me/?utm_source=resume&utm_medium=pdf`, so GA4 can
+  attribute those visits.
+
+### GA4 property setup (once)
+
+1. Create a GA4 property with a web stream for `https://www.sachinsingh.me`, and
+   copy its `G-…` ID into Vercel → Production → `GA4_MEASUREMENT_ID`.
+2. Enhanced measurement:
+   - Turn **off** "page changes based on browser history events", because the
+     app sends page views itself. Also turn off site search, form interactions
+     and video engagement.
+   - Keep scrolls, outbound clicks and file downloads on.
+3. Data retention: 14 months. Google signals: off. Ads personalization: off.
+4. Custom definitions → register these event-scoped dimensions: `chapter_id`,
+   `package`, `project_slug`, `method`, `link_type`, `control`, `metric_name`,
+   `rating`, `source`, `mode`, `destination`, `content_type`. Register `value`
+   as a custom metric.
+5. Key events: mark `generate_lead` and `contact_click`.
+6. Internal traffic: activate the "Internal traffic" data filter. Then, in each
+   of your own browsers, run
+   `localStorage.setItem('kp-analytics-internal', '1')` once in the console, so
+   your own visits are tagged `traffic_type=internal`.
+7. Unwanted referrals: add `cal.com` and `app.cal.com`, so a booking doesn't
+   reset the visit's source.
+
+### Testing it
+
+```bash
+GA4_MEASUREMENT_ID=G-XXXXXXX GA4_DEBUG=1 node scripts/write-env.mjs
+pnpm build && pnpm serve:ssr:kshatriya-portfolio
+git checkout src/environments/environment.ts   # never commit the generated file
+```
+
+Open GA4 → Admin → DebugView. `GA4_DEBUG=1` and dev builds (`pnpm start` with
+an ID set) route events there instead of into the reports.
+
 ## Tool logos
 
 The logos on the Shastra cards are fetched from [theSVG](https://thesvg.org) by
@@ -126,7 +189,9 @@ request its own preview deployment, which is the staging environment.
 - **Security headers** live in `vercel.json` and nowhere else. Vercel applies
   them at the edge; `src/server.ts` reads the same list so `serve:ssr` answers
   identically. Loading something from a new origin (a font, an embed, an API)
-  means adding it to the `Content-Security-Policy` there.
+  means adding it to the `Content-Security-Policy` there. Google Analytics needs
+  only `https://www.googletagmanager.com` in `script-src`; its beacons are
+  already covered by `connect-src https:`.
 - **Hosts**: the SSR server validates the `Host` header against
   `security.allowedHosts` in `angular.json` (a build-time option). Add any new
   domain there before pointing it at the deployment.

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HoverSpringDirective, InViewDirective } from '@code_with_sachin/ngx-motion';
+import { TrackDirective } from '../core/analytics/track.directive';
 import { chapterNumeral } from '../core/chapters';
 import { ContentService } from '../core/content.service';
 
@@ -13,7 +14,7 @@ export const PROJECTS_BASE = '/projects';
  */
 @Component({
   selector: 'app-projects',
-  imports: [RouterLink, InViewDirective, HoverSpringDirective],
+  imports: [RouterLink, InViewDirective, HoverSpringDirective, TrackDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="projects" class="bg-ivory px-6 py-32 text-ink md:px-16">
@@ -31,6 +32,10 @@ export const PROJECTS_BASE = '/projects';
         @for (project of projects(); track project.slug; let i = $index) {
           <a
             [routerLink]="[base, project.slug]"
+            [appTrack]="{
+              name: 'select_content',
+              params: { content_type: 'project', item_id: project.slug },
+            }"
             ngxInView
             preset="fade-up"
             [delay]="i * 0.08"

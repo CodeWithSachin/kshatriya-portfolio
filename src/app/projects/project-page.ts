@@ -10,6 +10,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { InViewDirective } from '@code_with_sachin/ngx-motion';
 
+import { TrackDirective } from '../core/analytics/track.directive';
 import { ContentService } from '../core/content.service';
 import { SeoService } from '../core/seo.service';
 import { Footer } from '../layout/footer';
@@ -25,7 +26,7 @@ import { PROJECTS_BASE } from '../sections/projects';
  */
 @Component({
   selector: 'app-project-page',
-  imports: [RouterLink, InViewDirective, Footer, NotFound],
+  imports: [RouterLink, InViewDirective, Footer, NotFound, TrackDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (project(); as p) {
@@ -73,6 +74,13 @@ import { PROJECTS_BASE } from '../sections/projects';
                   [href]="p.url"
                   target="_blank"
                   rel="noopener"
+                  [appTrack]="{
+                    name: 'outbound_click',
+                    params: {
+                      link_type: p.url.includes('github.com') ? 'project_source' : 'project_live',
+                      project_slug: p.slug,
+                    },
+                  }"
                   class="rounded-full border border-ivory/20 px-5 py-1.5 font-body text-xs text-ivory/80 transition-colors hover:border-ivory/50"
                 >
                   {{ p.url.includes('github.com') ? 'View the source' : 'Visit the live site' }} ↗
